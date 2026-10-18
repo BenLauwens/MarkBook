@@ -56,7 +56,7 @@ Notes:
 | `inlineCode`        | `value` (exact, after unescaping `` \` ``) |
 | `inlineMath`        | `tex` (exact)                       |
 | `link`              | `href`, `children: Inline`          |
-| `image`             | `src`, `alt`, `title?`              |
+| `image`             | `src`, `alt`                        |
 | `crossReference`    | `target` (an ID, without `#`)       |
 | `citation`          | `key`                               |
 | `footnoteReference` | `label`                             |

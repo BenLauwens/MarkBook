@@ -82,10 +82,6 @@ test("inline elements", () => {
     );
 });
 
-test("an inline image keeps its title", () => {
-    assert.ok(inner('see ![i](x.svg "Ti&tle") here').includes('<img src="x.svg" alt="i" title="Ti&amp;tle" />'));
-});
-
 test("inline code is escaped", () => {
     assert.equal(inner("`a<b>&`"), "<p><code>a&lt;b&gt;&amp;</code></p>\n");
 });
@@ -111,7 +107,7 @@ test("cross references, citations and footnote references", () => {
         "    Note.",
         "",
         "{#fig-a}",
-        '![Alt](a.svg "Cap")',
+        "![Alt](a.svg)",
     ].join("\n");
     const { html } = compile({
         sources: [
@@ -174,7 +170,7 @@ test("definition lists", () => {
 
 test("figures with and without a caption", () => {
     assert.equal(
-        inner('![A "b"](a.svg "Cap & tion")'),
+        inner('{title="Cap & tion"}\n![A "b"](a.svg)'),
         '<figure id="cap-tion">\n<img src="a.svg" alt="A &quot;b&quot;" />\n<figcaption>Cap &amp; tion</figcaption>\n</figure>\n',
     );
     assert.equal(inner("![Alt](a.svg)"), '<figure>\n<img src="a.svg" alt="Alt" />\n</figure>\n');

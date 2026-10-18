@@ -46,7 +46,6 @@ export interface ImageNode extends NodeBase {
     type: "image";
     src: string;
     alt: string;
-    title?: string;
 }
 export interface CrossReferenceNode extends NodeBase {
     type: "crossReference";

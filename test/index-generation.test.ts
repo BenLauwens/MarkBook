@@ -82,7 +82,7 @@ test("terms are collected from every place that holds inline content", () => {
         "| - |",
         "| Cell {t5} |",
         "",
-        '![A](a.png "Caption {t6}")',
+        '{title="Caption {t6}"}\n![A](a.png)',
         "",
         "[^f]:\n\n    Note {t7}.",
         "",

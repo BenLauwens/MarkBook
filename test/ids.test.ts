@@ -121,7 +121,7 @@ test("a generated suffix skips a name that is already taken", () => {
 });
 
 test("explicit IDs on other blocks reserve their name", () => {
-    const { ids } = idsOf('# Figure\n\n{#figure-2}\nText.\n\n![Alt](a.png "Figure")\n');
+    const { ids } = idsOf('# Figure\n\n{#figure-2}\nText.\n\n{title="Figure"}\n![Alt](a.png)\n');
     assert.deepEqual(ids, ["figure", "figure-3"]);
     const { ids: more } = idsOf("# Eq\n\n{#eq-2}\n```math\nE\n```\n\n## Eq\n\n## Eq\n");
     assert.deepEqual(more, ["eq", "eq-2", "eq-3", "eq-4"]);
@@ -144,7 +144,7 @@ test("a part ID is assigned before the IDs of its sections", () => {
 
 test("a figure with a caption gets an ID from the caption; one without does not", () => {
     const { ids } = idsOf(
-        '# T\n\n![Cat](cat.png "A *cat*")\n\n![Dog](dog.png)\n\n![Odd](odd.png "!!!")\n\n![Cat](cat2.png "A cat")\n',
+        '# T\n\n{title="A *cat*"}\n![Cat](cat.png)\n\n![Dog](dog.png)\n\n{title="!!!"}\n![Odd](odd.png)\n\n{title="A cat"}\n![Cat](cat2.png)\n',
     );
     assert.deepEqual(ids, ["t", "a-cat", undefined, "figure", "a-cat-2"]);
 });

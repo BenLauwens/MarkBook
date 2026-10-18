@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "IMAGE_TITLE_NOT_ALLOWED",
+    "message": "The title of an image is written as an attribute: {title=\"...\"}",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 3,
+        "column": 15,
+        "offset": 19
+      },
+      "end": {
+        "line": 3,
+        "column": 22,
+        "offset": 26
+      }
+    }
+  }
+]

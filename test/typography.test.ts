@@ -147,7 +147,7 @@ test("typography reaches every inline position", () => {
         "| - |",
         '| Cell "c" |',
         "",
-        '![Alt "x"](a.png "Caption \'c\'...")',
+        '{title="Caption \'c\'..."}\n![Alt "x"](a.png)',
         "",
         '{attribution="Who"}',
         '> Quote "q"',

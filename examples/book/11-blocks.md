@@ -81,8 +81,8 @@ MarkBook declares no admonition types; the kind is any lowercase word.
 
 A figure is an image alone in its paragraph. The link text is the alt text and the title is the caption.
 
-{#fig-pipeline}
-![Processing pipeline](images/architecture.svg "From sources to HTMLBook")
+{#fig-pipeline title="From sources to HTMLBook"}
+![Processing pipeline](images/architecture.svg)
 
 An image without a title has no caption:
 

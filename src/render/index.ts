@@ -52,8 +52,7 @@ function inlineNode(node: AnyNode): string {
         case "link":
             return `<a href="${escapeAttribute(str(node.href))}">${inline(node.children)}</a>`;
         case "image": {
-            const title = node.title === undefined ? "" : ` title="${escapeAttribute(str(node.title))}"`;
-            return `<img src="${escapeAttribute(str(node.src))}" alt="${escapeAttribute(str(node.alt))}"${title} />`;
+            return `<img src="${escapeAttribute(str(node.src))}" alt="${escapeAttribute(str(node.alt))}" />`;
         }
         case "crossReference":
             return `<a href="#${escapeAttribute(str(node.target))}" data-type="xref"></a>`;

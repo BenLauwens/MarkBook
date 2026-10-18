@@ -41,4 +41,5 @@ export const diagnosticCatalog: Readonly<Record<string, Severity>> = {
     TABLE_STRUCTURE_INVALID: "error",
     TABLE_INVALID_CELL_CONTENT: "error",
     INLINE_IMAGE_NOT_ALLOWED: "error",
+    IMAGE_TITLE_NOT_ALLOWED: "error",
 };

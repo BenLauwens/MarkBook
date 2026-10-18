@@ -278,20 +278,33 @@ function paragraphEnd(lines: Line[], from: number, headings: boolean): number {
 
 const imageOnly = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/d;
 
-function paragraphNode(context: Context, lines: Line[], attributes: Attributes | undefined): BlockNode {
+function paragraphNode(context: Context, lines: Line[], block: AttributeBlock | undefined): BlockNode {
+    const attributes = block?.attributes;
     const parts = lines.map((line) => trimmed(line));
     const range = { start: (parts[0] as Range).start, end: (parts[parts.length - 1] as Range).end };
     const text = parts.map((part) => context.source.content.slice(part.start, part.end)).join("\n");
     const image = imageOnly.exec(text);
     if (image && lines.length === 1) {
-        const captionIndices = (image as unknown as { indices: ([number, number] | undefined)[] }).indices[3];
-        const caption = captionIndices
-            ? inline(context, [{ start: range.start + captionIndices[0], end: range.start + captionIndices[1] }])
-            : undefined;
+        const linkTitle = (image as unknown as { indices: ([number, number] | undefined)[] }).indices[3];
+        if (linkTitle) {
+            report(
+                context,
+                "IMAGE_TITLE_NOT_ALLOWED",
+                { start: range.start + linkTitle[0], end: range.start + linkTitle[1] },
+                'The title of an image is written as an attribute: {title="..."}',
+            );
+        }
+        const title = takeNamed(attributes, "title");
+        const titleRange = block?.values.title;
         return make(
             context,
             "figure",
-            { src: image[2], alt: image[1], caption: caption && caption.length > 0 ? caption : undefined },
+            {
+                src: image[2],
+                alt: image[1],
+                caption:
+                    title !== undefined && titleRange && title.length > 0 ? inline(context, [titleRange]) : undefined,
+            },
             attributes,
             range,
         );
@@ -835,7 +848,7 @@ function parseBlocks(context: Context, lines: Line[], headings: boolean, depth: 
             i = result.next;
             continue;
         }
-        out.push(paragraphNode(context, run, take()?.attributes));
+        out.push(paragraphNode(context, run, take()));
         i = end;
     }
     orphan();

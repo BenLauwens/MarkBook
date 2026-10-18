@@ -175,9 +175,7 @@ test("a link label contains no other link", () => {
 
 test("images", () => {
     assert.deepEqual(inline("![a b](x.png)"), [{ type: "image", src: "x.png", alt: "a b" }]);
-    assert.deepEqual(inline('![a](x.png "The title")'), [
-        { type: "image", src: "x.png", alt: "a", title: "The title" },
-    ]);
+    assert.deepEqual(inline('![a](x.png "The title")'), [t('![a](x.png "The title")')]);
     assert.deepEqual(inline("![](x.png)"), [{ type: "image", src: "x.png", alt: "" }]);
     assert.deepEqual(inline("![a *b*](x.png)"), [{ type: "image", src: "x.png", alt: "a *b*" }]);
     assert.deepEqual(inline("![a](x y)"), [t("![a](x y)")]);
@@ -351,8 +349,8 @@ test("locations map through the lines of a block", () => {
 test("nodes have canonical key order: type, own fields, location", () => {
     const [link] = run("[a](b)").nodes;
     assert.deepEqual(Object.keys(link ?? {}), ["type", "href", "children", "location"]);
-    const [image] = run('![a](b "c")').nodes;
-    assert.deepEqual(Object.keys(image ?? {}), ["type", "src", "alt", "title", "location"]);
+    const [image] = run("![a](b)").nodes;
+    assert.deepEqual(Object.keys(image ?? {}), ["type", "src", "alt", "location"]);
 });
 
 test("the parser is deterministic and never produces empty or adjacent text nodes", () => {

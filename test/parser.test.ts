@@ -234,7 +234,7 @@ test("a paragraph is ended by any other block", () => {
 });
 
 test("a paragraph consisting of one image is a figure", () => {
-    assert.deepEqual(blocks('![Architecture diagram](architecture.svg "Overview of it")'), [
+    assert.deepEqual(blocks('{title="Overview of it"}\n![Architecture diagram](architecture.svg)'), [
         {
             type: "figure",
             src: "architecture.svg",
@@ -242,6 +242,11 @@ test("a paragraph consisting of one image is a figure", () => {
             caption: [t("Overview of it")],
         },
     ]);
+    const titled = parse(`# T\n\n![Alt](a.svg "Cap")\n`);
+    assert.deepEqual(
+        titled.diagnostics.map((d) => d.code),
+        ["IMAGE_TITLE_NOT_ALLOWED"],
+    );
     assert.deepEqual(blocks("![Alt](a.svg)"), [{ type: "figure", src: "a.svg", alt: "Alt" }]);
     assert.deepEqual(blocks("{#fig .wide}\n![Alt](a.svg)"), [
         { type: "figure", src: "a.svg", alt: "Alt", attributes: { id: "fig", classes: ["wide"] } },

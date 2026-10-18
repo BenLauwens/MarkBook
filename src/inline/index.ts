@@ -43,7 +43,7 @@ const SPECIAL = /[\\`<{![\]*_]/g;
 const REFERENCE = /\[([#@^])([\p{L}\p{N}_][\p{L}\p{N}_:.-]*)\]/uy;
 const LINK_TAIL = /\(([^\s)]+)\)/y;
 const CLOSE = /\]\(([^\s)]+)\)/y;
-const IMAGE = /!\[([^\]]*)\]\(([^\s)]+)(?: "([^"]*)")?\)/y;
+const IMAGE = /!\[([^\]]*)\]\(([^\s)]+)\)/y;
 const INDEX_TERM = /\{([^{}\n]*)\}/y;
 const COMMENT = /<!--[\s\S]*?-->/y;
 const TAG = /<\/?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?\/?>/y;
@@ -184,13 +184,7 @@ class InlineScanner {
                         const location = this.loc(i, to);
                         const src = match[2] as string;
                         const alt = match[1] as string;
-                        items.push({
-                            k: "node",
-                            node:
-                                match[3] === undefined
-                                    ? { type: "image", src, alt, location }
-                                    : { type: "image", src, alt, title: match[3], location },
-                        });
+                        items.push({ k: "node", node: { type: "image", src, alt, location } });
                         i = to;
                     } else {
                         push("!", i, i + 1);
