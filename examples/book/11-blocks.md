@@ -91,7 +91,7 @@ An image without a title has no caption:
 {#tables}
 ## Tables
 
-{#tbl-constructs}
+{#tbl-constructs title="Constructs by kind"}
 | Construct | Kind    | Count |
 |:----------|:-------:|------:|
 | Heading   | block   |     6 |

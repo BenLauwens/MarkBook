@@ -37,12 +37,34 @@
 
 @page {
     size: A4;
-    margin: 2.5cm 2cm 2.5cm 4cm;
+    margin: 2.5cm 6cm 2.5cm 2cm;
     font-family: "STIX Two Text", serif;
     font-size: 9pt;
 }
 @page :left {
-    margin: 2.5cm 4cm 2.5cm 2cm;
+    margin: 2.5cm 2cm 2.5cm 6cm;
+}
+
+/* An aside is moved out of the text into the outer margin, centered on the page */
+@page :right {
+    @right-middle {
+        content: element(aside);
+        padding: 0 0.5cm 0 0.5cm;
+        vertical-align: middle;
+        font-size: 8pt;
+    }
+}
+@page :left {
+    @left-middle {
+        content: element(aside);
+        padding: 0 0.5cm 0 0.5cm;
+        vertical-align: middle;
+        font-size: 8pt;
+    }
+}
+aside {
+    position: running(aside);
+    text-align: left;
 }
 
 @page numbered:left {
@@ -97,27 +119,106 @@
 [data-type="colophon"] {
     page: unnumbered;
 }
-[data-type="preface"],
-[data-type="foreword"],
-[data-type="introduction"],
-[data-type="toc"] {
-    page: roman;
-}
-[data-type="chapter"],
-[data-type="appendix"],
-[data-type="bibliography"],
-[data-type="glossary"],
-[data-type="index"],
-[data-type="part"] {
+/* The page script marks mainmatter that precedes the first chapter or part with data-numbering="roman"
+   and the sections that (re)start the page counter with data-numbering-start. */
+section[data-type="chapter"],
+section[data-type="preface"],
+section[data-type="foreword"],
+section[data-type="introduction"],
+section[data-type="toc"],
+section[data-type="appendix"],
+section[data-type="bibliography"],
+section[data-type="glossary"],
+section[data-type="index"],
+div[data-type="part"] {
     page: numbered;
 }
-[data-type="part"]:first-of-type,
-body > section[data-type="chapter"]:first-of-type {
+section[data-numbering="roman"] {
+    page: roman;
+}
+[data-numbering-start] {
     counter-reset: page 1;
 }
-body > section,
-[data-type="part"] {
+[data-split-from] {
+    counter-reset: none;
+}
+
+/* Frontmatter and backmatter start on a new page, mainmatter on a new recto page */
+[data-type="halftitlepage"],
+[data-type="titlepage"],
+[data-type="copyright-page"],
+[data-type="dedication"],
+[data-type="acknowledgments"],
+[data-type="afterword"],
+[data-type="conclusion"],
+[data-type="colophon"] {
+    break-before: page;
+}
+[data-type="part"],
+section[data-type="chapter"],
+section[data-type="appendix"],
+section[data-type="bibliography"],
+section[data-type="glossary"],
+section[data-type="preface"],
+section[data-type="foreword"],
+section[data-type="introduction"],
+section[data-type="index"],
+section[data-type="toc"],
+[data-type="part"] > section[data-type="chapter"],
+[data-type="part"] > section[data-type="appendix"] {
     break-before: recto;
+}
+
+/* Blank pages carry no page number and no running text */
+@page :blank {
+    @top-left {
+        content: none;
+    }
+    @top-right {
+        content: none;
+    }
+    @bottom-left {
+        content: none;
+    }
+    @bottom-center {
+        content: none;
+    }
+    @bottom-right {
+        content: none;
+    }
+}
+@page numbered:blank {
+    @bottom-left {
+        content: none;
+    }
+    @bottom-center {
+        content: none;
+    }
+    @bottom-right {
+        content: none;
+    }
+}
+@page roman:blank {
+    @bottom-left {
+        content: none;
+    }
+    @bottom-center {
+        content: none;
+    }
+    @bottom-right {
+        content: none;
+    }
+}
+@page unnumbered:blank {
+    @bottom-left {
+        content: none;
+    }
+    @bottom-center {
+        content: none;
+    }
+    @bottom-right {
+        content: none;
+    }
 }
 
 /* Typography */
@@ -224,17 +325,10 @@ section[data-type="sect5"] > h1 {
     text-indent: 0;
 }
 
-/* Only sect1 headings are numbered, and only in CSS */
+/* Only sect1 headings are numbered; the script sets data-number because Paged.js counters break across split sections */
 
-body > section,
-[data-type="part"] > section {
-    counter-reset: sect1;
-}
-section[data-type="sect1"] {
-    counter-increment: sect1;
-}
-section[data-type="sect1"] > h1::before {
-    content: counter(sect1) ". ";
+section[data-type="sect1"] > h1[data-number]::before {
+    content: attr(data-number) ". ";
 }
 
 /* Running titles */
@@ -244,14 +338,13 @@ body > section > h1,
     string-set: top-title content(text);
 }
 section[data-type="sect1"] > h1 {
-    string-set: sect-title content(text);
+    string-set: sect-title attr(data-running-title);
 }
 
 /* Containers */
 
 div[data-type="note"],
-div[data-type="warning"],
-aside[data-type="sidebar"] {
+div[data-type="warning"] {
     margin: 0.8em 0;
     padding: 0.4em 0.8em;
     border-left: 2pt solid #666;
@@ -260,11 +353,8 @@ aside[data-type="sidebar"] {
 div[data-type="warning"] {
     border-left-color: #a33;
 }
-aside[data-type="sidebar"] {
-    background: #f5f5f5;
-}
 div[data-type] > h5,
-aside[data-type="sidebar"] > h5 {
+aside > h5 {
     margin: 0 0 0.3em;
     font-size: 1em;
 }
@@ -275,21 +365,26 @@ figure {
     break-inside: avoid;
 }
 figcaption {
-    font-size: 10pt;
+    font-size: 1em;
     font-style: italic;
 }
-figure {
+figure:not([data-type="table"]) {
     counter-increment: figure;
 }
-figcaption::before {
+figure[data-type="table"] {
+    counter-increment: table;
+}
+figure:not([data-type="table"]) > figcaption::before {
     content: "Figure " counter(figure) ". ";
+}
+figure[data-type="table"] > figcaption::before {
+    content: "Table " counter(table) ". ";
 }
 
 table {
     margin: 1em auto;
     border-collapse: collapse;
     break-inside: avoid;
-    counter-increment: table;
 }
 th,
 td {
@@ -304,7 +399,17 @@ thead th {
 div[data-type="equation"] {
     margin: 0.8em 0;
     text-align: center;
+    position: relative;
+}
+div[data-type="equation"][id] {
     counter-increment: equation;
+}
+div[data-type="equation"][id]::after {
+    content: "(" counter(equation) ")";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
 }
 
 /* Cross references: the text is generated here, never stored in HTML.
@@ -316,7 +421,7 @@ a[data-type="xref"] {
     text-decoration: none;
 }
 a[data-type="xref"]::after {
-    content: target-text(attr(href), content());
+    content: attr(data-title);
 }
 a[data-type="xref"][href^="#eq-"]::after {
     content: "Equation " target-counter(attr(href), equation);
@@ -341,22 +446,11 @@ a {
 
 div[data-type="footnote"] {
     float: footnote;
-    counter-increment: footnote;
     font-size: 9pt;
 }
-div[data-type="footnote"]::footnote-call {
-    content: none;
-}
-div[data-type="footnote"]::footnote-marker {
-    content: counter(footnote) ". ";
-}
-a[data-type="footnote"] {
-    vertical-align: super;
-    font-size: 0.75em;
-    text-decoration: none;
-}
-a[data-type="footnote"]::after {
-    content: target-counter(attr(href), footnote);
+/* Paged.js numbers the call and the marker itself; the first paragraph stays beside the marker */
+div[data-type="footnote"] > p:first-child {
+    display: inline;
 }
 @page {
     @footnote {
@@ -384,6 +478,9 @@ dl[data-type="glossary"] dd {
     padding: 0;
     columns: 2;
 }
+span[data-type="index-term"] {
+    font-style: italic;
+}
 a[data-type="index-locator"] {
     text-decoration: none;
 }
@@ -403,6 +500,19 @@ nav[data-type="toc"] > ol {
 nav[data-type="toc"] a {
     text-decoration: none;
 }
+/* Paged.js has no leader(); a dotted rule between title and number replaces it */
+nav[data-type="toc"] a {
+    display: flex;
+    align-items: baseline;
+}
+nav[data-type="toc"] a::before {
+    content: "";
+    order: 1;
+    flex: 1;
+    margin: 0 0.3em;
+    border-bottom: 1pt dotted #000;
+}
 nav[data-type="toc"] a::after {
-    content: leader(".") target-counter(attr(href), page);
+    content: target-counter(attr(href), page);
+    order: 2;
 }

@@ -180,16 +180,24 @@ test("figures with and without a caption", () => {
     assert.equal(inner("![Alt](a.svg)"), '<figure>\n<img src="a.svg" alt="Alt" />\n</figure>\n');
 });
 
-test("tables with alignment", () => {
+test("a table is always rendered inside a figure", () => {
     assert.equal(
         inner("| A | B | C | D |\n|:--|:-:|--:|---|\n| 1 | 2 | 3 | 4 |"),
-        '<table>\n<thead>\n<tr>\n<th align="left">A</th>\n<th align="center">B</th>\n<th align="right">C</th>\n<th>D</th>\n</tr>\n</thead>\n' +
-            '<tbody>\n<tr>\n<td align="left">1</td>\n<td align="center">2</td>\n<td align="right">3</td>\n<td>4</td>\n</tr>\n</tbody>\n</table>\n',
+        '<figure data-type="table">\n<table>\n<thead>\n<tr>\n<th align="left">A</th>\n<th align="center">B</th>\n<th align="right">C</th>\n<th>D</th>\n</tr>\n</thead>\n' +
+            '<tbody>\n<tr>\n<td align="left">1</td>\n<td align="center">2</td>\n<td align="right">3</td>\n<td>4</td>\n</tr>\n</tbody>\n</table>\n</figure>\n',
     );
 });
 
-test("an explicit table id is emitted on the table", () => {
-    assert.ok(inner("{#tbl-a}\n| A |\n|---|\n| 1 |").startsWith('<table id="tbl-a">\n'));
+test("a titled table has a caption before the table; the attributes belong to the figure", () => {
+    assert.equal(
+        inner('{#tbl-a .wide title="Some *values*"}\n| A |\n|---|\n| 1 |'),
+        '<figure data-type="table" id="tbl-a" class="wide">\n<figcaption>Some <em>values</em></figcaption>\n<table>\n' +
+            "<thead>\n<tr>\n<th>A</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n</tr>\n</tbody>\n</table>\n</figure>\n",
+    );
+});
+
+test("an explicit table id is emitted on the figure", () => {
+    assert.ok(inner("{#tbl-a}\n| A |\n|---|\n| 1 |").startsWith('<figure data-type="table" id="tbl-a">\n<table>\n'));
 });
 
 test("program listings are escaped and keep their content exactly", () => {

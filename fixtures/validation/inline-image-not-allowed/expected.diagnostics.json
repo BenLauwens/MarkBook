@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "INLINE_IMAGE_NOT_ALLOWED",
+    "message": "An image shall be alone in its paragraph",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 3,
+        "column": 10,
+        "offset": 14
+      },
+      "end": {
+        "line": 3,
+        "column": 23,
+        "offset": 27
+      }
+    }
+  }
+]

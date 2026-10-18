@@ -1328,76 +1328,6 @@
                       "offset": 476
                     }
                   }
-                },
-                {
-                  "type": "paragraph",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "An image inside running text, ",
-                      "location": {
-                        "source": "10-inline.md",
-                        "start": {
-                          "line": 12,
-                          "column": 1,
-                          "offset": 478
-                        },
-                        "end": {
-                          "line": 12,
-                          "column": 31,
-                          "offset": 508
-                        }
-                      }
-                    },
-                    {
-                      "type": "image",
-                      "src": "images/dot.svg",
-                      "alt": "a dot",
-                      "location": {
-                        "source": "10-inline.md",
-                        "start": {
-                          "line": 12,
-                          "column": 31,
-                          "offset": 508
-                        },
-                        "end": {
-                          "line": 12,
-                          "column": 55,
-                          "offset": 532
-                        }
-                      }
-                    },
-                    {
-                      "type": "text",
-                      "value": ", stays an inline image.",
-                      "location": {
-                        "source": "10-inline.md",
-                        "start": {
-                          "line": 12,
-                          "column": 55,
-                          "offset": 532
-                        },
-                        "end": {
-                          "line": 12,
-                          "column": 79,
-                          "offset": 556
-                        }
-                      }
-                    }
-                  ],
-                  "location": {
-                    "source": "10-inline.md",
-                    "start": {
-                      "line": 12,
-                      "column": 1,
-                      "offset": 478
-                    },
-                    "end": {
-                      "line": 12,
-                      "column": 79,
-                      "offset": 556
-                    }
-                  }
                 }
               ],
               "attributes": {
@@ -1411,9 +1341,9 @@
                   "offset": 157
                 },
                 "end": {
-                  "line": 12,
-                  "column": 79,
-                  "offset": 556
+                  "line": 10,
+                  "column": 286,
+                  "offset": 476
                 }
               }
             },
@@ -1427,14 +1357,14 @@
                   "location": {
                     "source": "10-inline.md",
                     "start": {
-                      "line": 15,
+                      "line": 13,
                       "column": 4,
-                      "offset": 576
+                      "offset": 496
                     },
                     "end": {
-                      "line": 15,
+                      "line": 13,
                       "column": 15,
-                      "offset": 587
+                      "offset": 507
                     }
                   }
                 }
@@ -1449,14 +1379,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 17,
+                          "line": 15,
                           "column": 1,
-                          "offset": 589
+                          "offset": 509
                         },
                         "end": {
-                          "line": 17,
+                          "line": 15,
                           "column": 66,
-                          "offset": 654
+                          "offset": 574
                         }
                       }
                     },
@@ -1466,14 +1396,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 17,
+                          "line": 15,
                           "column": 66,
-                          "offset": 654
+                          "offset": 574
                         },
                         "end": {
-                          "line": 17,
+                          "line": 15,
                           "column": 78,
-                          "offset": 666
+                          "offset": 586
                         }
                       }
                     },
@@ -1483,14 +1413,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 17,
+                          "line": 15,
                           "column": 78,
-                          "offset": 666
+                          "offset": 586
                         },
                         "end": {
-                          "line": 17,
+                          "line": 15,
                           "column": 84,
-                          "offset": 672
+                          "offset": 592
                         }
                       }
                     },
@@ -1500,14 +1430,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 17,
+                          "line": 15,
                           "column": 84,
-                          "offset": 672
+                          "offset": 592
                         },
                         "end": {
-                          "line": 17,
+                          "line": 15,
                           "column": 123,
-                          "offset": 711
+                          "offset": 631
                         }
                       }
                     },
@@ -1517,14 +1447,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 17,
+                          "line": 15,
                           "column": 123,
-                          "offset": 711
+                          "offset": 631
                         },
                         "end": {
-                          "line": 17,
+                          "line": 15,
                           "column": 219,
-                          "offset": 807
+                          "offset": 727
                         }
                       }
                     },
@@ -1534,14 +1464,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 17,
+                          "line": 15,
                           "column": 219,
-                          "offset": 807
+                          "offset": 727
                         },
                         "end": {
-                          "line": 17,
+                          "line": 15,
                           "column": 233,
-                          "offset": 821
+                          "offset": 741
                         }
                       }
                     },
@@ -1551,14 +1481,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 17,
+                          "line": 15,
                           "column": 233,
-                          "offset": 821
+                          "offset": 741
                         },
                         "end": {
-                          "line": 17,
+                          "line": 15,
                           "column": 234,
-                          "offset": 822
+                          "offset": 742
                         }
                       }
                     }
@@ -1566,14 +1496,14 @@
                   "location": {
                     "source": "10-inline.md",
                     "start": {
-                      "line": 17,
+                      "line": 15,
                       "column": 1,
-                      "offset": 589
+                      "offset": 509
                     },
                     "end": {
-                      "line": 17,
+                      "line": 15,
                       "column": 234,
-                      "offset": 822
+                      "offset": 742
                     }
                   }
                 }
@@ -1584,14 +1514,14 @@
               "location": {
                 "source": "10-inline.md",
                 "start": {
-                  "line": 14,
+                  "line": 12,
                   "column": 1,
-                  "offset": 558
+                  "offset": 478
                 },
                 "end": {
-                  "line": 17,
+                  "line": 15,
                   "column": 234,
-                  "offset": 822
+                  "offset": 742
                 }
               }
             },
@@ -1605,14 +1535,14 @@
                   "location": {
                     "source": "10-inline.md",
                     "start": {
-                      "line": 20,
+                      "line": 18,
                       "column": 4,
-                      "offset": 836
+                      "offset": 756
                     },
                     "end": {
-                      "line": 20,
+                      "line": 18,
                       "column": 24,
-                      "offset": 856
+                      "offset": 776
                     }
                   }
                 }
@@ -1627,14 +1557,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 22,
+                          "line": 20,
                           "column": 1,
-                          "offset": 858
+                          "offset": 778
                         },
                         "end": {
-                          "line": 22,
+                          "line": 20,
                           "column": 29,
-                          "offset": 886
+                          "offset": 806
                         }
                       }
                     },
@@ -1648,14 +1578,14 @@
                           "location": {
                             "source": "10-inline.md",
                             "start": {
-                              "line": 22,
+                              "line": 20,
                               "column": 30,
-                              "offset": 887
+                              "offset": 807
                             },
                             "end": {
-                              "line": 22,
+                              "line": 20,
                               "column": 47,
-                              "offset": 904
+                              "offset": 824
                             }
                           }
                         }
@@ -1663,14 +1593,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 22,
+                          "line": 20,
                           "column": 29,
-                          "offset": 886
+                          "offset": 806
                         },
                         "end": {
-                          "line": 22,
+                          "line": 20,
                           "column": 78,
-                          "offset": 935
+                          "offset": 855
                         }
                       }
                     },
@@ -1680,14 +1610,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 22,
+                          "line": 20,
                           "column": 78,
-                          "offset": 935
+                          "offset": 855
                         },
                         "end": {
-                          "line": 22,
+                          "line": 20,
                           "column": 131,
-                          "offset": 988
+                          "offset": 908
                         }
                       }
                     }
@@ -1695,14 +1625,14 @@
                   "location": {
                     "source": "10-inline.md",
                     "start": {
-                      "line": 22,
+                      "line": 20,
                       "column": 1,
-                      "offset": 858
+                      "offset": 778
                     },
                     "end": {
-                      "line": 22,
+                      "line": 20,
                       "column": 131,
-                      "offset": 988
+                      "offset": 908
                     }
                   }
                 },
@@ -1715,14 +1645,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 24,
+                          "line": 22,
                           "column": 1,
-                          "offset": 990
+                          "offset": 910
                         },
                         "end": {
-                          "line": 24,
+                          "line": 22,
                           "column": 22,
-                          "offset": 1011
+                          "offset": 931
                         }
                       }
                     },
@@ -1732,14 +1662,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 24,
+                          "line": 22,
                           "column": 22,
-                          "offset": 1011
+                          "offset": 931
                         },
                         "end": {
-                          "line": 24,
+                          "line": 22,
                           "column": 27,
-                          "offset": 1016
+                          "offset": 936
                         }
                       }
                     },
@@ -1749,14 +1679,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 24,
+                          "line": 22,
                           "column": 27,
-                          "offset": 1016
+                          "offset": 936
                         },
                         "end": {
-                          "line": 24,
+                          "line": 22,
                           "column": 58,
-                          "offset": 1047
+                          "offset": 967
                         }
                       }
                     },
@@ -1766,14 +1696,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 24,
+                          "line": 22,
                           "column": 58,
-                          "offset": 1047
+                          "offset": 967
                         },
                         "end": {
-                          "line": 24,
+                          "line": 22,
                           "column": 73,
-                          "offset": 1062
+                          "offset": 982
                         }
                       }
                     },
@@ -1783,14 +1713,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 24,
+                          "line": 22,
                           "column": 73,
-                          "offset": 1062
+                          "offset": 982
                         },
                         "end": {
-                          "line": 24,
+                          "line": 22,
                           "column": 75,
-                          "offset": 1064
+                          "offset": 984
                         }
                       }
                     },
@@ -1800,14 +1730,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 24,
+                          "line": 22,
                           "column": 75,
-                          "offset": 1064
+                          "offset": 984
                         },
                         "end": {
-                          "line": 24,
+                          "line": 22,
                           "column": 92,
-                          "offset": 1081
+                          "offset": 1001
                         }
                       }
                     },
@@ -1817,14 +1747,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 24,
+                          "line": 22,
                           "column": 92,
-                          "offset": 1081
+                          "offset": 1001
                         },
                         "end": {
-                          "line": 24,
+                          "line": 22,
                           "column": 94,
-                          "offset": 1083
+                          "offset": 1003
                         }
                       }
                     },
@@ -1834,14 +1764,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 24,
+                          "line": 22,
                           "column": 94,
-                          "offset": 1083
+                          "offset": 1003
                         },
                         "end": {
-                          "line": 24,
+                          "line": 22,
                           "column": 109,
-                          "offset": 1098
+                          "offset": 1018
                         }
                       }
                     },
@@ -1851,14 +1781,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 24,
+                          "line": 22,
                           "column": 109,
-                          "offset": 1098
+                          "offset": 1018
                         },
                         "end": {
-                          "line": 24,
+                          "line": 22,
                           "column": 114,
-                          "offset": 1103
+                          "offset": 1023
                         }
                       }
                     },
@@ -1868,14 +1798,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 24,
+                          "line": 22,
                           "column": 114,
-                          "offset": 1103
+                          "offset": 1023
                         },
                         "end": {
-                          "line": 24,
+                          "line": 22,
                           "column": 128,
-                          "offset": 1117
+                          "offset": 1037
                         }
                       }
                     },
@@ -1885,14 +1815,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 24,
+                          "line": 22,
                           "column": 128,
-                          "offset": 1117
+                          "offset": 1037
                         },
                         "end": {
-                          "line": 24,
+                          "line": 22,
                           "column": 129,
-                          "offset": 1118
+                          "offset": 1038
                         }
                       }
                     }
@@ -1900,14 +1830,14 @@
                   "location": {
                     "source": "10-inline.md",
                     "start": {
-                      "line": 24,
+                      "line": 22,
                       "column": 1,
-                      "offset": 990
+                      "offset": 910
                     },
                     "end": {
-                      "line": 24,
+                      "line": 22,
                       "column": 129,
-                      "offset": 1118
+                      "offset": 1038
                     }
                   }
                 },
@@ -1920,14 +1850,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 26,
+                          "line": 24,
                           "column": 1,
-                          "offset": 1120
+                          "offset": 1040
                         },
                         "end": {
-                          "line": 26,
+                          "line": 24,
                           "column": 38,
-                          "offset": 1157
+                          "offset": 1077
                         }
                       }
                     },
@@ -1937,14 +1867,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 26,
+                          "line": 24,
                           "column": 38,
-                          "offset": 1157
+                          "offset": 1077
                         },
                         "end": {
-                          "line": 26,
+                          "line": 24,
                           "column": 48,
-                          "offset": 1167
+                          "offset": 1087
                         }
                       }
                     },
@@ -1954,14 +1884,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 26,
+                          "line": 24,
                           "column": 48,
-                          "offset": 1167
+                          "offset": 1087
                         },
                         "end": {
-                          "line": 26,
+                          "line": 24,
                           "column": 67,
-                          "offset": 1186
+                          "offset": 1106
                         }
                       }
                     },
@@ -1971,14 +1901,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 26,
+                          "line": 24,
                           "column": 67,
-                          "offset": 1186
+                          "offset": 1106
                         },
                         "end": {
-                          "line": 26,
+                          "line": 24,
                           "column": 79,
-                          "offset": 1198
+                          "offset": 1118
                         }
                       }
                     },
@@ -1988,14 +1918,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 26,
+                          "line": 24,
                           "column": 79,
-                          "offset": 1198
+                          "offset": 1118
                         },
                         "end": {
-                          "line": 26,
+                          "line": 24,
                           "column": 96,
-                          "offset": 1215
+                          "offset": 1135
                         }
                       }
                     }
@@ -2003,14 +1933,14 @@
                   "location": {
                     "source": "10-inline.md",
                     "start": {
-                      "line": 26,
+                      "line": 24,
                       "column": 1,
-                      "offset": 1120
+                      "offset": 1040
                     },
                     "end": {
-                      "line": 26,
+                      "line": 24,
                       "column": 96,
-                      "offset": 1215
+                      "offset": 1135
                     }
                   }
                 },
@@ -2023,14 +1953,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 28,
+                          "line": 26,
                           "column": 1,
-                          "offset": 1217
+                          "offset": 1137
                         },
                         "end": {
-                          "line": 28,
+                          "line": 26,
                           "column": 45,
-                          "offset": 1261
+                          "offset": 1181
                         }
                       }
                     },
@@ -2040,14 +1970,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 28,
+                          "line": 26,
                           "column": 45,
-                          "offset": 1261
+                          "offset": 1181
                         },
                         "end": {
-                          "line": 28,
+                          "line": 26,
                           "column": 58,
-                          "offset": 1274
+                          "offset": 1194
                         }
                       }
                     },
@@ -2057,14 +1987,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 28,
+                          "line": 26,
                           "column": 58,
-                          "offset": 1274
+                          "offset": 1194
                         },
                         "end": {
-                          "line": 28,
+                          "line": 26,
                           "column": 81,
-                          "offset": 1297
+                          "offset": 1217
                         }
                       }
                     },
@@ -2074,14 +2004,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 28,
+                          "line": 26,
                           "column": 81,
-                          "offset": 1297
+                          "offset": 1217
                         },
                         "end": {
-                          "line": 28,
+                          "line": 26,
                           "column": 97,
-                          "offset": 1313
+                          "offset": 1233
                         }
                       }
                     }
@@ -2089,14 +2019,14 @@
                   "location": {
                     "source": "10-inline.md",
                     "start": {
-                      "line": 28,
+                      "line": 26,
                       "column": 1,
-                      "offset": 1217
+                      "offset": 1137
                     },
                     "end": {
-                      "line": 28,
+                      "line": 26,
                       "column": 97,
-                      "offset": 1313
+                      "offset": 1233
                     }
                   }
                 },
@@ -2113,14 +2043,14 @@
                           "location": {
                             "source": "10-inline.md",
                             "start": {
-                              "line": 32,
+                              "line": 30,
                               "column": 5,
-                              "offset": 1335
+                              "offset": 1255
                             },
                             "end": {
-                              "line": 32,
+                              "line": 30,
                               "column": 36,
-                              "offset": 1366
+                              "offset": 1286
                             }
                           }
                         }
@@ -2128,14 +2058,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 32,
+                          "line": 30,
                           "column": 5,
-                          "offset": 1335
+                          "offset": 1255
                         },
                         "end": {
-                          "line": 32,
+                          "line": 30,
                           "column": 36,
-                          "offset": 1366
+                          "offset": 1286
                         }
                       }
                     }
@@ -2143,14 +2073,14 @@
                   "location": {
                     "source": "10-inline.md",
                     "start": {
-                      "line": 30,
+                      "line": 28,
                       "column": 1,
-                      "offset": 1315
+                      "offset": 1235
                     },
                     "end": {
-                      "line": 32,
+                      "line": 30,
                       "column": 36,
-                      "offset": 1366
+                      "offset": 1286
                     }
                   }
                 },
@@ -2167,14 +2097,14 @@
                           "location": {
                             "source": "10-inline.md",
                             "start": {
-                              "line": 36,
+                              "line": 34,
                               "column": 5,
-                              "offset": 1391
+                              "offset": 1311
                             },
                             "end": {
-                              "line": 36,
+                              "line": 34,
                               "column": 57,
-                              "offset": 1443
+                              "offset": 1363
                             }
                           }
                         }
@@ -2182,14 +2112,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 36,
+                          "line": 34,
                           "column": 5,
-                          "offset": 1391
+                          "offset": 1311
                         },
                         "end": {
-                          "line": 36,
+                          "line": 34,
                           "column": 57,
-                          "offset": 1443
+                          "offset": 1363
                         }
                       }
                     }
@@ -2197,14 +2127,14 @@
                   "location": {
                     "source": "10-inline.md",
                     "start": {
-                      "line": 34,
+                      "line": 32,
                       "column": 1,
-                      "offset": 1368
+                      "offset": 1288
                     },
                     "end": {
-                      "line": 36,
+                      "line": 34,
                       "column": 57,
-                      "offset": 1443
+                      "offset": 1363
                     }
                   }
                 }
@@ -2215,14 +2145,14 @@
               "location": {
                 "source": "10-inline.md",
                 "start": {
-                  "line": 19,
+                  "line": 17,
                   "column": 1,
-                  "offset": 824
+                  "offset": 744
                 },
                 "end": {
-                  "line": 36,
+                  "line": 34,
                   "column": 57,
-                  "offset": 1443
+                  "offset": 1363
                 }
               }
             },
@@ -2236,14 +2166,14 @@
                   "location": {
                     "source": "10-inline.md",
                     "start": {
-                      "line": 39,
+                      "line": 37,
                       "column": 4,
-                      "offset": 1462
+                      "offset": 1382
                     },
                     "end": {
-                      "line": 39,
+                      "line": 37,
                       "column": 26,
-                      "offset": 1484
+                      "offset": 1404
                     }
                   }
                 }
@@ -2258,14 +2188,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 41,
+                          "line": 39,
                           "column": 1,
-                          "offset": 1486
+                          "offset": 1406
                         },
                         "end": {
-                          "line": 41,
+                          "line": 39,
                           "column": 154,
-                          "offset": 1639
+                          "offset": 1559
                         }
                       }
                     }
@@ -2273,14 +2203,14 @@
                   "location": {
                     "source": "10-inline.md",
                     "start": {
-                      "line": 41,
+                      "line": 39,
                       "column": 1,
-                      "offset": 1486
+                      "offset": 1406
                     },
                     "end": {
-                      "line": 41,
+                      "line": 39,
                       "column": 154,
-                      "offset": 1639
+                      "offset": 1559
                     }
                   }
                 },
@@ -2293,14 +2223,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 43,
+                          "line": 41,
                           "column": 1,
-                          "offset": 1641
+                          "offset": 1561
                         },
                         "end": {
-                          "line": 43,
+                          "line": 41,
                           "column": 229,
-                          "offset": 1869
+                          "offset": 1789
                         }
                       }
                     }
@@ -2308,14 +2238,14 @@
                   "location": {
                     "source": "10-inline.md",
                     "start": {
-                      "line": 43,
+                      "line": 41,
                       "column": 1,
-                      "offset": 1641
+                      "offset": 1561
                     },
                     "end": {
-                      "line": 43,
+                      "line": 41,
                       "column": 229,
-                      "offset": 1869
+                      "offset": 1789
                     }
                   }
                 },
@@ -2328,14 +2258,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 45,
+                          "line": 43,
                           "column": 1,
-                          "offset": 1871
+                          "offset": 1791
                         },
                         "end": {
-                          "line": 45,
+                          "line": 43,
                           "column": 39,
-                          "offset": 1909
+                          "offset": 1829
                         }
                       }
                     }
@@ -2343,14 +2273,14 @@
                   "location": {
                     "source": "10-inline.md",
                     "start": {
-                      "line": 45,
+                      "line": 43,
                       "column": 1,
-                      "offset": 1871
+                      "offset": 1791
                     },
                     "end": {
-                      "line": 45,
+                      "line": 43,
                       "column": 39,
-                      "offset": 1909
+                      "offset": 1829
                     }
                   }
                 },
@@ -2363,14 +2293,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 47,
+                          "line": 45,
                           "column": 1,
-                          "offset": 1911
+                          "offset": 1831
                         },
                         "end": {
-                          "line": 47,
+                          "line": 45,
                           "column": 34,
-                          "offset": 1944
+                          "offset": 1864
                         }
                       }
                     },
@@ -2380,14 +2310,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 47,
+                          "line": 45,
                           "column": 34,
-                          "offset": 1944
+                          "offset": 1864
                         },
                         "end": {
-                          "line": 47,
+                          "line": 45,
                           "column": 47,
-                          "offset": 1957
+                          "offset": 1877
                         }
                       }
                     },
@@ -2397,14 +2327,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 47,
+                          "line": 45,
                           "column": 47,
-                          "offset": 1957
+                          "offset": 1877
                         },
                         "end": {
-                          "line": 47,
+                          "line": 45,
                           "column": 52,
-                          "offset": 1962
+                          "offset": 1882
                         }
                       }
                     },
@@ -2414,14 +2344,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 47,
+                          "line": 45,
                           "column": 52,
-                          "offset": 1962
+                          "offset": 1882
                         },
                         "end": {
-                          "line": 47,
+                          "line": 45,
                           "column": 65,
-                          "offset": 1975
+                          "offset": 1895
                         }
                       }
                     },
@@ -2431,14 +2361,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 47,
+                          "line": 45,
                           "column": 65,
-                          "offset": 1975
+                          "offset": 1895
                         },
                         "end": {
-                          "line": 47,
+                          "line": 45,
                           "column": 66,
-                          "offset": 1976
+                          "offset": 1896
                         }
                       }
                     }
@@ -2446,14 +2376,14 @@
                   "location": {
                     "source": "10-inline.md",
                     "start": {
-                      "line": 47,
+                      "line": 45,
                       "column": 1,
-                      "offset": 1911
+                      "offset": 1831
                     },
                     "end": {
-                      "line": 47,
+                      "line": 45,
                       "column": 66,
-                      "offset": 1976
+                      "offset": 1896
                     }
                   }
                 }
@@ -2464,14 +2394,14 @@
               "location": {
                 "source": "10-inline.md",
                 "start": {
-                  "line": 38,
+                  "line": 36,
                   "column": 1,
-                  "offset": 1445
+                  "offset": 1365
                 },
                 "end": {
-                  "line": 47,
+                  "line": 45,
                   "column": 66,
-                  "offset": 1976
+                  "offset": 1896
                 }
               }
             },
@@ -2485,14 +2415,14 @@
                   "location": {
                     "source": "10-inline.md",
                     "start": {
-                      "line": 50,
+                      "line": 48,
                       "column": 4,
-                      "offset": 1990
+                      "offset": 1910
                     },
                     "end": {
-                      "line": 50,
+                      "line": 48,
                       "column": 15,
-                      "offset": 2001
+                      "offset": 1921
                     }
                   }
                 }
@@ -2507,14 +2437,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 52,
+                          "line": 50,
                           "column": 1,
-                          "offset": 2003
+                          "offset": 1923
                         },
                         "end": {
-                          "line": 52,
+                          "line": 50,
                           "column": 32,
-                          "offset": 2034
+                          "offset": 1954
                         }
                       }
                     },
@@ -2524,14 +2454,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 52,
+                          "line": 50,
                           "column": 32,
-                          "offset": 2034
+                          "offset": 1954
                         },
                         "end": {
-                          "line": 52,
+                          "line": 50,
                           "column": 42,
-                          "offset": 2044
+                          "offset": 1964
                         }
                       }
                     },
@@ -2541,14 +2471,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 52,
+                          "line": 50,
                           "column": 42,
-                          "offset": 2044
+                          "offset": 1964
                         },
                         "end": {
-                          "line": 52,
+                          "line": 50,
                           "column": 69,
-                          "offset": 2071
+                          "offset": 1991
                         }
                       }
                     },
@@ -2558,14 +2488,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 52,
+                          "line": 50,
                           "column": 69,
-                          "offset": 2071
+                          "offset": 1991
                         },
                         "end": {
-                          "line": 52,
+                          "line": 50,
                           "column": 79,
-                          "offset": 2081
+                          "offset": 2001
                         }
                       }
                     },
@@ -2575,14 +2505,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 52,
+                          "line": 50,
                           "column": 79,
-                          "offset": 2081
+                          "offset": 2001
                         },
                         "end": {
-                          "line": 52,
+                          "line": 50,
                           "column": 105,
-                          "offset": 2107
+                          "offset": 2027
                         }
                       }
                     },
@@ -2592,14 +2522,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 52,
+                          "line": 50,
                           "column": 105,
-                          "offset": 2107
+                          "offset": 2027
                         },
                         "end": {
-                          "line": 52,
+                          "line": 50,
                           "column": 112,
-                          "offset": 2114
+                          "offset": 2034
                         }
                       }
                     },
@@ -2609,14 +2539,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 52,
+                          "line": 50,
                           "column": 112,
-                          "offset": 2114
+                          "offset": 2034
                         },
                         "end": {
-                          "line": 52,
+                          "line": 50,
                           "column": 125,
-                          "offset": 2127
+                          "offset": 2047
                         }
                       }
                     },
@@ -2626,14 +2556,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 52,
+                          "line": 50,
                           "column": 125,
-                          "offset": 2127
+                          "offset": 2047
                         },
                         "end": {
-                          "line": 52,
+                          "line": 50,
                           "column": 138,
-                          "offset": 2140
+                          "offset": 2060
                         }
                       }
                     },
@@ -2643,14 +2573,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 52,
+                          "line": 50,
                           "column": 138,
-                          "offset": 2140
+                          "offset": 2060
                         },
                         "end": {
-                          "line": 52,
+                          "line": 50,
                           "column": 144,
-                          "offset": 2146
+                          "offset": 2066
                         }
                       }
                     },
@@ -2660,14 +2590,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 52,
+                          "line": 50,
                           "column": 144,
-                          "offset": 2146
+                          "offset": 2066
                         },
                         "end": {
-                          "line": 52,
+                          "line": 50,
                           "column": 154,
-                          "offset": 2156
+                          "offset": 2076
                         }
                       }
                     },
@@ -2677,14 +2607,14 @@
                       "location": {
                         "source": "10-inline.md",
                         "start": {
-                          "line": 52,
+                          "line": 50,
                           "column": 154,
-                          "offset": 2156
+                          "offset": 2076
                         },
                         "end": {
-                          "line": 52,
+                          "line": 50,
                           "column": 184,
-                          "offset": 2186
+                          "offset": 2106
                         }
                       }
                     }
@@ -2692,14 +2622,14 @@
                   "location": {
                     "source": "10-inline.md",
                     "start": {
-                      "line": 52,
+                      "line": 50,
                       "column": 1,
-                      "offset": 2003
+                      "offset": 1923
                     },
                     "end": {
-                      "line": 52,
+                      "line": 50,
                       "column": 184,
-                      "offset": 2186
+                      "offset": 2106
                     }
                   }
                 }
@@ -2710,14 +2640,14 @@
               "location": {
                 "source": "10-inline.md",
                 "start": {
-                  "line": 49,
+                  "line": 47,
                   "column": 1,
-                  "offset": 1978
+                  "offset": 1898
                 },
                 "end": {
-                  "line": 52,
+                  "line": 50,
                   "column": 184,
-                  "offset": 2186
+                  "offset": 2106
                 }
               }
             }
@@ -2733,9 +2663,9 @@
               "offset": 0
             },
             "end": {
-              "line": 52,
+              "line": 50,
               "column": 184,
-              "offset": 2186
+              "offset": 2106
             }
           }
         },
@@ -4919,12 +4849,12 @@
                           "start": {
                             "line": 95,
                             "column": 3,
-                            "offset": 1534
+                            "offset": 1561
                           },
                           "end": {
                             "line": 95,
                             "column": 12,
-                            "offset": 1543
+                            "offset": 1570
                           }
                         }
                       }
@@ -4938,12 +4868,12 @@
                           "start": {
                             "line": 95,
                             "column": 15,
-                            "offset": 1546
+                            "offset": 1573
                           },
                           "end": {
                             "line": 95,
                             "column": 19,
-                            "offset": 1550
+                            "offset": 1577
                           }
                         }
                       }
@@ -4957,12 +4887,12 @@
                           "start": {
                             "line": 95,
                             "column": 25,
-                            "offset": 1556
+                            "offset": 1583
                           },
                           "end": {
                             "line": 95,
                             "column": 30,
-                            "offset": 1561
+                            "offset": 1588
                           }
                         }
                       }
@@ -4979,12 +4909,12 @@
                             "start": {
                               "line": 97,
                               "column": 3,
-                              "offset": 1598
+                              "offset": 1625
                             },
                             "end": {
                               "line": 97,
                               "column": 10,
-                              "offset": 1605
+                              "offset": 1632
                             }
                           }
                         }
@@ -4998,12 +4928,12 @@
                             "start": {
                               "line": 97,
                               "column": 15,
-                              "offset": 1610
+                              "offset": 1637
                             },
                             "end": {
                               "line": 97,
                               "column": 20,
-                              "offset": 1615
+                              "offset": 1642
                             }
                           }
                         }
@@ -5017,12 +4947,12 @@
                             "start": {
                               "line": 97,
                               "column": 29,
-                              "offset": 1624
+                              "offset": 1651
                             },
                             "end": {
                               "line": 97,
                               "column": 30,
-                              "offset": 1625
+                              "offset": 1652
                             }
                           }
                         }
@@ -5038,12 +4968,12 @@
                             "start": {
                               "line": 98,
                               "column": 3,
-                              "offset": 1630
+                              "offset": 1657
                             },
                             "end": {
                               "line": 98,
                               "column": 11,
-                              "offset": 1638
+                              "offset": 1665
                             }
                           }
                         }
@@ -5057,12 +4987,12 @@
                             "start": {
                               "line": 98,
                               "column": 15,
-                              "offset": 1642
+                              "offset": 1669
                             },
                             "end": {
                               "line": 98,
                               "column": 21,
-                              "offset": 1648
+                              "offset": 1675
                             }
                           }
                         }
@@ -5076,12 +5006,12 @@
                             "start": {
                               "line": 98,
                               "column": 29,
-                              "offset": 1656
+                              "offset": 1683
                             },
                             "end": {
                               "line": 98,
                               "column": 30,
-                              "offset": 1657
+                              "offset": 1684
                             }
                           }
                         }
@@ -5097,12 +5027,12 @@
                             "start": {
                               "line": 99,
                               "column": 3,
-                              "offset": 1662
+                              "offset": 1689
                             },
                             "end": {
                               "line": 99,
                               "column": 12,
-                              "offset": 1671
+                              "offset": 1698
                             }
                           }
                         }
@@ -5116,12 +5046,12 @@
                             "start": {
                               "line": 99,
                               "column": 15,
-                              "offset": 1674
+                              "offset": 1701
                             },
                             "end": {
                               "line": 99,
                               "column": 21,
-                              "offset": 1680
+                              "offset": 1707
                             }
                           }
                         }
@@ -5135,17 +5065,36 @@
                             "start": {
                               "line": 99,
                               "column": 28,
-                              "offset": 1687
+                              "offset": 1714
                             },
                             "end": {
                               "line": 99,
                               "column": 30,
-                              "offset": 1689
+                              "offset": 1716
                             }
                           }
                         }
                       ]
                     ]
+                  ],
+                  "caption": [
+                    {
+                      "type": "text",
+                      "value": "Constructs by kind",
+                      "location": {
+                        "source": "11-blocks.md",
+                        "start": {
+                          "line": 94,
+                          "column": 25,
+                          "offset": 1538
+                        },
+                        "end": {
+                          "line": 94,
+                          "column": 43,
+                          "offset": 1556
+                        }
+                      }
+                    }
                   ],
                   "attributes": {
                     "id": "tbl-constructs"
@@ -5155,12 +5104,12 @@
                     "start": {
                       "line": 95,
                       "column": 1,
-                      "offset": 1532
+                      "offset": 1559
                     },
                     "end": {
                       "line": 99,
                       "column": 32,
-                      "offset": 1691
+                      "offset": 1718
                     }
                   }
                 }
@@ -5178,7 +5127,7 @@
                 "end": {
                   "line": 99,
                   "column": 32,
-                  "offset": 1691
+                  "offset": 1718
                 }
               }
             },
@@ -5194,12 +5143,12 @@
                     "start": {
                       "line": 102,
                       "column": 4,
-                      "offset": 1708
+                      "offset": 1735
                     },
                     "end": {
                       "line": 102,
                       "column": 20,
-                      "offset": 1724
+                      "offset": 1751
                     }
                   }
                 }
@@ -5214,12 +5163,12 @@
                     "start": {
                       "line": 104,
                       "column": 1,
-                      "offset": 1726
+                      "offset": 1753
                     },
                     "end": {
                       "line": 108,
                       "column": 4,
-                      "offset": 1819
+                      "offset": 1846
                     }
                   }
                 },
@@ -5231,12 +5180,12 @@
                     "start": {
                       "line": 110,
                       "column": 1,
-                      "offset": 1821
+                      "offset": 1848
                     },
                     "end": {
                       "line": 112,
                       "column": 4,
-                      "offset": 1903
+                      "offset": 1930
                     }
                   }
                 }
@@ -5249,12 +5198,12 @@
                 "start": {
                   "line": 101,
                   "column": 1,
-                  "offset": 1693
+                  "offset": 1720
                 },
                 "end": {
                   "line": 112,
                   "column": 4,
-                  "offset": 1903
+                  "offset": 1930
                 }
               }
             },
@@ -5270,12 +5219,12 @@
                     "start": {
                       "line": 115,
                       "column": 4,
-                      "offset": 1921
+                      "offset": 1948
                     },
                     "end": {
                       "line": 115,
                       "column": 13,
-                      "offset": 1930
+                      "offset": 1957
                     }
                   }
                 }
@@ -5292,12 +5241,12 @@
                     "start": {
                       "line": 118,
                       "column": 1,
-                      "offset": 1947
+                      "offset": 1974
                     },
                     "end": {
                       "line": 120,
                       "column": 4,
-                      "offset": 1967
+                      "offset": 1994
                     }
                   }
                 },
@@ -5312,12 +5261,12 @@
                     "start": {
                       "line": 123,
                       "column": 1,
-                      "offset": 1981
+                      "offset": 2008
                     },
                     "end": {
                       "line": 125,
                       "column": 4,
-                      "offset": 2042
+                      "offset": 2069
                     }
                   }
                 },
@@ -5332,12 +5281,12 @@
                         "start": {
                           "line": 127,
                           "column": 1,
-                          "offset": 2044
+                          "offset": 2071
                         },
                         "end": {
                           "line": 127,
                           "column": 47,
-                          "offset": 2090
+                          "offset": 2117
                         }
                       }
                     }
@@ -5347,12 +5296,12 @@
                     "start": {
                       "line": 127,
                       "column": 1,
-                      "offset": 2044
+                      "offset": 2071
                     },
                     "end": {
                       "line": 127,
                       "column": 47,
-                      "offset": 2090
+                      "offset": 2117
                     }
                   }
                 },
@@ -5364,12 +5313,12 @@
                     "start": {
                       "line": 129,
                       "column": 1,
-                      "offset": 2092
+                      "offset": 2119
                     },
                     "end": {
                       "line": 131,
                       "column": 4,
-                      "offset": 2119
+                      "offset": 2146
                     }
                   }
                 }
@@ -5382,12 +5331,12 @@
                 "start": {
                   "line": 114,
                   "column": 1,
-                  "offset": 1905
+                  "offset": 1932
                 },
                 "end": {
                   "line": 131,
                   "column": 4,
-                  "offset": 2119
+                  "offset": 2146
                 }
               }
             },
@@ -5403,12 +5352,12 @@
                     "start": {
                       "line": 134,
                       "column": 4,
-                      "offset": 2131
+                      "offset": 2158
                     },
                     "end": {
                       "line": 134,
                       "column": 12,
-                      "offset": 2139
+                      "offset": 2166
                     }
                   }
                 }
@@ -5422,12 +5371,12 @@
                     "start": {
                       "line": 136,
                       "column": 1,
-                      "offset": 2141
+                      "offset": 2168
                     },
                     "end": {
                       "line": 138,
                       "column": 7,
-                      "offset": 2257
+                      "offset": 2284
                     }
                   }
                 }
@@ -5440,12 +5389,12 @@
                 "start": {
                   "line": 133,
                   "column": 1,
-                  "offset": 2121
+                  "offset": 2148
                 },
                 "end": {
                   "line": 138,
                   "column": 7,
-                  "offset": 2257
+                  "offset": 2284
                 }
               }
             },
@@ -5461,12 +5410,12 @@
                     "start": {
                       "line": 141,
                       "column": 4,
-                      "offset": 2276
+                      "offset": 2303
                     },
                     "end": {
                       "line": 141,
                       "column": 14,
-                      "offset": 2286
+                      "offset": 2313
                     }
                   }
                 }
@@ -5483,12 +5432,12 @@
                         "start": {
                           "line": 144,
                           "column": 1,
-                          "offset": 2321
+                          "offset": 2348
                         },
                         "end": {
                           "line": 144,
                           "column": 62,
-                          "offset": 2382
+                          "offset": 2409
                         }
                       }
                     }
@@ -5507,12 +5456,12 @@
                     "start": {
                       "line": 144,
                       "column": 1,
-                      "offset": 2321
+                      "offset": 2348
                     },
                     "end": {
                       "line": 144,
                       "column": 62,
-                      "offset": 2382
+                      "offset": 2409
                     }
                   }
                 },
@@ -5527,12 +5476,12 @@
                         "start": {
                           "line": 147,
                           "column": 1,
-                          "offset": 2396
+                          "offset": 2423
                         },
                         "end": {
                           "line": 147,
                           "column": 29,
-                          "offset": 2424
+                          "offset": 2451
                         }
                       }
                     }
@@ -5548,12 +5497,12 @@
                     "start": {
                       "line": 147,
                       "column": 1,
-                      "offset": 2396
+                      "offset": 2423
                     },
                     "end": {
                       "line": 147,
                       "column": 29,
-                      "offset": 2424
+                      "offset": 2451
                     }
                   }
                 }
@@ -5566,12 +5515,12 @@
                 "start": {
                   "line": 140,
                   "column": 1,
-                  "offset": 2259
+                  "offset": 2286
                 },
                 "end": {
                   "line": 147,
                   "column": 29,
-                  "offset": 2424
+                  "offset": 2451
                 }
               }
             },
@@ -5587,12 +5536,12 @@
                     "start": {
                       "line": 150,
                       "column": 4,
-                      "offset": 2439
+                      "offset": 2466
                     },
                     "end": {
                       "line": 150,
                       "column": 19,
-                      "offset": 2454
+                      "offset": 2481
                     }
                   }
                 }
@@ -5610,12 +5559,12 @@
                         "start": {
                           "line": 153,
                           "column": 5,
-                          "offset": 2472
+                          "offset": 2499
                         },
                         "end": {
                           "line": 153,
                           "column": 16,
-                          "offset": 2483
+                          "offset": 2510
                         }
                       }
                     }
@@ -5633,12 +5582,12 @@
                             "start": {
                               "line": 156,
                               "column": 6,
-                              "offset": 2502
+                              "offset": 2529
                             },
                             "end": {
                               "line": 156,
                               "column": 16,
-                              "offset": 2512
+                              "offset": 2539
                             }
                           }
                         }
@@ -5656,12 +5605,12 @@
                                 "start": {
                                   "line": 159,
                                   "column": 7,
-                                  "offset": 2532
+                                  "offset": 2559
                                 },
                                 "end": {
                                   "line": 159,
                                   "column": 17,
-                                  "offset": 2542
+                                  "offset": 2569
                                 }
                               }
                             }
@@ -5679,12 +5628,12 @@
                                     "start": {
                                       "line": 162,
                                       "column": 8,
-                                      "offset": 2563
+                                      "offset": 2590
                                     },
                                     "end": {
                                       "line": 162,
                                       "column": 17,
-                                      "offset": 2572
+                                      "offset": 2599
                                     }
                                   }
                                 }
@@ -5701,12 +5650,12 @@
                                         "start": {
                                           "line": 164,
                                           "column": 1,
-                                          "offset": 2574
+                                          "offset": 2601
                                         },
                                         "end": {
                                           "line": 164,
                                           "column": 21,
-                                          "offset": 2594
+                                          "offset": 2621
                                         }
                                       }
                                     }
@@ -5716,12 +5665,12 @@
                                     "start": {
                                       "line": 164,
                                       "column": 1,
-                                      "offset": 2574
+                                      "offset": 2601
                                     },
                                     "end": {
                                       "line": 164,
                                       "column": 21,
-                                      "offset": 2594
+                                      "offset": 2621
                                     }
                                   }
                                 }
@@ -5734,12 +5683,12 @@
                                 "start": {
                                   "line": 161,
                                   "column": 1,
-                                  "offset": 2544
+                                  "offset": 2571
                                 },
                                 "end": {
                                   "line": 164,
                                   "column": 21,
-                                  "offset": 2594
+                                  "offset": 2621
                                 }
                               }
                             }
@@ -5752,12 +5701,12 @@
                             "start": {
                               "line": 158,
                               "column": 1,
-                              "offset": 2514
+                              "offset": 2541
                             },
                             "end": {
                               "line": 164,
                               "column": 21,
-                              "offset": 2594
+                              "offset": 2621
                             }
                           }
                         }
@@ -5770,12 +5719,12 @@
                         "start": {
                           "line": 155,
                           "column": 1,
-                          "offset": 2485
+                          "offset": 2512
                         },
                         "end": {
                           "line": 164,
                           "column": 21,
-                          "offset": 2594
+                          "offset": 2621
                         }
                       }
                     }
@@ -5788,12 +5737,12 @@
                     "start": {
                       "line": 152,
                       "column": 1,
-                      "offset": 2456
+                      "offset": 2483
                     },
                     "end": {
                       "line": 164,
                       "column": 21,
-                      "offset": 2594
+                      "offset": 2621
                     }
                   }
                 }
@@ -5806,12 +5755,12 @@
                 "start": {
                   "line": 149,
                   "column": 1,
-                  "offset": 2426
+                  "offset": 2453
                 },
                 "end": {
                   "line": 164,
                   "column": 21,
-                  "offset": 2594
+                  "offset": 2621
                 }
               }
             }
@@ -5829,7 +5778,7 @@
             "end": {
               "line": 164,
               "column": 21,
-              "offset": 2594
+              "offset": 2621
             }
           }
         }
@@ -5842,9 +5791,9 @@
           "offset": 0
         },
         "end": {
-          "line": 52,
+          "line": 50,
           "column": 184,
-          "offset": 2186
+          "offset": 2106
         }
       }
     },

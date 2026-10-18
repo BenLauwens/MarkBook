@@ -29,7 +29,7 @@ interface Node {
 | `nestedSection`   | `level: 1..5` (sect1 to sect5), `title: Inline`, `children`                       |
 | `paragraph`       | `children: Inline`                                                               |
 | `figure`          | `src`, `alt`, `caption?: Inline`                                                 |
-| `table`           | `align: ("left" \| "center" \| "right" \| null)[]`, `header: Inline[]`, `rows: Inline[][]` |
+| `table`           | `align: ("left" \| "center" \| "right" \| null)[]`, `header: Inline[]`, `rows: Inline[][]`, `caption?: Inline` |
 | `programListing`  | `language?`, `text` (exact)                                                      |
 | `equation`        | `tex` (exact)                                                                    |
 | `admonition`      | `kind`, `title?: Inline`, `children` (blocks)                                    |

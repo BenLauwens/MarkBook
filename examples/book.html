@@ -13,9 +13,65 @@
     <script src="vendor/pagedjs/paged.polyfill.js"></script>
     <script type="module">
         import { renderBook } from "./vendor/markbook/browser.js";
+        // Mainmatter before the first chapter or part is numbered in Roman numerals; the first
+        // roman section and the first chapter or part (re)start the page counter.
+        function markNumbering(body) {
+            const roman = ["preface", "foreword", "introduction", "toc", "appendix", "bibliography", "glossary", "index"];
+            let started = false;
+            let arabic = false;
+            for (const child of body.children) {
+                const type = child.getAttribute("data-type");
+                const isRoman = roman.includes(type);
+                const isArabic = type === "chapter" || type === "part";
+                if (arabic || !(isRoman || isArabic)) continue;
+                if (isRoman) child.setAttribute("data-numbering", "roman");
+                if (isArabic) arabic = true;
+                if (isArabic || !started) child.setAttribute("data-numbering-start", "");
+                started = true;
+            }
+        }
+        // Paged.js floats a footnote from where the element sits, so each definition moves to its reference.
+        function placeFootnotes(root) {
+            for (const ref of root.querySelectorAll('a[data-type="footnote"]')) {
+                const note = root.querySelector(ref.getAttribute("href"));
+                if (note) ref.replaceWith(note);
+            }
+        }
+        // A running element stays in the margin box of every later page; an aside belongs to its own page only.
+        class AsidePerPage extends window.Paged.Handler {
+            afterPageLayout(pageElement) {
+                if (pageElement.querySelector(".pagedjs_page_content aside")) return;
+                for (const box of pageElement.querySelectorAll(".pagedjs_margin-left-middle, .pagedjs_margin-right-middle")) {
+                    box.querySelector(".pagedjs_margin-content")?.replaceChildren();
+                }
+            }
+        }
+        window.Paged.registerHandlers(AsidePerPage);
         window.addEventListener("DOMContentLoaded", async () => {
+            // Paged.js reuses this template; building it by DOM moves avoids re-parsing the edited markup.
+            const template = document.createElement("template");
+            template.dataset.ref = "pagedjs-content";
+            template.content.append(...document.body.childNodes);
+            document.body.append(template);
+            placeFootnotes(template.content);
+            markNumbering(template.content);
+            for (const chapter of template.content.querySelectorAll("section:not([data-type^='sect'])")) {
+                let n = 0;
+                for (const h of chapter.querySelectorAll(':scope > section[data-type="sect1"] > h1')) { h.setAttribute("data-number", ++n); h.setAttribute("data-running-title", `${n}. ${h.textContent}`); }
+            }
+            // Paged.js target-text() would return the text of the whole section, so references to sections carry the heading title.
+            for (const x of template.content.querySelectorAll('a[data-type="xref"]')) {
+                const target = template.content.querySelector(`[id="${CSS.escape(x.getAttribute("href").slice(1))}"]`);
+                const heading = target?.matches("section") ? target.querySelector(":scope > :is(h1,h2,h3,h4,h5,h6)") : null;
+                if (heading) x.setAttribute("data-title", heading.textContent);
+            }
+            // The TOC and the running footer show the number before the title.
+            for (const a of template.content.querySelectorAll('nav[data-type="toc"] a[href^="#"]')) {
+                const h = template.content.querySelector(`section[data-type="sect1"][id="${CSS.escape(a.getAttribute("href").slice(1))}"] > h1[data-number]`);
+                if (h) a.prepend(`${h.dataset.number}. `);
+            }
             const { math, pagination } = await renderBook({
-                root: document,
+                root: template.content,
                 temml,
                 paginator: window.PagedPolyfill,
                 fonts: document.fonts,

@@ -14,15 +14,7 @@ const BLOCK_TAGS = new Set(
     ).split(" "),
 );
 
-const CONTAINER_ALLOWED = new Set([
-    "paragraph",
-    "list",
-    "table",
-    "programListing",
-    "equation",
-    "blockquote",
-    "rawHtml",
-]);
+const CONTAINER_ALLOWED = new Set(["paragraph", "list", "programListing", "equation", "blockquote", "rawHtml"]);
 
 const CHILD_CODES: Record<string, string> = {
     admonition: "ADMONITION_INVALID_CHILD",
@@ -50,7 +42,24 @@ export function validateDocument(ast: DocumentNode): Diagnostic[] {
     }
     const context: Context = { diagnostics: [], ids: new Set() };
     for (const child of ast.children) visit(context, child as Node, undefined, 0);
+    findInlineImages(context, ast.children);
     return context.diagnostics;
+}
+
+/** Block figures have their own node type, so every `image` node left in the tree is inline. */
+function findInlineImages(context: Context, value: unknown): void {
+    if (Array.isArray(value)) {
+        for (const item of value) findInlineImages(context, item);
+    } else if (typeof value === "object" && value !== null) {
+        const node = value as { type?: unknown; location?: SourceLocation };
+        if (node.type === "image") {
+            report(context, "INLINE_IMAGE_NOT_ALLOWED", "An image shall be alone in its paragraph", node.location);
+            return;
+        }
+        for (const [key, child] of Object.entries(value)) {
+            if (key !== "location" && key !== "attributes") findInlineImages(context, child);
+        }
+    }
 }
 
 function checkId(context: Context, node: Node): void {

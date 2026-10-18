@@ -9,8 +9,6 @@
 
 Text can be *emphasized*, _emphasized again_, **strong**, or __strong again__. Code is written with backticks: `npm install`. A code span may contain a backtick when it is escaped: `a\`b`. Inline HTML such as <kbd>Ctrl</kbd> is preserved exactly, and so is `<b>markup</b>` inside code.
 
-An image inside running text, ![a dot](images/dot.svg), stays an inline image.
-
 {#math-inline}
 ## Mathematics
 

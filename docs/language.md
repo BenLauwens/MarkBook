@@ -176,13 +176,13 @@ An `attribution` attribute turns a quote into an epigraph. The attribute is cons
 
 | Container   | Allowed children                                                     |
 | ----------- | -------------------------------------------------------------------- |
-| Admonition  | paragraphs, lists, tables, program listings, equations, block quotes, raw HTML |
-| List item   | paragraphs, lists, tables, program listings, equations, block quotes, raw HTML |
-| Footnote    | paragraphs, lists, tables, program listings, equations, block quotes, raw HTML |
+| Admonition  | paragraphs, lists, program listings, equations, block quotes, raw HTML |
+| List item   | paragraphs, lists, program listings, equations, block quotes, raw HTML |
+| Footnote    | paragraphs, lists, program listings, equations, block quotes, raw HTML |
 | Definition  | inline content only                                                  |
 | Block quote | paragraphs only                                                      |
 
-Sections and figures are forbidden in all of them (raw HTML is not allowed in block quotes). Admonitions are also forbidden inside admonitions, list items and footnotes, and footnotes cannot contain footnotes.
+Sections, figures and tables (a table is a figure) are forbidden in all of them (raw HTML is not allowed in block quotes). Admonitions are also forbidden inside admonitions, list items and footnotes, and footnotes cannot contain footnotes.
 
 Violations produce `ADMONITION_INVALID_PARENT`, `ADMONITION_INVALID_CHILD`, `LIST_INVALID_CHILD`, `DEFINITION_INVALID_CHILD`, `BLOCKQUOTE_INVALID_CHILD` and `FOOTNOTE_INVALID_CHILD`. They are validated before synthesis.
 
@@ -194,7 +194,7 @@ Consecutive non-blank lines form a `<p>`.
 
 ### 8.2 Figures
 
-A standard Markdown image link that is alone in its paragraph becomes a figure. The link text is the `alt` text and the optional title is the `<figcaption>` content. Without a title there is no `<figcaption>`. An image inside running text stays an inline `<img>`.
+A standard Markdown image link that is alone in its paragraph becomes a figure. The link text is the `alt` text and the optional title is the `<figcaption>` content. Without a title there is no `<figcaption>`. An image anywhere else (inside running text, a heading or a table cell, or next to other content) is not allowed and produces `INLINE_IMAGE_NOT_ALLOWED`.
 
 ```markdown
 ![Architecture diagram](architecture.svg "Overview of the architecture")
@@ -212,12 +212,13 @@ A standard Markdown image link that is alone in its paragraph becomes a figure. 
 Tables follow the Julia Markdown (`Markdown` standard library) pipe-table syntax: a header row, a separator row with optional alignment colons, and body rows.
 
 ```markdown
+{#tbl-values title="Some values"}
 | Name | Value |
 |:-----|------:|
 | a    |     1 |
 ```
 
-They render as `<table>` with `<thead>` and `<tbody>`; alignment is preserved with `align` (`left`, `center`, `right`). Cells contain inline content only (`TABLE_INVALID_CELL_CONTENT`). Inconsistent column counts or a missing separator row produce `TABLE_STRUCTURE_INVALID`. A literal pipe inside a cell is written `\|`.
+A table is always rendered inside a `<figure data-type="table">`; the attribute block (ID, classes) belongs to the figure. The optional `title` attribute is parsed as inline content and becomes the `<figcaption>`, placed before the `<table>`; without a title there is no `<figcaption>`. Tables are therefore not allowed where figures are not allowed (section 7.5). The table has `<thead>` and `<tbody>`; alignment is preserved with `align` (`left`, `center`, `right`). Cells contain inline content only (`TABLE_INVALID_CELL_CONTENT`). Inconsistent column counts or a missing separator row produce `TABLE_STRUCTURE_INVALID`. A literal pipe inside a cell is written `\|`.
 
 ### 8.4 Program listings
 
@@ -402,8 +403,9 @@ In the fence mode the lines are `FENCE_LINE` (kept exactly, including indentatio
 
 - **Identifiers:** the explicit ID (`attributes.id`) of every section, nested section and block is checked. An ID that is not a name gives `ID_INVALID` (and is not checked for duplicates). The first node with an ID owns it; later nodes with the same ID give `ID_DUPLICATE`.
 - **TOC level:** a section whose `tocLevel` is not an integer from 1 to 6, or that still carries a non-numeric `toc-level` attribute, gives `TOC_INVALID_LEVEL`.
-- **Content model:** the children of admonitions, list items, footnote definitions and block quotes follow section 7.5. A child that is not allowed gives the code of its parent: `ADMONITION_INVALID_CHILD`, `LIST_INVALID_CHILD`, `FOOTNOTE_INVALID_CHILD` or `BLOCKQUOTE_INVALID_CHILD`. Exceptions: an admonition that is a direct child of an admonition, a list item or a footnote definition gives `ADMONITION_INVALID_PARENT`; a block quote accepts paragraphs only. Raw HTML is allowed in admonitions, list items and footnote definitions (as pass-through, it is never examined). Figures, definition lists and footnote definitions are not allowed in any container.
+- **Content model:** the children of admonitions, list items, footnote definitions and block quotes follow section 7.5. A child that is not allowed gives the code of its parent: `ADMONITION_INVALID_CHILD`, `LIST_INVALID_CHILD`, `FOOTNOTE_INVALID_CHILD` or `BLOCKQUOTE_INVALID_CHILD`. Exceptions: an admonition that is a direct child of an admonition, a list item or a footnote definition gives `ADMONITION_INVALID_PARENT`; a block quote accepts paragraphs only. Raw HTML is allowed in admonitions, list items and footnote definitions (as pass-through, it is never examined). Figures, tables, definition lists and footnote definitions are not allowed in any container.
 - **List depth:** a list with three list ancestors (depth 4) gives `LIST_MAX_DEPTH_EXCEEDED`. Deeper lists are not reported again. Depth counts list ancestors however many other containers lie between.
+- **Inline images:** an `image` node that is not the single content of a figure paragraph gives `INLINE_IMAGE_NOT_ALLOWED` (in running text, headings, captions, table cells and so on).
 - **Inline-only content:** table cells (`TABLE_INVALID_CELL_CONTENT`) and the terms and definitions of definition lists (`DEFINITION_INVALID_CHILD`) are inline content. Inline HTML there shall not be an opening or closing tag of a block-level element: `address`, `article`, `aside`, `blockquote`, `dd`, `details`, `dialog`, `div`, `dl`, `dt`, `fieldset`, `figcaption`, `figure`, `footer`, `form`, `h1` to `h6`, `header`, `hgroup`, `hr`, `li`, `main`, `nav`, `ol`, `p`, `pre`, `section`, `table`, `tbody`, `td`, `tfoot`, `th`, `thead`, `tr`, `ul` (tag names are case-insensitive). Every such tag is reported, including those inside emphasis and links.
 - **Not validated here:** references, footnote labels, bibliography keys and the content of literal nodes (see synthesis).
 
@@ -420,5 +422,5 @@ In the fence mode the lines are `FENCE_LINE` (kept exactly, including indentatio
 - **Generated nodes:** bibliography `<dl data-type="bibliography">` with `<dt data-type="biblioentry" id="key">key</dt>` and `<dd data-type="bibliodescription">`; glossary `<dt data-type="glossterm">` and `<dd data-type="glossdef">`; index `<ol>` with `<li data-type="index-term">Term<a …></a><a …></a></li>` (locators follow the term without whitespace; CSS adds the separators); TOC `<nav data-type="toc">` with nested `<ol><li><a href="#id">Title</a>…</li></ol>`, a new nested list inside the last `<li>` whenever the level increases.
 - **Figures and tables:** the ID is emitted on `<figure>` and `<table>`.
 - **Index terms:** IDs `idx-1`, `idx-2`, ... in document order; they never collide with explicit IDs (a collision skips the number).
-- **Tables:** `<table><thead><tr><th>...</th></tr></thead><tbody><tr><td>...</td></tr></tbody></table>`; an `align` attribute is only written for non-default alignment.
+- **Tables:** `<figure data-type="table"><figcaption>…</figcaption><table><thead><tr><th>...</th></tr></thead><tbody><tr><td>...</td></tr></tbody></table></figure>`; an `align` attribute is only written for non-default alignment.
 - **Ordered lists:** `<ol start="3">` only when the start is not 1.

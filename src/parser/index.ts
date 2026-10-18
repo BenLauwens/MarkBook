@@ -368,8 +368,9 @@ function parseTable(
     context: Context,
     lines: Line[],
     i: number,
-    attributes: Attributes | undefined,
+    block: AttributeBlock | undefined,
 ): { node: BlockNode; next: number } {
+    const attributes = block?.attributes;
     let end = i;
     while (end < lines.length && isTableLine(lines[end] as Line) && !isBlank(lines[end] as Line)) end++;
     const rowOf = (line: Line): Inline[] =>
@@ -400,10 +401,17 @@ function parseTable(
         report(context, "TABLE_STRUCTURE_INVALID", trimmed(problem.line), problem.message);
     }
     const last = lines[end - 1] as Line;
+    const title = takeNamed(attributes, "title");
+    const titleRange = block?.values.title;
     const node = make<BlockNode>(
         context,
         "table",
-        { align: headerCells.map((_, index) => align?.[index] ?? null), header: headerCells, rows },
+        {
+            align: headerCells.map((_, index) => align?.[index] ?? null),
+            header: headerCells,
+            rows,
+            caption: title !== undefined && titleRange && title.length > 0 ? inline(context, [titleRange]) : undefined,
+        },
         attributes,
         { start: trimmed(header).start, end: trimmed(last).end },
     );
@@ -814,7 +822,7 @@ function parseBlocks(context: Context, lines: Line[], headings: boolean, depth: 
         }
 
         if (tableStarts(lines, i)) {
-            const result = parseTable(context, lines, i, take()?.attributes);
+            const result = parseTable(context, lines, i, take());
             out.push(result.node);
             i = result.next;
             continue;

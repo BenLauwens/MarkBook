@@ -282,6 +282,16 @@ test("an attribute block gives the table its ID", () => {
     assert.deepEqual(((blocks("{#t1}\n| A |\n|---|\n| 1 |") as Node[])[0] as Node).attributes, { id: "t1" });
 });
 
+test("the title attribute is the table caption and is not kept as an attribute", () => {
+    const table = (blocks('{#t1 title="Values"}\n| A |\n|---|\n| 1 |') as Node[])[0] as Node;
+    assert.deepEqual(table.caption, [t("Values")]);
+    assert.deepEqual(table.attributes, { id: "t1" });
+    const bare = (blocks('{title="Values"}\n| A |\n|---|\n| 1 |') as Node[])[0] as Node;
+    assert.deepEqual(bare.caption, [t("Values")]);
+    assert.equal(bare.attributes, undefined);
+    assert.equal(((blocks("| A |\n|---|\n| 1 |") as Node[])[0] as Node).caption, undefined);
+});
+
 test("a table without a separator row or with ragged rows is reported and kept", () => {
     assert.deepEqual(blockCodes("| A | B |\n| 1 | 2 |"), ["TABLE_STRUCTURE_INVALID"]);
     assert.deepEqual(blockCodes("| A | B |\n|---|---|\n| 1 |"), ["TABLE_STRUCTURE_INVALID"]);

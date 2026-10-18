@@ -100,6 +100,7 @@ export interface TableNode extends NodeBase {
     align: Alignment[];
     header: Inline[];
     rows: Inline[][];
+    caption?: Inline;
 }
 export interface ProgramListingNode extends NodeBase {
     type: "programListing";

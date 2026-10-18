@@ -77,15 +77,11 @@ test("TOC levels are integers from 1 to 6", () => {
     assert.deepEqual(codes('{data-type="toc"}\n# Contents\n'), []);
 });
 
-test("admonitions, list items and footnotes accept paragraphs, lists, tables, listings, equations and block quotes", () => {
+test("admonitions, list items and footnotes accept paragraphs, lists, listings, equations and block quotes", () => {
     const content = [
         "Paragraph.",
         "",
         "* item",
-        "",
-        "| a | b |",
-        "| - | - |",
-        "| 1 | 2 |",
         "",
         "```js",
         "code",
@@ -109,8 +105,9 @@ test("an admonition in an admonition, a list item or a footnote is ADMONITION_IN
     assert.deepEqual(bodyCodes("[^n]:\n\n    !!! tip\n\n        Inner."), ["ADMONITION_INVALID_PARENT"]);
 });
 
-test("figures, definition lists and footnote definitions are invalid in every container", () => {
+test("figures, tables, definition lists and footnote definitions are invalid in every container", () => {
     const figure = "![Alt](x.png)";
+    const table = "| a | b |\n| - | - |\n| 1 | 2 |";
     const definition = "Term\n: Meaning";
     const footnote = "[^f]:\n\n        Note.";
     const indent = (text: string) =>
@@ -119,13 +116,24 @@ test("figures, definition lists and footnote definitions are invalid in every co
             .map((line) => (line === "" ? "" : `    ${line}`))
             .join("\n");
 
-    for (const child of [figure, definition, footnote]) {
+    for (const child of [figure, table, definition, footnote]) {
         assert.deepEqual(bodyCodes(`!!! note\n\n${indent(child)}`), ["ADMONITION_INVALID_CHILD"], child);
         assert.deepEqual(bodyCodes(`* item\n\n${indent(child)}`), ["LIST_INVALID_CHILD"], child);
     }
-    for (const child of [figure, definition]) {
+    for (const child of [figure, table, definition]) {
         assert.deepEqual(bodyCodes(`[^n]:\n\n${indent(child)}`), ["FOOTNOTE_INVALID_CHILD"], child);
     }
+});
+
+test("an image is only allowed as a figure: every inline image is INLINE_IMAGE_NOT_ALLOWED", () => {
+    assert.deepEqual(bodyCodes("![Alt](x.png)"), []);
+    assert.deepEqual(bodyCodes("See ![Alt](x.png) here."), ["INLINE_IMAGE_NOT_ALLOWED"]);
+    assert.deepEqual(bodyCodes("*![Alt](x.png)*"), ["INLINE_IMAGE_NOT_ALLOWED"]);
+    assert.deepEqual(bodyCodes("![A](a.png) ![B](b.png)"), ["INLINE_IMAGE_NOT_ALLOWED", "INLINE_IMAGE_NOT_ALLOWED"]);
+    assert.deepEqual(bodyCodes("| a |\n| - |\n| ![A](a.png) |"), ["INLINE_IMAGE_NOT_ALLOWED"]);
+    assert.deepEqual(codes("# T ![A](a.png)\n"), ["INLINE_IMAGE_NOT_ALLOWED"]);
+    const [diagnostic] = run(body("See ![Alt](x.png) here."));
+    assert.equal(diagnostic?.location?.start.line, 3);
 });
 
 test("raw HTML is allowed in admonitions, list items and footnotes but not in block quotes", () => {

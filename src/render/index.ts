@@ -233,18 +233,23 @@ class Writer {
             const value = align[column];
             this.element(d, `<${name}${value ? ` align="${value}"` : ""}>`, name, inline(content));
         };
-        this.container(depth, `<table${attributesOf(node)}>`, "table", () => {
-            this.container(depth + 1, "<thead>", "thead", () => {
-                this.container(depth + 2, "<tr>", "tr", () => {
-                    (node.header as unknown[]).forEach((content, column) => cell("th", content, column, depth + 3));
-                });
-            });
-            this.container(depth + 1, "<tbody>", "tbody", () => {
-                for (const row of node.rows as unknown[][]) {
-                    this.container(depth + 2, "<tr>", "tr", () => {
-                        row.forEach((content, column) => cell("td", content, column, depth + 3));
+        this.container(depth, `<figure${attributesOf(node, [["data-type", "table"]])}>`, "figure", () => {
+            if (node.caption !== undefined) {
+                this.element(depth + 1, "<figcaption>", "figcaption", inline(node.caption));
+            }
+            this.container(depth + 1, "<table>", "table", () => {
+                this.container(depth + 2, "<thead>", "thead", () => {
+                    this.container(depth + 3, "<tr>", "tr", () => {
+                        (node.header as unknown[]).forEach((content, column) => cell("th", content, column, depth + 4));
                     });
-                }
+                });
+                this.container(depth + 2, "<tbody>", "tbody", () => {
+                    for (const row of node.rows as unknown[][]) {
+                        this.container(depth + 3, "<tr>", "tr", () => {
+                            row.forEach((content, column) => cell("td", content, column, depth + 4));
+                        });
+                    }
+                });
             });
         });
     }

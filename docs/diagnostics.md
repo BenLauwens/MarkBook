@@ -72,6 +72,7 @@ This file is the single catalog. The implementation shall define the codes in on
 | `FOOTNOTE_INVALID_CHILD`     | error    |
 | `TABLE_STRUCTURE_INVALID`    | error    |
 | `TABLE_INVALID_CELL_CONTENT` | error    |
+| `INLINE_IMAGE_NOT_ALLOWED`   | error    |
 
 ## Reserved
 
