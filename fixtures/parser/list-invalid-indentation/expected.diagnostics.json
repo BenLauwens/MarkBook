@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "LIST_INVALID_INDENTATION",
+    "message": "Content of a list item is indented by four spaces per level",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 4,
+        "column": 3,
+        "offset": 11
+      },
+      "end": {
+        "line": 4,
+        "column": 15,
+        "offset": 23
+      }
+    }
+  }
+]

@@ -1,0 +1,92 @@
+{
+  "type": "document",
+  "mode": "article",
+  "children": [
+    {
+      "type": "section",
+      "sectionType": "chapter",
+      "title": [
+        {
+          "type": "text",
+          "value": "T",
+          "location": {
+            "source": "source.md",
+            "start": {
+              "line": 1,
+              "column": 3,
+              "offset": 2
+            },
+            "end": {
+              "line": 1,
+              "column": 4,
+              "offset": 3
+            }
+          }
+        }
+      ],
+      "children": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "value": "It's the '90s, \"she said 'hi'\".",
+              "location": {
+                "source": "source.md",
+                "start": {
+                  "line": 3,
+                  "column": 1,
+                  "offset": 5
+                },
+                "end": {
+                  "line": 3,
+                  "column": 32,
+                  "offset": 36
+                }
+              }
+            }
+          ],
+          "location": {
+            "source": "source.md",
+            "start": {
+              "line": 3,
+              "column": 1,
+              "offset": 5
+            },
+            "end": {
+              "line": 3,
+              "column": 32,
+              "offset": 36
+            }
+          }
+        }
+      ],
+      "location": {
+        "source": "source.md",
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 3,
+          "column": 32,
+          "offset": 36
+        }
+      }
+    }
+  ],
+  "location": {
+    "source": "source.md",
+    "start": {
+      "line": 1,
+      "column": 1,
+      "offset": 0
+    },
+    "end": {
+      "line": 4,
+      "column": 1,
+      "offset": 37
+    }
+  }
+}

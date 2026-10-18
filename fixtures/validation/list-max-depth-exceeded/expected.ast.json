@@ -1,0 +1,349 @@
+{
+  "type": "document",
+  "mode": "article",
+  "children": [
+    {
+      "type": "section",
+      "sectionType": "chapter",
+      "title": [
+        {
+          "type": "text",
+          "value": "T",
+          "location": {
+            "source": "source.md",
+            "start": {
+              "line": 1,
+              "column": 3,
+              "offset": 2
+            },
+            "end": {
+              "line": 1,
+              "column": 4,
+              "offset": 3
+            }
+          }
+        }
+      ],
+      "children": [
+        {
+          "type": "list",
+          "ordered": false,
+          "tight": true,
+          "children": [
+            {
+              "type": "listItem",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "level 1",
+                      "location": {
+                        "source": "source.md",
+                        "start": {
+                          "line": 3,
+                          "column": 3,
+                          "offset": 7
+                        },
+                        "end": {
+                          "line": 3,
+                          "column": 10,
+                          "offset": 14
+                        }
+                      }
+                    }
+                  ],
+                  "location": {
+                    "source": "source.md",
+                    "start": {
+                      "line": 3,
+                      "column": 3,
+                      "offset": 7
+                    },
+                    "end": {
+                      "line": 3,
+                      "column": 10,
+                      "offset": 14
+                    }
+                  }
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "tight": true,
+                  "children": [
+                    {
+                      "type": "listItem",
+                      "children": [
+                        {
+                          "type": "paragraph",
+                          "children": [
+                            {
+                              "type": "text",
+                              "value": "level 2",
+                              "location": {
+                                "source": "source.md",
+                                "start": {
+                                  "line": 4,
+                                  "column": 7,
+                                  "offset": 21
+                                },
+                                "end": {
+                                  "line": 4,
+                                  "column": 14,
+                                  "offset": 28
+                                }
+                              }
+                            }
+                          ],
+                          "location": {
+                            "source": "source.md",
+                            "start": {
+                              "line": 4,
+                              "column": 7,
+                              "offset": 21
+                            },
+                            "end": {
+                              "line": 4,
+                              "column": 14,
+                              "offset": 28
+                            }
+                          }
+                        },
+                        {
+                          "type": "list",
+                          "ordered": false,
+                          "tight": true,
+                          "children": [
+                            {
+                              "type": "listItem",
+                              "children": [
+                                {
+                                  "type": "paragraph",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "value": "level 3",
+                                      "location": {
+                                        "source": "source.md",
+                                        "start": {
+                                          "line": 5,
+                                          "column": 11,
+                                          "offset": 39
+                                        },
+                                        "end": {
+                                          "line": 5,
+                                          "column": 18,
+                                          "offset": 46
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "location": {
+                                    "source": "source.md",
+                                    "start": {
+                                      "line": 5,
+                                      "column": 11,
+                                      "offset": 39
+                                    },
+                                    "end": {
+                                      "line": 5,
+                                      "column": 18,
+                                      "offset": 46
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "list",
+                                  "ordered": false,
+                                  "tight": true,
+                                  "children": [
+                                    {
+                                      "type": "listItem",
+                                      "children": [
+                                        {
+                                          "type": "paragraph",
+                                          "children": [
+                                            {
+                                              "type": "text",
+                                              "value": "level 4",
+                                              "location": {
+                                                "source": "source.md",
+                                                "start": {
+                                                  "line": 6,
+                                                  "column": 15,
+                                                  "offset": 61
+                                                },
+                                                "end": {
+                                                  "line": 6,
+                                                  "column": 22,
+                                                  "offset": 68
+                                                }
+                                              }
+                                            }
+                                          ],
+                                          "location": {
+                                            "source": "source.md",
+                                            "start": {
+                                              "line": 6,
+                                              "column": 15,
+                                              "offset": 61
+                                            },
+                                            "end": {
+                                              "line": 6,
+                                              "column": 22,
+                                              "offset": 68
+                                            }
+                                          }
+                                        }
+                                      ],
+                                      "location": {
+                                        "source": "source.md",
+                                        "start": {
+                                          "line": 6,
+                                          "column": 13,
+                                          "offset": 59
+                                        },
+                                        "end": {
+                                          "line": 6,
+                                          "column": 22,
+                                          "offset": 68
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "location": {
+                                    "source": "source.md",
+                                    "start": {
+                                      "line": 6,
+                                      "column": 13,
+                                      "offset": 59
+                                    },
+                                    "end": {
+                                      "line": 6,
+                                      "column": 22,
+                                      "offset": 68
+                                    }
+                                  }
+                                }
+                              ],
+                              "location": {
+                                "source": "source.md",
+                                "start": {
+                                  "line": 5,
+                                  "column": 9,
+                                  "offset": 37
+                                },
+                                "end": {
+                                  "line": 6,
+                                  "column": 22,
+                                  "offset": 68
+                                }
+                              }
+                            }
+                          ],
+                          "location": {
+                            "source": "source.md",
+                            "start": {
+                              "line": 5,
+                              "column": 9,
+                              "offset": 37
+                            },
+                            "end": {
+                              "line": 6,
+                              "column": 22,
+                              "offset": 68
+                            }
+                          }
+                        }
+                      ],
+                      "location": {
+                        "source": "source.md",
+                        "start": {
+                          "line": 4,
+                          "column": 5,
+                          "offset": 19
+                        },
+                        "end": {
+                          "line": 6,
+                          "column": 22,
+                          "offset": 68
+                        }
+                      }
+                    }
+                  ],
+                  "location": {
+                    "source": "source.md",
+                    "start": {
+                      "line": 4,
+                      "column": 5,
+                      "offset": 19
+                    },
+                    "end": {
+                      "line": 6,
+                      "column": 22,
+                      "offset": 68
+                    }
+                  }
+                }
+              ],
+              "location": {
+                "source": "source.md",
+                "start": {
+                  "line": 3,
+                  "column": 1,
+                  "offset": 5
+                },
+                "end": {
+                  "line": 6,
+                  "column": 22,
+                  "offset": 68
+                }
+              }
+            }
+          ],
+          "location": {
+            "source": "source.md",
+            "start": {
+              "line": 3,
+              "column": 1,
+              "offset": 5
+            },
+            "end": {
+              "line": 6,
+              "column": 22,
+              "offset": 68
+            }
+          }
+        }
+      ],
+      "location": {
+        "source": "source.md",
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 6,
+          "column": 22,
+          "offset": 68
+        }
+      }
+    }
+  ],
+  "location": {
+    "source": "source.md",
+    "start": {
+      "line": 1,
+      "column": 1,
+      "offset": 0
+    },
+    "end": {
+      "line": 7,
+      "column": 1,
+      "offset": 69
+    }
+  }
+}

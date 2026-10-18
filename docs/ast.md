@@ -1,0 +1,71 @@
+# AST
+
+The AST is the only internal representation. Parsing builds it, validation reads it, synthesis completes it and the renderer turns it into HTML. It is JSON-serializable, immutable after construction and never contains HTML strings except for raw HTML nodes.
+
+The TypeScript definitions live in `src/ast/` and shall match this file; the fixtures' `expected.ast.json` files are the executable reference.
+
+## Common properties
+
+```ts
+interface Node {
+    type: string;
+    attributes?: { id?: string; classes?: string[]; named?: Record<string, string> };
+    location?: SourceLocation; // absent on generated nodes
+    generated?: true; // set by synthesis
+}
+```
+
+- `attributes` holds the attribute block that precedes the node. Consumed attributes (`part`, `attribution`, `data-type` on top-level sections, `toc-level`) are stored in the dedicated fields below and not in `attributes`.
+- `Inline` below means `InlineNode[]`.
+- Serialization is canonical: keys appear in the order `type`, the node's own fields as listed here, `attributes`, `location`, `generated`. Optional fields that are absent are omitted, never `null` or `undefined`.
+
+## Block nodes
+
+| `type`            | Own fields                                                                       |
+| ----------------- | -------------------------------------------------------------------------------- |
+| `document`        | `mode: "article" \| "book"`, `children` (parts and sections)                      |
+| `part`            | `title: string`, `children` (top-level sections)                                 |
+| `section`         | `sectionType: string`, `title: Inline`, `tocLevel?: number`, `children`           |
+| `nestedSection`   | `level: 1..5` (sect1 to sect5), `title: Inline`, `children`                       |
+| `paragraph`       | `children: Inline`                                                               |
+| `figure`          | `src`, `alt`, `caption?: Inline`                                                 |
+| `table`           | `align: ("left" \| "center" \| "right" \| null)[]`, `header: Inline[]`, `rows: Inline[][]` |
+| `programListing`  | `language?`, `text` (exact)                                                      |
+| `equation`        | `tex` (exact)                                                                    |
+| `admonition`      | `kind`, `title?: Inline`, `children` (blocks)                                    |
+| `blockquote`      | `children` (paragraphs), `attribution?: Inline` (makes it an epigraph)            |
+| `list`            | `ordered: boolean`, `start?: number`, `tight: boolean`, `children` (`listItem`)   |
+| `listItem`        | `children` (blocks)                                                              |
+| `definitionList`  | `entries: { terms: Inline[]; definition: Inline }[]`                              |
+| `footnoteDefinition` | `label`, `children` (blocks)                                                  |
+| `rawHtml`         | `html` (exact)                                                                   |
+
+Notes:
+
+- `start` of a `list` is present for every ordered list (the number of the first marker, so possibly 1) and absent for unordered lists; the renderer writes `start` only when it is not 1.
+- A `list` is `tight` when no item holds more than one block other than nested lists and no blank line separates the items; the renderer then emits `<li>text</li>` without `<p>`.
+- `definitionList` entries with several terms share one definition.
+- Synthesis replaces the `definitionList` of a `bibliography` section by a `bibliography` node (`entries: { key: string; description: Inline }[]`) and that of a `glossary` section by a `glossary` node (`entries: { term: Inline; definition: Inline }[]`, sorted). It appends an `index` node (`entries: { term: string; locators: string[] }[]`, sorted; locators are index-term IDs) to the section typed `index` and a `toc` node (`entries: { target: string; level: number; title: Inline }[]`) to the section typed `toc`. All of them are marked `generated`.
+
+## Inline nodes
+
+| `type`              | Own fields                          |
+| ------------------- | ----------------------------------- |
+| `text`              | `value`                             |
+| `emphasis`, `strong` | `children: Inline`                 |
+| `inlineCode`        | `value` (exact, after unescaping `` \` ``) |
+| `inlineMath`        | `tex` (exact)                       |
+| `link`              | `href`, `children: Inline`          |
+| `image`             | `src`, `alt`, `title?`              |
+| `crossReference`    | `target` (an ID, without `#`)       |
+| `citation`          | `key`                               |
+| `footnoteReference` | `label`                             |
+| `indexTerm`         | `term: string`, `id?` (set by synthesis) |
+| `inlineHtml`        | `html` (exact)                      |
+
+## Rules
+
+- Every node produced by the parser carries a `location`.
+- Literal nodes (`inlineCode`, `inlineMath`, `programListing`, `equation`, `rawHtml`, `inlineHtml`) store their content verbatim.
+- Generated nodes (TOC, index and glossary entries, generated IDs) have `generated: true` and no `location`.
+- The mdast, hast and CommonMark ASTs are never used as the primary representation.

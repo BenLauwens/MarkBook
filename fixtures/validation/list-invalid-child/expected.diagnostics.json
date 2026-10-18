@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "LIST_INVALID_CHILD",
+    "message": "figure is not allowed in a listItem",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 5,
+        "column": 5,
+        "offset": 17
+      },
+      "end": {
+        "line": 5,
+        "column": 18,
+        "offset": 30
+      }
+    }
+  }
+]

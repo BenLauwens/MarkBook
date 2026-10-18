@@ -1,0 +1,210 @@
+{
+  "type": "document",
+  "mode": "article",
+  "children": [
+    {
+      "type": "section",
+      "sectionType": "chapter",
+      "title": [
+        {
+          "type": "text",
+          "value": "T",
+          "location": {
+            "source": "source.md",
+            "start": {
+              "line": 1,
+              "column": 3,
+              "offset": 2
+            },
+            "end": {
+              "line": 1,
+              "column": 4,
+              "offset": 3
+            }
+          }
+        }
+      ],
+      "children": [
+        {
+          "type": "table",
+          "align": [
+            null,
+            null
+          ],
+          "header": [
+            [
+              {
+                "type": "text",
+                "value": "a ",
+                "location": {
+                  "source": "source.md",
+                  "start": {
+                    "line": 3,
+                    "column": 3,
+                    "offset": 7
+                  },
+                  "end": {
+                    "line": 3,
+                    "column": 5,
+                    "offset": 9
+                  }
+                }
+              },
+              {
+                "type": "inlineHtml",
+                "html": "<div>",
+                "location": {
+                  "source": "source.md",
+                  "start": {
+                    "line": 3,
+                    "column": 5,
+                    "offset": 9
+                  },
+                  "end": {
+                    "line": 3,
+                    "column": 10,
+                    "offset": 14
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "value": "x",
+                "location": {
+                  "source": "source.md",
+                  "start": {
+                    "line": 3,
+                    "column": 10,
+                    "offset": 14
+                  },
+                  "end": {
+                    "line": 3,
+                    "column": 11,
+                    "offset": 15
+                  }
+                }
+              },
+              {
+                "type": "inlineHtml",
+                "html": "</div>",
+                "location": {
+                  "source": "source.md",
+                  "start": {
+                    "line": 3,
+                    "column": 11,
+                    "offset": 15
+                  },
+                  "end": {
+                    "line": 3,
+                    "column": 17,
+                    "offset": 21
+                  }
+                }
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "value": "b",
+                "location": {
+                  "source": "source.md",
+                  "start": {
+                    "line": 3,
+                    "column": 20,
+                    "offset": 24
+                  },
+                  "end": {
+                    "line": 3,
+                    "column": 21,
+                    "offset": 25
+                  }
+                }
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "type": "text",
+                  "value": "1",
+                  "location": {
+                    "source": "source.md",
+                    "start": {
+                      "line": 5,
+                      "column": 3,
+                      "offset": 40
+                    },
+                    "end": {
+                      "line": 5,
+                      "column": 4,
+                      "offset": 41
+                    }
+                  }
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "value": "2",
+                  "location": {
+                    "source": "source.md",
+                    "start": {
+                      "line": 5,
+                      "column": 7,
+                      "offset": 44
+                    },
+                    "end": {
+                      "line": 5,
+                      "column": 8,
+                      "offset": 45
+                    }
+                  }
+                }
+              ]
+            ]
+          ],
+          "location": {
+            "source": "source.md",
+            "start": {
+              "line": 3,
+              "column": 1,
+              "offset": 5
+            },
+            "end": {
+              "line": 5,
+              "column": 10,
+              "offset": 47
+            }
+          }
+        }
+      ],
+      "location": {
+        "source": "source.md",
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 5,
+          "column": 10,
+          "offset": 47
+        }
+      }
+    }
+  ],
+  "location": {
+    "source": "source.md",
+    "start": {
+      "line": 1,
+      "column": 1,
+      "offset": 0
+    },
+    "end": {
+      "line": 6,
+      "column": 1,
+      "offset": 48
+    }
+  }
+}

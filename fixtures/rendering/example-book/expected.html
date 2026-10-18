@@ -1,0 +1,453 @@
+<body data-type="book">
+<section data-type="halftitlepage" id="the-markbook-example">
+<h1>The MarkBook Example</h1>
+<p>A conformance book that uses every construct of the language.</p>
+</section>
+<section data-type="titlepage" id="the-markbook-example-2">
+<h1>The MarkBook Example</h1>
+<p>A Guided Tour of the Language</p>
+<p><strong>The MarkBook Authors</strong></p>
+</section>
+<section data-type="copyright-page" id="copyright">
+<h1>Copyright</h1>
+<p>Copyright (c) the MarkBook Authors. All rights reserved.</p>
+<p>This book is a test document. It is released under the licence of the MarkBook project.</p>
+</section>
+<section data-type="dedication" id="dedication">
+<h1>Dedication</h1>
+<p><em>For everyone who ever fought a page break.</em></p>
+</section>
+<section data-type="toc" id="contents">
+<h1>Contents</h1>
+<nav data-type="toc">
+<ol>
+<li><a href="#preface">Preface</a></li>
+<li><a href="#foreword">Foreword</a></li>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#part-i">Part I</a>
+<ol>
+<li><a href="#inline">Inline Elements</a>
+<ol>
+<li><a href="#emphasis">Emphasis and Code</a></li>
+<li><a href="#math-inline">Mathematics</a></li>
+<li><a href="#links">Links and References</a></li>
+<li><a href="#typography">Typography and Escapes</a></li>
+<li><a href="#terms">Index Terms</a></li>
+</ol>
+</li>
+<li><a href="#blocks">Block Elements</a>
+<ol>
+<li><a href="#lists">Lists</a></li>
+<li><a href="#definitions">Definition Lists</a></li>
+<li><a href="#quotes">Quotes and Epigraphs</a></li>
+<li><a href="#admonitions">Admonitions</a></li>
+<li><a href="#figures">Figures</a></li>
+<li><a href="#tables">Tables</a></li>
+<li><a href="#listings">Program Listings</a></li>
+<li><a href="#equations">Equations</a></li>
+<li><a href="#raw">Raw HTML</a></li>
+<li><a href="#attributes">Attributes</a></li>
+<li><a href="#nested">Nested Sections</a>
+<ol>
+<li><a href="#nested-1">Level Three</a></li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li><a href="#part-ii">Part II</a>
+<ol>
+<li><a href="#synthesis">Generated Content</a>
+<ol>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#size-and-weight">Size and Weight</a></li>
+<li><a href="#größe-maß">Größe &amp; Maß</a></li>
+<li><a href="#repeated">Repeated</a></li>
+<li><a href="#repeated-2">Repeated</a></li>
+<li><a href="#footnotes">Footnotes in Depth</a></li>
+<li><a href="#generated">Generated Sections</a></li>
+</ol>
+</li>
+<li><a href="#appendix">Appendix: Cheat Sheet</a>
+<ol>
+<li><a href="#cheat">Syntax at a Glance</a></li>
+</ol>
+</li>
+<li><a href="#references">References</a></li>
+<li><a href="#glossary">Glossary</a></li>
+<li><a href="#index">Index</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+<section data-type="preface" id="preface">
+<h1>Preface</h1>
+<p>This book exercises every construct of the MarkBook language, so that a single compilation shows the whole pipeline: parsing, synthesis, HTMLBook output, and the pagination done by the browser.</p>
+<p>It is also the reference example for the page template. Each chapter is short on purpose; the interesting part is the markup.</p>
+</section>
+<section data-type="foreword" id="foreword">
+<h1>Foreword</h1>
+<p>A foreword is written by someone else. Like the preface, it is mainmatter and is numbered with Roman numerals.</p>
+</section>
+<section data-type="introduction" id="introduction">
+<h1>Introduction</h1>
+<p>The book has three chapters in two parts, an appendix, a bibliography, a glossary and an index. The chapters are <a href="#inline" data-type="xref"></a>, <a href="#blocks" data-type="xref"></a> and <a href="#synthesis" data-type="xref"></a>.</p>
+</section>
+<div data-type="part" id="part-i">
+<h1>Part I</h1>
+<section data-type="chapter" id="inline">
+<h1>Inline Elements</h1>
+<blockquote data-type="epigraph">
+<p>Beware of bugs in the above code; I have only proved it correct, not tried it.</p>
+<p data-type="attribution">Donald E. Knuth</p>
+</blockquote>
+<section data-type="sect1" id="emphasis">
+<h1>Emphasis and Code</h1>
+<p>Text can be <em>emphasized</em>, <em>emphasized again</em>, <strong>strong</strong>, or <strong>strong again</strong>. Code is written with backticks: <code>npm install</code>. A code span may contain a backtick when it is escaped: <code>a`b</code>. Inline HTML such as <kbd>Ctrl</kbd> is preserved exactly, and so is <code>&lt;b&gt;markup&lt;/b&gt;</code> inside code.</p>
+<p>An image inside running text, <img src="images/dot.svg" alt="a dot" />, stays an inline image.</p>
+</section>
+<section data-type="sect1" id="math-inline">
+<h1>Mathematics</h1>
+<p>Inline mathematics uses double backticks: the famous identity is <span class="math-tex" data-type="tex">\(E = mc^2\)</span>, and <span class="math-tex" data-type="tex">\(\sum_{i=1}^{n} i = \frac{n(n+1)}{2}\)</span> is another one. The braces and backslashes inside are not touched. A full equation is shown in <a href="#eq-einstein" data-type="xref"></a>.</p>
+</section>
+<section data-type="sect1" id="links">
+<h1>Links and References</h1>
+<p>An external link looks like <a href="https://example.org/markbook">the MarkBook site</a>. A plain URL such as https://example.org stays text.</p>
+<p>Cross references use <code>#id</code> and are filled in by CSS: see <a href="#installation" data-type="xref"></a>, <a href="#tbl-constructs" data-type="xref"></a>, <a href="#fig-pipeline" data-type="xref"></a> and <a href="#eq-einstein" data-type="xref"></a>.</p>
+<p>Citations point to the bibliography: <a href="#knuth84" data-type="biblioref">knuth84</a> describes TeX and <a href="#lamport94" data-type="biblioref">lamport94</a> describes LaTeX.</p>
+<p>Footnotes have a reference and a definition.<a href="#fn-history" data-type="footnote"></a> A second note follows.<a href="#fn-typography" data-type="footnote"></a></p>
+<div data-type="footnote" id="fn-history">
+<p>TeX was first released in 1978.</p>
+</div>
+<div data-type="footnote" id="fn-typography">
+<p>The typography rules are listed in the next section.</p>
+</div>
+</section>
+<section data-type="sect1" id="typography">
+<h1>Typography and Escapes</h1>
+<p>Typography is applied to plain text only: an ellipsis… an en dash for ranges 10–20, an em dash—like this—and “curly” quotes with it’s apostrophes.</p>
+<p>Escapes suppress it: ... stays three dots, 1--2 stays two hyphens, and "straight" quotes stay straight. Other escapes: *not emphasis*, _not emphasis_, [not a link], {not a term\}, a literal pipe | and a backslash .</p>
+<p># This line does not start a heading.</p>
+<p>Code and math are never changed: <code>"a" -- b...</code> and <span class="math-tex" data-type="tex">\(a -- b...\)</span>.</p>
+</section>
+<section data-type="sect1" id="terms">
+<h1>Index Terms</h1>
+<p>Index terms are marked inline: <span data-type="index-term" id="idx-1">HTMLBook</span> is the target vocabulary, <span data-type="index-term" id="idx-2">Paged.js</span> paginates the output and <span data-type="index-term" id="idx-3">Temml</span> renders the <span data-type="index-term" id="idx-4">mathematics</span>. The <span data-type="index-term" id="idx-5">HTMLBook</span> term occurs twice on purpose.</p>
+</section>
+</section>
+<section data-type="chapter" id="blocks">
+<h1>Block Elements</h1>
+<section data-type="sect1" id="lists">
+<h1>Lists</h1>
+<p>An unordered list with three markers and nesting up to the maximum depth:</p>
+<ul>
+<li>First item</li>
+<li>Second item
+<ul>
+<li>Nested item</li>
+<li>Another nested item
+<ul>
+<li>Deepest item</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Third item with <em>inline</em> markup</li>
+</ul>
+<p>An ordered list that starts at 3, and one that uses the <code>)</code> marker:</p>
+<ol start="3">
+<li>Third</li>
+<li>Fourth</li>
+<li>Fifth</li>
+</ol>
+<ol>
+<li>One</li>
+<li>Two</li>
+</ol>
+<p>A loose list whose items hold several blocks:</p>
+<ul>
+<li>
+<p>An item with a paragraph.</p>
+<p>A second paragraph in the same item.</p>
+<pre data-type="program-listing" data-code-language="ts">const inItem = true;</pre>
+</li>
+<li>
+<p>An item with a quote.</p>
+<blockquote>
+<p>Quoted inside a list item.</p>
+</blockquote>
+</li>
+</ul>
+</section>
+<section data-type="sect1" id="definitions">
+<h1>Definition Lists</h1>
+<dl>
+<dt>HTMLBook</dt>
+<dd>A vocabulary for publishing.</dd>
+<dt>JS</dt>
+<dt>JavaScript</dt>
+<dd>A programming language.</dd>
+</dl>
+</section>
+<section data-type="sect1" id="quotes">
+<h1>Quotes and Epigraphs</h1>
+<blockquote>
+<p>A plain block quote with one paragraph.</p>
+<p>And a second paragraph.</p>
+</blockquote>
+<blockquote data-type="epigraph">
+<p>An epigraph carries an attribution.</p>
+<p data-type="attribution">Anonymous</p>
+</blockquote>
+</section>
+<section data-type="sect1" id="admonitions">
+<h1>Admonitions</h1>
+<p>MarkBook declares no admonition types; the kind is any lowercase word.</p>
+<div data-type="note">
+<h5>Important</h5>
+<p>A note with a title and a list:</p>
+<ul>
+<li>one</li>
+<li>two</li>
+</ul>
+</div>
+<div data-type="warning">
+<p>A warning without a title.</p>
+</div>
+<aside data-type="sidebar">
+<h5>Aside</h5>
+<p>A sidebar becomes an <code>aside</code> element.</p>
+</aside>
+</section>
+<section data-type="sect1" id="figures">
+<h1>Figures</h1>
+<p>A figure is an image alone in its paragraph. The link text is the alt text and the title is the caption.</p>
+<figure id="fig-pipeline">
+<img src="images/architecture.svg" alt="Processing pipeline" />
+<figcaption>From sources to HTMLBook</figcaption>
+</figure>
+<p>An image without a title has no caption:</p>
+<figure>
+<img src="images/architecture.svg" alt="Another pipeline" />
+</figure>
+</section>
+<section data-type="sect1" id="tables">
+<h1>Tables</h1>
+<table id="tbl-constructs">
+<thead>
+<tr>
+<th align="left">Construct</th>
+<th align="center">Kind</th>
+<th align="right">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Heading</td>
+<td align="center">block</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td align="left">Emphasis</td>
+<td align="center">inline</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td align="left">A | pipe</td>
+<td align="center">inline</td>
+<td align="right">10</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section data-type="sect1" id="listings">
+<h1>Program Listings</h1>
+<pre data-type="program-listing" data-code-language="ts">function greet(name: string): string {
+    return `Hello, ${name}! &lt;b&gt;&amp;amp;&lt;/b&gt;`;
+}</pre>
+<pre data-type="program-listing">A listing without a language, with  *no*  markup  and "straight" quotes...</pre>
+</section>
+<section data-type="sect1" id="equations">
+<h1>Equations</h1>
+<div data-type="equation" id="eq-einstein" class="math-tex">
+\[
+E = mc^2
+\]
+</div>
+<div data-type="equation" id="eq-gauss" class="math-tex">
+\[
+\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}
+\]
+</div>
+<p>An equation without an explicit ID gets no ID:</p>
+<div data-type="equation" class="math-tex">
+\[
+a^2 + b^2 = c^2
+\]
+</div>
+</section>
+<section data-type="sect1" id="raw">
+<h1>Raw HTML</h1>
+<div class="callout">
+<p>This block is <em>raw HTML</em> and is never rewritten -- not even "typography".</p>
+</div>
+</section>
+<section data-type="sect1" id="attributes">
+<h1>Attributes</h1>
+<p id="featured" class="highlight" lang="en">This paragraph carries an ID, a class and a custom attribute.</p>
+<p class="one two">Several classes are allowed.</p>
+</section>
+<section data-type="sect1" id="nested">
+<h1>Nested Sections</h1>
+<section data-type="sect2" id="nested-1">
+<h1>Level Three</h1>
+<section data-type="sect3" id="nested-2">
+<h1>Level Four</h1>
+<section data-type="sect4" id="nested-3">
+<h1>Level Five</h1>
+<section data-type="sect5" id="nested-4">
+<h1>Level Six</h1>
+<p>The deepest section.</p>
+</section>
+</section>
+</section>
+</section>
+</section>
+</section>
+</div>
+<div data-type="part" id="part-ii">
+<h1>Part II</h1>
+<section data-type="chapter" id="synthesis">
+<h1>Generated Content</h1>
+<p>Everything in this chapter depends on the whole book: identifiers, references, notes and the generated sections at the end.</p>
+<section data-type="sect1" id="installation">
+<h1>Installation</h1>
+<p>Run <code>npm install markbook</code>. Heading identifiers are generated from the title when no explicit ID is given, so the following headings receive the IDs <code>size-and-weight</code>, <code>größe-maß</code> and <code>repeated</code>, <code>repeated-2</code>.</p>
+</section>
+<section data-type="sect1" id="size-and-weight">
+<h1>Size and Weight</h1>
+<p>Slugs keep Unicode letters.</p>
+</section>
+<section data-type="sect1" id="größe-maß">
+<h1>Größe &amp; Maß</h1>
+<p>Both headings above resolve to different IDs.</p>
+</section>
+<section data-type="sect1" id="repeated">
+<h1>Repeated</h1>
+<p>First occurrence.<a href="#fn-first" data-type="footnote"></a></p>
+<div data-type="footnote" id="fn-first">
+<p>Footnote labels are unique across the whole book.</p>
+</div>
+</section>
+<section data-type="sect1" id="repeated-2">
+<h1>Repeated</h1>
+<p>Second occurrence receives a numeric suffix.</p>
+</section>
+<section data-type="sect1" id="footnotes">
+<h1>Footnotes in Depth</h1>
+<p>A footnote definition may hold several blocks.<a href="#fn-rich" data-type="footnote"></a></p>
+<div data-type="footnote" id="fn-rich">
+<p>A paragraph.</p>
+<ul>
+<li>a list item</li>
+<li>another list item</li>
+</ul>
+<pre data-type="program-listing" data-code-language="ts">const note = "listing in a footnote";</pre>
+</div>
+</section>
+<section data-type="sect1" id="generated">
+<h1>Generated Sections</h1>
+<p>The contents, the bibliography, the glossary and the index at the end of the book are produced by synthesis. The index lists <span data-type="index-term" id="idx-6">Paged.js</span>, <span data-type="index-term" id="idx-7">Temml</span> and <span data-type="index-term" id="idx-8">HTMLBook</span>; the glossary defines the main terms and the bibliography lists <a href="#knuth84" data-type="biblioref">knuth84</a> and <a href="#lamport94" data-type="biblioref">lamport94</a>. See also <a href="#footnotes" data-type="xref"></a> and <a href="#tbl-constructs" data-type="xref"></a>.</p>
+</section>
+</section>
+</div>
+<section data-type="appendix" id="appendix">
+<h1>Appendix: Cheat Sheet</h1>
+<section data-type="sect1" id="cheat">
+<h1>Syntax at a Glance</h1>
+<table>
+<thead>
+<tr>
+<th align="left">Construct</th>
+<th align="left">Syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Section type</td>
+<td align="left"><code>{data-type="chapter"}</code></td>
+</tr>
+<tr>
+<td align="left">Part</td>
+<td align="left"><code>{part="Part I"}</code></td>
+</tr>
+<tr>
+<td align="left">Index term</td>
+<td align="left"><code>{term}</code></td>
+</tr>
+<tr>
+<td align="left">Cross reference</td>
+<td align="left"><code>[#id]</code></td>
+</tr>
+<tr>
+<td align="left">Citation</td>
+<td align="left"><code>[@key]</code></td>
+</tr>
+<tr>
+<td align="left">Footnote</td>
+<td align="left"><code>[^label]</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section data-type="bibliography" id="references">
+<h1>References</h1>
+<dl data-type="bibliography">
+<dt data-type="biblioentry" id="lamport94">lamport94</dt>
+<dd data-type="bibliodescription">Lamport, Leslie. LaTeX: A Document Preparation System. Addison-Wesley, 1994.</dd>
+<dt data-type="biblioentry" id="knuth84">knuth84</dt>
+<dd data-type="bibliodescription">Knuth, Donald E. The TeXbook. Addison-Wesley, 1984.</dd>
+</dl>
+</section>
+<section data-type="glossary" id="glossary">
+<h1>Glossary</h1>
+<dl data-type="glossary">
+<dt data-type="glossterm">HTMLBook</dt>
+<dd data-type="glossdef">A semantic HTML vocabulary for books.</dd>
+<dt data-type="glossterm">Paged.js</dt>
+<dd data-type="glossdef">A polyfill for CSS paged media.</dd>
+<dt data-type="glossterm">Temml</dt>
+<dd data-type="glossdef">A JavaScript library that converts LaTeX to MathML.</dd>
+<dt data-type="glossterm">Ärger</dt>
+<dd data-type="glossdef">Sorting is locale-independent, so this entry follows the ASCII terms.</dd>
+</dl>
+</section>
+<section data-type="index" id="index">
+<h1>Index</h1>
+<ol>
+<li data-type="index-term">HTMLBook<a href="#idx-1" data-type="index-locator"></a><a href="#idx-5" data-type="index-locator"></a><a href="#idx-8" data-type="index-locator"></a></li>
+<li data-type="index-term">mathematics<a href="#idx-4" data-type="index-locator"></a></li>
+<li data-type="index-term">Paged.js<a href="#idx-2" data-type="index-locator"></a><a href="#idx-6" data-type="index-locator"></a></li>
+<li data-type="index-term">Temml<a href="#idx-3" data-type="index-locator"></a><a href="#idx-7" data-type="index-locator"></a></li>
+</ol>
+</section>
+<section data-type="acknowledgments" id="acknowledgments">
+<h1>Acknowledgments</h1>
+<p>Thanks to the authors of Temml, Paged.js and the STIX fonts.</p>
+</section>
+<section data-type="afterword" id="afterword">
+<h1>Afterword</h1>
+<p>Backmatter is not numbered.</p>
+</section>
+<section data-type="conclusion" id="conclusion">
+<h1>Conclusion</h1>
+<p>Every construct of the language appears at least once in this book.</p>
+</section>
+<section data-type="colophon" id="colophon">
+<h1>Colophon</h1>
+<p>Set in STIX Two Text and JuliaMono with MarkBook, Temml and Paged.js.</p>
+</section>
+</body>

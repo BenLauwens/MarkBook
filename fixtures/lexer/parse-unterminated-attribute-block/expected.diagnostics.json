@@ -1,0 +1,56 @@
+[
+  {
+    "severity": "error",
+    "code": "PARSE_UNTERMINATED_ATTRIBUTE_BLOCK",
+    "message": "The attribute block has no closing brace",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 1,
+        "column": 1,
+        "offset": 0
+      },
+      "end": {
+        "line": 1,
+        "column": 11,
+        "offset": 10
+      }
+    }
+  },
+  {
+    "severity": "error",
+    "code": "SECTION_MISSING_H1",
+    "message": "The source does not start with a level-1 heading",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 1,
+        "column": 1,
+        "offset": 0
+      },
+      "end": {
+        "line": 1,
+        "column": 11,
+        "offset": 10
+      }
+    }
+  },
+  {
+    "severity": "error",
+    "code": "SECTION_MULTIPLE_H1",
+    "message": "A source has exactly one level-1 heading",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 2,
+        "column": 1,
+        "offset": 11
+      },
+      "end": {
+        "line": 2,
+        "column": 4,
+        "offset": 14
+      }
+    }
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "SECTION_LEVEL_SKIP",
+    "message": "A heading level is skipped",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 3,
+        "column": 1,
+        "offset": 5
+      },
+      "end": {
+        "line": 3,
+        "column": 13,
+        "offset": 17
+      }
+    }
+  }
+]

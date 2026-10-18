@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "SECTION_MISSING_H1",
+    "message": "The source does not start with a level-1 heading",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 1,
+        "column": 1,
+        "offset": 0
+      },
+      "end": {
+        "line": 1,
+        "column": 25,
+        "offset": 24
+      }
+    }
+  }
+]

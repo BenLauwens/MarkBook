@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "XREF_NOT_FOUND",
+    "message": "The cross reference target \"nowhere\" does not exist",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 3,
+        "column": 5,
+        "offset": 9
+      },
+      "end": {
+        "line": 3,
+        "column": 15,
+        "offset": 19
+      }
+    }
+  }
+]

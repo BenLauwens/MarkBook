@@ -1,0 +1,26 @@
+<body data-type="book">
+<section data-type="toc" id="contents">
+<h1>Contents</h1>
+<nav data-type="toc">
+<ol>
+<li><a href="#one">One</a>
+<ol>
+<li><a href="#part-a">Part A</a></li>
+</ol>
+</li>
+<li><a href="#two">Two</a></li>
+</ol>
+</nav>
+</section>
+<section data-type="chapter" id="one">
+<h1>One</h1>
+<section data-type="sect1" id="part-a">
+<h1>Part A</h1>
+<p>See <a href="#two" data-type="xref"></a>.</p>
+</section>
+</section>
+<section data-type="chapter" id="two">
+<h1>Two</h1>
+<p>Back to <a href="#one" data-type="xref"></a>.</p>
+</section>
+</body>

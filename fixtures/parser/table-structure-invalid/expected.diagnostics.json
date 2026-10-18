@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "TABLE_STRUCTURE_INVALID",
+    "message": "The table has no separator row",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 3,
+        "column": 1,
+        "offset": 5
+      },
+      "end": {
+        "line": 3,
+        "column": 10,
+        "offset": 14
+      }
+    }
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "warning",
+    "code": "BIBLIO_EMPTY",
+    "message": "The bibliography section has no entries",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 1,
+        "column": 1,
+        "offset": 0
+      },
+      "end": {
+        "line": 2,
+        "column": 13,
+        "offset": 39
+      }
+    }
+  }
+]

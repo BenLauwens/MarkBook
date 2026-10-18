@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "warning",
+    "code": "GLOSSARY_DUPLICATE_TERM",
+    "message": "The glossary term \"Term\" is defined more than once; the first definition is kept",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 7,
+        "column": 1,
+        "offset": 51
+      },
+      "end": {
+        "line": 7,
+        "column": 5,
+        "offset": 55
+      }
+    }
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "ATTRIBUTE_ON_RAW_HTML",
+    "message": "Attribute blocks cannot precede raw HTML",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 3,
+        "column": 1,
+        "offset": 5
+      },
+      "end": {
+        "line": 3,
+        "column": 5,
+        "offset": 9
+      }
+    }
+  }
+]

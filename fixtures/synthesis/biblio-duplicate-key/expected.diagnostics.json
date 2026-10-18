@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "BIBLIO_DUPLICATE_KEY",
+    "message": "The bibliography key \"a\" is defined more than once",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 7,
+        "column": 1,
+        "offset": 54
+      },
+      "end": {
+        "line": 7,
+        "column": 3,
+        "offset": 56
+      }
+    }
+  }
+]

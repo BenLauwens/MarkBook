@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "FOOTNOTE_DUPLICATE_DEFINITION",
+    "message": "The footnote \"a\" is defined more than once",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 9,
+        "column": 1,
+        "offset": 33
+      },
+      "end": {
+        "line": 11,
+        "column": 9,
+        "offset": 48
+      }
+    }
+  }
+]

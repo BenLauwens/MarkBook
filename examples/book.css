@@ -1,0 +1,408 @@
+/* MarkBook example stylesheet for Paged.js. Adapt it freely; it is not part of the language. */
+
+@font-face {
+    font-family: "STIX Two Text";
+    src: url("fonts/STIXTwoText-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face {
+    font-family: "STIX Two Text";
+    src: url("fonts/STIXTwoText-Italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+}
+@font-face {
+    font-family: "STIX Two Text";
+    src: url("fonts/STIXTwoText-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+}
+@font-face {
+    font-family: "STIX Two Text";
+    src: url("fonts/STIXTwoText-BoldItalic.woff2") format("woff2");
+    font-weight: 700;
+    font-style: italic;
+}
+@font-face {
+    font-family: "STIX Two Math";
+    src: url("fonts/STIXTwoMath-Regular.woff2") format("woff2");
+}
+@font-face {
+    font-family: "JuliaMono";
+    src: url("fonts/JuliaMono-Regular.woff2") format("woff2");
+}
+
+/* Page layout: A4, mirrored margins */
+
+@page {
+    size: A4;
+    margin: 2.5cm 2cm 2.5cm 4cm;
+    font-family: "STIX Two Text", serif;
+    font-size: 9pt;
+}
+@page :left {
+    margin: 2.5cm 4cm 2.5cm 2cm;
+}
+
+@page numbered:left {
+    @bottom-left {
+        content: counter(page);
+    }
+    @bottom-right {
+        content: string(top-title);
+        font-style: italic;
+    }
+}
+@page numbered:right {
+    @bottom-right {
+        content: counter(page);
+    }
+    @bottom-left {
+        content: string(sect-title);
+        font-style: italic;
+    }
+}
+@page numbered:first {
+    @bottom-left {
+        content: none;
+    }
+    @bottom-right {
+        content: none;
+    }
+    @bottom-center {
+        content: counter(page);
+    }
+}
+@page roman {
+    @bottom-center {
+        content: counter(page, lower-roman);
+    }
+}
+@page unnumbered {
+    @bottom-center {
+        content: none;
+    }
+}
+
+/* Page numbering by matter */
+
+[data-type="halftitlepage"],
+[data-type="titlepage"],
+[data-type="copyright-page"],
+[data-type="dedication"],
+[data-type="acknowledgments"],
+[data-type="afterword"],
+[data-type="conclusion"],
+[data-type="colophon"] {
+    page: unnumbered;
+}
+[data-type="preface"],
+[data-type="foreword"],
+[data-type="introduction"],
+[data-type="toc"] {
+    page: roman;
+}
+[data-type="chapter"],
+[data-type="appendix"],
+[data-type="bibliography"],
+[data-type="glossary"],
+[data-type="index"],
+[data-type="part"] {
+    page: numbered;
+}
+[data-type="part"]:first-of-type,
+body > section[data-type="chapter"]:first-of-type {
+    counter-reset: page 1;
+}
+body > section,
+[data-type="part"] {
+    break-before: recto;
+}
+
+/* Typography */
+
+html {
+    font-family: "STIX Two Text", serif;
+    font-size: 11pt;
+    line-height: 1.35;
+    hyphens: auto;
+}
+body {
+    margin: 0;
+}
+p {
+    margin: 0;
+    text-align: justify;
+}
+p + p {
+    text-indent: 1.2em;
+}
+code,
+pre {
+    font-family: "JuliaMono", monospace;
+    font-size: 0.88em;
+}
+pre[data-type="program-listing"] {
+    margin: 0.8em 0;
+    padding: 0.4em 0.6em;
+    background: #f5f5f5;
+    white-space: pre-wrap;
+    break-inside: avoid;
+}
+math {
+    font-family: "STIX Two Math", math;
+}
+blockquote {
+    margin: 0.8em 1.5em;
+    font-style: italic;
+}
+blockquote > p[data-type="attribution"] {
+    text-align: right;
+    font-style: normal;
+}
+blockquote > p[data-type="attribution"]::before {
+    content: "\2014\00a0";
+}
+dl dt {
+    font-weight: 700;
+}
+dl dd {
+    margin: 0 0 0.4em 1.5em;
+}
+ul,
+ol {
+    margin: 0.5em 0;
+    padding-left: 1.5em;
+}
+img {
+    max-width: 100%;
+}
+.callout {
+    border: 0.5pt solid #888;
+    padding: 0.4em 0.8em;
+    margin: 0.8em 0;
+}
+
+/* Headings */
+
+h1 {
+    margin: 1.2em 0 0.4em;
+    font-weight: 700;
+    break-after: avoid;
+}
+body > section > h1,
+[data-type="part"] > h1 {
+    font-size: 1.8em;
+    margin: 0 0 1em;
+}
+[data-type="part"] > h1 {
+    text-align: center;
+    margin-top: 30%;
+}
+section[data-type="sect1"] > h1 {
+    font-size: 1.3em;
+}
+section[data-type="sect2"] > h1 {
+    font-size: 1.15em;
+}
+section[data-type="sect3"] > h1,
+section[data-type="sect4"] > h1,
+section[data-type="sect5"] > h1 {
+    font-size: 1em;
+    font-style: italic;
+}
+[data-type="halftitlepage"] > h1,
+[data-type="titlepage"] > h1 {
+    margin-top: 30%;
+    text-align: center;
+    font-size: 2.4em;
+}
+[data-type="titlepage"] p,
+[data-type="halftitlepage"] p {
+    text-align: center;
+    text-indent: 0;
+}
+
+/* Only sect1 headings are numbered, and only in CSS */
+
+body > section,
+[data-type="part"] > section {
+    counter-reset: sect1;
+}
+section[data-type="sect1"] {
+    counter-increment: sect1;
+}
+section[data-type="sect1"] > h1::before {
+    content: counter(sect1) ". ";
+}
+
+/* Running titles */
+
+body > section > h1,
+[data-type="part"] > section > h1 {
+    string-set: top-title content(text);
+}
+section[data-type="sect1"] > h1 {
+    string-set: sect-title content(text);
+}
+
+/* Containers */
+
+div[data-type="note"],
+div[data-type="warning"],
+aside[data-type="sidebar"] {
+    margin: 0.8em 0;
+    padding: 0.4em 0.8em;
+    border-left: 2pt solid #666;
+    break-inside: avoid;
+}
+div[data-type="warning"] {
+    border-left-color: #a33;
+}
+aside[data-type="sidebar"] {
+    background: #f5f5f5;
+}
+div[data-type] > h5,
+aside[data-type="sidebar"] > h5 {
+    margin: 0 0 0.3em;
+    font-size: 1em;
+}
+
+figure {
+    margin: 1em 0;
+    text-align: center;
+    break-inside: avoid;
+}
+figcaption {
+    font-size: 10pt;
+    font-style: italic;
+}
+figure {
+    counter-increment: figure;
+}
+figcaption::before {
+    content: "Figure " counter(figure) ". ";
+}
+
+table {
+    margin: 1em auto;
+    border-collapse: collapse;
+    break-inside: avoid;
+    counter-increment: table;
+}
+th,
+td {
+    padding: 0.2em 0.6em;
+    border-bottom: 0.5pt solid #888;
+}
+thead th {
+    border-top: 1pt solid #000;
+    border-bottom: 1pt solid #000;
+}
+
+div[data-type="equation"] {
+    margin: 0.8em 0;
+    text-align: center;
+    counter-increment: equation;
+}
+
+/* Cross references: the text is generated here, never stored in HTML.
+   The template uses the ID prefixes eq-, fig- and tbl- to pick a label;
+   every other target shows its heading title. */
+
+a[data-type="xref"] {
+    color: inherit;
+    text-decoration: none;
+}
+a[data-type="xref"]::after {
+    content: target-text(attr(href), content());
+}
+a[data-type="xref"][href^="#eq-"]::after {
+    content: "Equation " target-counter(attr(href), equation);
+}
+a[data-type="xref"][href^="#fig-"]::after {
+    content: "Figure " target-counter(attr(href), figure);
+}
+a[data-type="xref"][href^="#tbl-"]::after {
+    content: "Table " target-counter(attr(href), table);
+}
+a[data-type="biblioref"]::before {
+    content: "[";
+}
+a[data-type="biblioref"]::after {
+    content: "]";
+}
+a {
+    color: inherit;
+}
+
+/* Footnotes */
+
+div[data-type="footnote"] {
+    float: footnote;
+    counter-increment: footnote;
+    font-size: 9pt;
+}
+div[data-type="footnote"]::footnote-call {
+    content: none;
+}
+div[data-type="footnote"]::footnote-marker {
+    content: counter(footnote) ". ";
+}
+a[data-type="footnote"] {
+    vertical-align: super;
+    font-size: 0.75em;
+    text-decoration: none;
+}
+a[data-type="footnote"]::after {
+    content: target-counter(attr(href), footnote);
+}
+@page {
+    @footnote {
+        border-top: 0.5pt solid #000;
+        padding-top: 0.3em;
+    }
+}
+
+/* Bibliography, glossary, index */
+
+dl[data-type="bibliography"] dt {
+    font-weight: 400;
+}
+dl[data-type="bibliography"] dt::before {
+    content: "[";
+}
+dl[data-type="bibliography"] dt::after {
+    content: "]";
+}
+dl[data-type="glossary"] dd {
+    margin-bottom: 0.5em;
+}
+[data-type="index"] ol {
+    list-style: none;
+    padding: 0;
+    columns: 2;
+}
+a[data-type="index-locator"] {
+    text-decoration: none;
+}
+a[data-type="index-locator"]::after {
+    content: ", " target-counter(attr(href), page);
+}
+
+/* Table of contents */
+
+nav[data-type="toc"] ol {
+    list-style: none;
+    padding-left: 1.2em;
+}
+nav[data-type="toc"] > ol {
+    padding-left: 0;
+}
+nav[data-type="toc"] a {
+    text-decoration: none;
+}
+nav[data-type="toc"] a::after {
+    content: leader(".") target-counter(attr(href), page);
+}

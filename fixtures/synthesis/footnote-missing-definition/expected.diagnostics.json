@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "FOOTNOTE_MISSING_DEFINITION",
+    "message": "The footnote \"x\" has no definition",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 3,
+        "column": 5,
+        "offset": 9
+      },
+      "end": {
+        "line": 3,
+        "column": 9,
+        "offset": 13
+      }
+    }
+  }
+]

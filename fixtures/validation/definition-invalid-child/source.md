@@ -1,0 +1,4 @@
+# T
+
+Term <p>
+: Meaning

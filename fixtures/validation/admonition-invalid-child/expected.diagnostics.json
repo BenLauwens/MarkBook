@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "ADMONITION_INVALID_CHILD",
+    "message": "figure is not allowed in a admonition",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 5,
+        "column": 5,
+        "offset": 19
+      },
+      "end": {
+        "line": 5,
+        "column": 18,
+        "offset": 32
+      }
+    }
+  }
+]

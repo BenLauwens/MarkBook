@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>The MarkBook Example</title>
+    <link rel="stylesheet" href="vendor/temml/Temml-Local.css" />
+    <link rel="stylesheet" href="book.css" />
+    <script src="vendor/temml/temml.min.js"></script>
+    <script>
+        // Paged.js starts only after the math is rendered.
+        window.PagedConfig = { auto: false };
+    </script>
+    <script src="vendor/pagedjs/paged.polyfill.js"></script>
+    <script type="module">
+        import { renderBook } from "./vendor/markbook/browser.js";
+        window.addEventListener("DOMContentLoaded", async () => {
+            const { math, pagination } = await renderBook({
+                root: document,
+                temml,
+                paginator: window.PagedPolyfill,
+                fonts: document.fonts,
+            });
+            for (const error of math.errors) console.error("Temml:", error.message, error.source);
+            if (!pagination.ok) console.error("Paged.js:", pagination.error);
+        });
+    </script>
+</head>
+<!-- markbook:body -->
+</html>

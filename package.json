@@ -1,0 +1,66 @@
+{
+    "name": "markbook",
+    "version": "0.0.0",
+    "description": "Converts a Markdown-inspired publishing language to semantic HTMLBook.",
+    "license": "MIT",
+    "type": "module",
+    "engines": {
+        "node": ">=22.12.0"
+    },
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./browser": {
+            "types": "./dist/browser.d.ts",
+            "import": "./dist/browser.js"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "typecheck": "tsc --noEmit",
+        "test": "node scripts/test.mjs",
+        "test:coverage": "node scripts/test.mjs --coverage",
+        "fixtures:update": "node scripts/test.mjs --update",
+        "lint": "eslint .",
+        "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"scripts/**/*.mjs\" eslint.config.js .prettierrc.json package.json tsconfig.json",
+        "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\" \"scripts/**/*.mjs\" eslint.config.js .prettierrc.json package.json tsconfig.json",
+        "build": "node scripts/build.mjs",
+        "assets": "node scripts/assets.mjs",
+        "example": "node scripts/example.mjs"
+    },
+    "dependencies": {
+        "chevrotain": "13.2.0"
+    },
+    "peerDependencies": {
+        "pagedjs": "0.4.3",
+        "temml": "0.14.0"
+    },
+    "peerDependenciesMeta": {
+        "pagedjs": {
+            "optional": true
+        },
+        "temml": {
+            "optional": true
+        }
+    },
+    "devDependencies": {
+        "@eslint/js": "9.39.5",
+        "@fontsource/stix-two-math": "5.3.0",
+        "@fontsource/stix-two-text": "5.3.0",
+        "@types/node": "22.20.5",
+        "esbuild": "0.28.2",
+        "eslint": "9.39.5",
+        "globals": "17.13.0",
+        "pagedjs": "0.4.3",
+        "prettier": "3.9.10",
+        "temml": "0.14.0",
+        "typescript": "6.0.3",
+        "typescript-eslint": "8.71.2"
+    }
+}

@@ -1,0 +1,66 @@
+{
+    "npm": [
+        {
+            "package": "temml",
+            "version": "0.14.0",
+            "files": [
+                { "from": "dist/temml.min.js", "to": "examples/vendor/temml/temml.min.js" },
+                { "from": "dist/Temml-Local.css", "to": "examples/vendor/temml/Temml-Local.css" },
+                { "from": "dist/Temml.woff2", "to": "examples/vendor/temml/Temml.woff2" },
+                { "from": "LICENSE", "to": "examples/vendor/temml/LICENSE" }
+            ]
+        },
+        {
+            "package": "pagedjs",
+            "version": "0.4.3",
+            "files": [
+                { "from": "dist/paged.polyfill.js", "to": "examples/vendor/pagedjs/paged.polyfill.js" },
+                { "from": "LICENSE.md", "to": "examples/vendor/pagedjs/LICENSE.md" }
+            ]
+        },
+        {
+            "package": "@fontsource/stix-two-text",
+            "version": "5.3.0",
+            "files": [
+                {
+                    "from": "files/stix-two-text-latin-400-normal.woff2",
+                    "to": "examples/fonts/STIXTwoText-Regular.woff2"
+                },
+                {
+                    "from": "files/stix-two-text-latin-400-italic.woff2",
+                    "to": "examples/fonts/STIXTwoText-Italic.woff2"
+                },
+                {
+                    "from": "files/stix-two-text-latin-700-normal.woff2",
+                    "to": "examples/fonts/STIXTwoText-Bold.woff2"
+                },
+                {
+                    "from": "files/stix-two-text-latin-700-italic.woff2",
+                    "to": "examples/fonts/STIXTwoText-BoldItalic.woff2"
+                },
+                { "from": "LICENSE", "to": "examples/fonts/LICENSE-STIXTwo.txt" }
+            ]
+        },
+        {
+            "package": "@fontsource/stix-two-math",
+            "version": "5.3.0",
+            "files": [
+                {
+                    "from": "files/stix-two-math-latin-400-normal.woff2",
+                    "to": "examples/fonts/STIXTwoMath-Regular.woff2"
+                }
+            ]
+        }
+    ],
+    "downloads": [
+        {
+            "name": "JuliaMono",
+            "url": "https://github.com/cormullion/juliamono/releases/download/v0.63.2/JuliaMono-webfonts.tar.gz",
+            "sha256": "c6dc933907cc8d3da067b23492864dbf796aa87a312b912034dc24c61746e671",
+            "files": [
+                { "from": "webfonts/JuliaMono-Regular.woff2", "to": "examples/fonts/JuliaMono-Regular.woff2" },
+                { "from": "LICENSE", "to": "examples/fonts/LICENSE-JuliaMono.txt" }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,129 @@
+{
+  "type": "document",
+  "mode": "book",
+  "children": [
+    {
+      "type": "section",
+      "sectionType": "toc",
+      "title": [
+        {
+          "type": "text",
+          "value": "Contents",
+          "location": {
+            "source": "01.md",
+            "start": {
+              "line": 2,
+              "column": 3,
+              "offset": 20
+            },
+            "end": {
+              "line": 2,
+              "column": 11,
+              "offset": 28
+            }
+          }
+        }
+      ],
+      "children": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "value": "Intro.",
+              "location": {
+                "source": "01.md",
+                "start": {
+                  "line": 4,
+                  "column": 1,
+                  "offset": 30
+                },
+                "end": {
+                  "line": 4,
+                  "column": 7,
+                  "offset": 36
+                }
+              }
+            }
+          ],
+          "location": {
+            "source": "01.md",
+            "start": {
+              "line": 4,
+              "column": 1,
+              "offset": 30
+            },
+            "end": {
+              "line": 4,
+              "column": 7,
+              "offset": 36
+            }
+          }
+        }
+      ],
+      "location": {
+        "source": "01.md",
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 4,
+          "column": 7,
+          "offset": 36
+        }
+      }
+    },
+    {
+      "type": "section",
+      "sectionType": "colophon",
+      "title": [
+        {
+          "type": "text",
+          "value": "Colophon",
+          "location": {
+            "source": "02.md",
+            "start": {
+              "line": 2,
+              "column": 3,
+              "offset": 25
+            },
+            "end": {
+              "line": 2,
+              "column": 11,
+              "offset": 33
+            }
+          }
+        }
+      ],
+      "children": [],
+      "location": {
+        "source": "02.md",
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 2,
+          "column": 11,
+          "offset": 33
+        }
+      }
+    }
+  ],
+  "location": {
+    "source": "01.md",
+    "start": {
+      "line": 1,
+      "column": 1,
+      "offset": 0
+    },
+    "end": {
+      "line": 5,
+      "column": 1,
+      "offset": 37
+    }
+  }
+}

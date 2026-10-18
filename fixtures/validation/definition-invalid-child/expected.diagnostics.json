@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "DEFINITION_INVALID_CHILD",
+    "message": "The block-level tag <p> is not allowed in a definition list",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 3,
+        "column": 6,
+        "offset": 10
+      },
+      "end": {
+        "line": 3,
+        "column": 9,
+        "offset": 13
+      }
+    }
+  }
+]

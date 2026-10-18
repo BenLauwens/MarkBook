@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "BIBLIO_REFERENCE_NOT_FOUND",
+    "message": "The bibliography key \"nope\" does not exist",
+    "location": {
+      "source": "01.md",
+      "start": {
+        "line": 3,
+        "column": 5,
+        "offset": 9
+      },
+      "end": {
+        "line": 3,
+        "column": 12,
+        "offset": 16
+      }
+    }
+  }
+]

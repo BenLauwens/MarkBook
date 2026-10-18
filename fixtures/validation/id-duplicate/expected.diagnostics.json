@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "ID_DUPLICATE",
+    "message": "The identifier \"a\" is already used",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 7,
+        "column": 1,
+        "offset": 21
+      },
+      "end": {
+        "line": 7,
+        "column": 5,
+        "offset": 25
+      }
+    }
+  }
+]

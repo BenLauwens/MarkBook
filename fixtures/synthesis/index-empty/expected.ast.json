@@ -1,0 +1,129 @@
+{
+  "type": "document",
+  "mode": "book",
+  "children": [
+    {
+      "type": "section",
+      "sectionType": "chapter",
+      "title": [
+        {
+          "type": "text",
+          "value": "Chapter",
+          "location": {
+            "source": "01.md",
+            "start": {
+              "line": 1,
+              "column": 3,
+              "offset": 2
+            },
+            "end": {
+              "line": 1,
+              "column": 10,
+              "offset": 9
+            }
+          }
+        }
+      ],
+      "children": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "value": "No markers.",
+              "location": {
+                "source": "01.md",
+                "start": {
+                  "line": 3,
+                  "column": 1,
+                  "offset": 11
+                },
+                "end": {
+                  "line": 3,
+                  "column": 12,
+                  "offset": 22
+                }
+              }
+            }
+          ],
+          "location": {
+            "source": "01.md",
+            "start": {
+              "line": 3,
+              "column": 1,
+              "offset": 11
+            },
+            "end": {
+              "line": 3,
+              "column": 12,
+              "offset": 22
+            }
+          }
+        }
+      ],
+      "location": {
+        "source": "01.md",
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 3,
+          "column": 12,
+          "offset": 22
+        }
+      }
+    },
+    {
+      "type": "section",
+      "sectionType": "index",
+      "title": [
+        {
+          "type": "text",
+          "value": "Index",
+          "location": {
+            "source": "02.md",
+            "start": {
+              "line": 2,
+              "column": 3,
+              "offset": 22
+            },
+            "end": {
+              "line": 2,
+              "column": 8,
+              "offset": 27
+            }
+          }
+        }
+      ],
+      "children": [],
+      "location": {
+        "source": "02.md",
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 2,
+          "column": 8,
+          "offset": 27
+        }
+      }
+    }
+  ],
+  "location": {
+    "source": "01.md",
+    "start": {
+      "line": 1,
+      "column": 1,
+      "offset": 0
+    },
+    "end": {
+      "line": 4,
+      "column": 1,
+      "offset": 23
+    }
+  }
+}

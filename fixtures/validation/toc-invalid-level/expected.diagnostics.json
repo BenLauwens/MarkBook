@@ -1,0 +1,38 @@
+[
+  {
+    "severity": "error",
+    "code": "TOC_INVALID_LEVEL",
+    "message": "toc-level shall be an integer from 1 to 6",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 1,
+        "column": 1,
+        "offset": 0
+      },
+      "end": {
+        "line": 2,
+        "column": 11,
+        "offset": 42
+      }
+    }
+  },
+  {
+    "severity": "warning",
+    "code": "TOC_EMPTY",
+    "message": "The table of contents has no entries",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 1,
+        "column": 1,
+        "offset": 0
+      },
+      "end": {
+        "line": 2,
+        "column": 11,
+        "offset": 42
+      }
+    }
+  }
+]

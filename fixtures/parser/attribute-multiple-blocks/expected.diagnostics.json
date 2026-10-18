@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "ATTRIBUTE_MULTIPLE_BLOCKS",
+    "message": "A block has more than one attribute block",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 4,
+        "column": 1,
+        "offset": 10
+      },
+      "end": {
+        "line": 4,
+        "column": 5,
+        "offset": 14
+      }
+    }
+  }
+]

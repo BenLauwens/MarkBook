@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "PARSE_UNEXPECTED_TOKEN",
+    "message": "A blank line is required before the indented block",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 4,
+        "column": 5,
+        "offset": 18
+      },
+      "end": {
+        "line": 4,
+        "column": 10,
+        "offset": 23
+      }
+    }
+  }
+]

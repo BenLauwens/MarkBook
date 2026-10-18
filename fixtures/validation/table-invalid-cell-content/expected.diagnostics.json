@@ -1,0 +1,38 @@
+[
+  {
+    "severity": "error",
+    "code": "TABLE_INVALID_CELL_CONTENT",
+    "message": "The block-level tag <div> is not allowed in a table cell",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 3,
+        "column": 5,
+        "offset": 9
+      },
+      "end": {
+        "line": 3,
+        "column": 10,
+        "offset": 14
+      }
+    }
+  },
+  {
+    "severity": "error",
+    "code": "TABLE_INVALID_CELL_CONTENT",
+    "message": "The block-level tag <div> is not allowed in a table cell",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 3,
+        "column": 11,
+        "offset": 15
+      },
+      "end": {
+        "line": 3,
+        "column": 17,
+        "offset": 21
+      }
+    }
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "ID_INVALID",
+    "message": "\"-x\" is not a valid identifier",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 4,
+        "column": 1,
+        "offset": 11
+      },
+      "end": {
+        "line": 4,
+        "column": 6,
+        "offset": 16
+      }
+    }
+  }
+]

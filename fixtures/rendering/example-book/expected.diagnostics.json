@@ -1,0 +1,38 @@
+[
+  {
+    "severity": "info",
+    "code": "AUTO_ID_GENERATED",
+    "message": "The identifier \"the-markbook-example-2\" was generated because \"the-markbook-example\" is already used",
+    "location": {
+      "source": "01-titlepage.md",
+      "start": {
+        "line": 1,
+        "column": 1,
+        "offset": 0
+      },
+      "end": {
+        "line": 6,
+        "column": 25,
+        "offset": 103
+      }
+    }
+  },
+  {
+    "severity": "info",
+    "code": "AUTO_ID_GENERATED",
+    "message": "The identifier \"repeated-2\" was generated because \"repeated\" is already used",
+    "location": {
+      "source": "12-synthesis.md",
+      "start": {
+        "line": 27,
+        "column": 1,
+        "offset": 642
+      },
+      "end": {
+        "line": 29,
+        "column": 45,
+        "offset": 699
+      }
+    }
+  }
+]

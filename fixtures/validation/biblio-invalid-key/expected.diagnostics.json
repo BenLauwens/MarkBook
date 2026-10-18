@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "BIBLIO_INVALID_KEY",
+    "message": "\"plain\" is not a valid bibliography key (expected @key)",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 4,
+        "column": 1,
+        "offset": 41
+      },
+      "end": {
+        "line": 4,
+        "column": 6,
+        "offset": 46
+      }
+    }
+  }
+]

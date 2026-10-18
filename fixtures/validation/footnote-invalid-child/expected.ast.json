@@ -1,0 +1,163 @@
+{
+  "type": "document",
+  "mode": "article",
+  "children": [
+    {
+      "type": "section",
+      "sectionType": "chapter",
+      "title": [
+        {
+          "type": "text",
+          "value": "T",
+          "location": {
+            "source": "source.md",
+            "start": {
+              "line": 1,
+              "column": 3,
+              "offset": 2
+            },
+            "end": {
+              "line": 1,
+              "column": 4,
+              "offset": 3
+            }
+          }
+        }
+      ],
+      "children": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "value": "Text",
+              "location": {
+                "source": "source.md",
+                "start": {
+                  "line": 3,
+                  "column": 1,
+                  "offset": 5
+                },
+                "end": {
+                  "line": 3,
+                  "column": 5,
+                  "offset": 9
+                }
+              }
+            },
+            {
+              "type": "footnoteReference",
+              "label": "n",
+              "location": {
+                "source": "source.md",
+                "start": {
+                  "line": 3,
+                  "column": 5,
+                  "offset": 9
+                },
+                "end": {
+                  "line": 3,
+                  "column": 9,
+                  "offset": 13
+                }
+              }
+            },
+            {
+              "type": "text",
+              "value": ".",
+              "location": {
+                "source": "source.md",
+                "start": {
+                  "line": 3,
+                  "column": 9,
+                  "offset": 13
+                },
+                "end": {
+                  "line": 3,
+                  "column": 10,
+                  "offset": 14
+                }
+              }
+            }
+          ],
+          "location": {
+            "source": "source.md",
+            "start": {
+              "line": 3,
+              "column": 1,
+              "offset": 5
+            },
+            "end": {
+              "line": 3,
+              "column": 10,
+              "offset": 14
+            }
+          }
+        },
+        {
+          "type": "footnoteDefinition",
+          "label": "n",
+          "children": [
+            {
+              "type": "figure",
+              "src": "x.png",
+              "alt": "Alt",
+              "location": {
+                "source": "source.md",
+                "start": {
+                  "line": 7,
+                  "column": 5,
+                  "offset": 27
+                },
+                "end": {
+                  "line": 7,
+                  "column": 18,
+                  "offset": 40
+                }
+              }
+            }
+          ],
+          "location": {
+            "source": "source.md",
+            "start": {
+              "line": 5,
+              "column": 1,
+              "offset": 16
+            },
+            "end": {
+              "line": 7,
+              "column": 18,
+              "offset": 40
+            }
+          }
+        }
+      ],
+      "location": {
+        "source": "source.md",
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 7,
+          "column": 18,
+          "offset": 40
+        }
+      }
+    }
+  ],
+  "location": {
+    "source": "source.md",
+    "start": {
+      "line": 1,
+      "column": 1,
+      "offset": 0
+    },
+    "end": {
+      "line": 8,
+      "column": 1,
+      "offset": 41
+    }
+  }
+}

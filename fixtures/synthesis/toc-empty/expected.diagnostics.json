@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "warning",
+    "code": "TOC_EMPTY",
+    "message": "The table of contents has no entries",
+    "location": {
+      "source": "01.md",
+      "start": {
+        "line": 1,
+        "column": 1,
+        "offset": 0
+      },
+      "end": {
+        "line": 4,
+        "column": 7,
+        "offset": 36
+      }
+    }
+  }
+]

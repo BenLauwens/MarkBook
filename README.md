@@ -1,101 +1,101 @@
-# HTMLBook Extended Markdown Parser
+# MarkBook
 
-## Project Overview
+MarkBook turns a Markdown-inspired publishing language into semantic [HTMLBook](https://oreillymedia.github.io/HTMLBook/). It is aimed at technical books, standards, academic texts and software documentation that end up as printed or PDF publications.
 
-HTMLBook Extended Markdown Parser is a TypeScript publishing system that converts a Markdown-inspired language into semantic HTMLBook. The language is designed for technical books, standards documents, academic texts, and long-form documentation.
+Unlike CommonMark or GitHub Flavored Markdown, MarkBook models publishing structures (parts, chapters, glossaries, bibliographies, indexes, footnotes, cross references) rather than web-page formatting.
 
-Pipeline:
+> **Status:** pre-implementation. This README and the [specification](./docs) describe the intended behavior; the package is not published yet. Decisions and deferred work are tracked in [docs/open-questions.md](./docs/open-questions.md).
 
-Markdown Sources -> Chevrotain Lexer -> Chevrotain Parser -> Custom AST -> Validation -> Synthesis (TOC, Glossary, Index, Footnotes, Bibliography) -> HTMLBook -> Temml.js -> Paged.js
+## How it works
 
-## Core Features
+```text
+Markdown sources → parse → AST → validate → synthesize → HTMLBook
+                                                           ↓
+                                      Temml (math) → Paged.js (pagination) → book / PDF
+```
 
-- Book and article generation
-- HTMLBook-oriented semantics
-- Chapters, appendices, prefaces, forewords, introductions
-- Parts
-- Sections (sect1–sect5)
-- Figures, tables, equations, listings
-- Admonitions and sidebars
-- Footnotes
-- Cross references
-- Bibliography and citations
-- Glossary generation
-- Index generation
-- TOC generation
-- Typography processing
+- MarkBook (TypeScript, Chevrotain) parses, validates, resolves references, generates glossary, bibliography, index, footnotes and table of contents, and renders semantic HTML.
+- The browser renders math (Temml.js) and paginates (Paged.js). The package includes an example page template and stylesheet; the example keeps its fonts and modules locally so it works offline; for your own books you supply the fonts. Page numbers, running headers and page references are never computed by MarkBook.
+- Output is deterministic: the same input always produces the same AST, diagnostics and HTML.
+- Authoring mistakes are reported as diagnostics, not exceptions.
 
-## Dependencies
+## Quick look
 
-- TypeScript
-- Chevrotain
-- Temml.js
-- Paged.js
+````markdown
+{data-type="chapter"}
+# Introduction
 
-## Top Level Sections
+## Installation
 
-Frontmatter:
-- halftitlepage
-- titlepage
-- copyright-page
-- dedication
+Use ``E = mc^2`` for math and [#eq-emc2] to refer to an equation.[^history]
 
-Mainmatter:
-- chapter
-- appendix
-- bibliography
-- glossary
-- preface
-- foreword
-- introduction
-- index
-- toc
+```math
+E = mc^2
+```
 
-Backmatter:
-- acknowledgments
-- afterword
-- conclusion
-- colophon
+[^history]:
 
-Single source => article.
-Multiple sources => book.
+    Historical remark.
+````
 
-## Major Syntax
+Each source file is one top-level section. One source gives an article (`<body data-type="article">`), several give a book (`<body data-type="book">`).
 
-- Attributes: {#id .class key="value"}
-- Sections: # .. ######
-- Paragraphs
-- Pipe tables
-- Fenced code blocks
-- ```math equations
-- Footnotes: [^id]
-- Citations: [@key]
-- Cross refs: [#target]()
-- Index terms: {Index Term}
-- Pandoc definition lists
-- Block quotes using >
-- Admonitions using !!!
+Highlights (full reference in [docs/language.md](./docs/language.md)):
 
-## Browser Rendering
+| Feature          | Syntax                                                  |
+| ---------------- | ------------------------------------------------------- |
+| Sections         | `#` top-level section, `##` to `######` nested `sect1`–`sect5` |
+| Section types    | `{data-type="appendix"}` before the heading             |
+| Parts            | `{part="Part I"}` before a chapter                      |
+| Attributes       | `{#id .class name="value"}` on the line before a block  |
+| Admonitions      | `!!! kind "Title"` (any kind; `sidebar` becomes `<aside>`) |
+| Definition lists | `Term` / `:   Definition` (also used for glossary and bibliography) |
+| Math             | `` ``E = mc^2`` `` inline, ` ```math ` blocks           |
+| Tables           | Julia Markdown pipe tables                              |
+| Figures          | standard image link alone in a paragraph                |
+| References       | `[#id]` cross reference, `[@key]` citation, `[^label]` footnote |
+| Index            | inline `{term}`, generated into `{data-type="index"}`   |
+| TOC              | `{data-type="toc" toc-level="3"}`                       |
+| Raw HTML         | block and inline, passed through unchanged              |
 
-Temml renders LaTeX to MathML.
-Paged.js generates pagination, page references, running headers and footers.
+## Programmatic use
 
-## Default CSS
+```ts
+import { compile } from "markbook";
 
-- A4
-- STIX Two Text 11pt
-- STIX Two Math
-- JuliaMono 0.88em
-- Recto/verso layout
-- Roman frontmatter numbering
-- Arabic mainmatter numbering
+const { html, diagnostics } = compile({
+    sources: [
+        { name: "chapter-01.md", content: "# Introduction\n\nHello." },
+    ],
+});
+```
 
-## Public API
+`parse`, `validate`, `render` and `compile` are described in [docs/api.md](./docs/api.md). Diagnostic codes are listed in [docs/diagnostics.md](./docs/diagnostics.md).
 
-parse()
-validate()
-render()
-compile()
+In the browser, start from `examples/book.html`: it wires the generated HTML, an example stylesheet, your fonts, Temml and Paged.js together. The optional `markbook/browser` helpers (`renderMath`, `paginate`, `renderBook`, `fillTemplate`) wrap Temml and Paged.js without ever corrupting the generated HTML. Run `npm run assets` once, then `npm run example`. See [docs/rendering.md](./docs/rendering.md).
 
-The AST is the primary public artifact.
+## Requirements
+
+- Node.js `>=22.12.0` (ES modules), or a modern browser for the ESM build.
+- Runtime dependency: `chevrotain`. Optional peer dependencies: `temml`, `pagedjs`.
+
+## Security
+
+MarkBook passes raw HTML through unchanged and does not sanitize it. Sanitize the generated HTML before showing content from untrusted sources.
+
+## Documentation
+
+| Document                                 | Content                                |
+| ---------------------------------------- | -------------------------------------- |
+| [docs/language.md](./docs/language.md)   | syntax and HTML output                 |
+| [docs/synthesis.md](./docs/synthesis.md) | processing order and generated content |
+| [docs/rendering.md](./docs/rendering.md) | browser rendering and default CSS      |
+| [docs/api.md](./docs/api.md)             | public TypeScript API                  |
+| [docs/ast.md](./docs/ast.md)             | AST node kinds                         |
+| [docs/diagnostics.md](./docs/diagnostics.md) | diagnostic catalog                 |
+| [docs/conformance.md](./docs/conformance.md) | tests and fixtures                 |
+| [AGENTS.md](./AGENTS.md)                 | contributor and agent guide            |
+
+## License
+
+See [LICENSE](./LICENSE).

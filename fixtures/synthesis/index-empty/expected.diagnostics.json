@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "warning",
+    "code": "INDEX_EMPTY",
+    "message": "The index section has no index terms",
+    "location": {
+      "source": "02.md",
+      "start": {
+        "line": 1,
+        "column": 1,
+        "offset": 0
+      },
+      "end": {
+        "line": 2,
+        "column": 8,
+        "offset": 27
+      }
+    }
+  }
+]

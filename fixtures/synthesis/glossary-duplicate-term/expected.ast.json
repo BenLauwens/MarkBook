@@ -1,0 +1,159 @@
+{
+  "type": "document",
+  "mode": "article",
+  "children": [
+    {
+      "type": "section",
+      "sectionType": "glossary",
+      "title": [
+        {
+          "type": "text",
+          "value": "Glossary",
+          "location": {
+            "source": "source.md",
+            "start": {
+              "line": 2,
+              "column": 3,
+              "offset": 25
+            },
+            "end": {
+              "line": 2,
+              "column": 11,
+              "offset": 33
+            }
+          }
+        }
+      ],
+      "children": [
+        {
+          "type": "definitionList",
+          "entries": [
+            {
+              "terms": [
+                [
+                  {
+                    "type": "text",
+                    "value": "Term",
+                    "location": {
+                      "source": "source.md",
+                      "start": {
+                        "line": 4,
+                        "column": 1,
+                        "offset": 35
+                      },
+                      "end": {
+                        "line": 4,
+                        "column": 5,
+                        "offset": 39
+                      }
+                    }
+                  }
+                ]
+              ],
+              "definition": [
+                {
+                  "type": "text",
+                  "value": "first",
+                  "location": {
+                    "source": "source.md",
+                    "start": {
+                      "line": 5,
+                      "column": 5,
+                      "offset": 44
+                    },
+                    "end": {
+                      "line": 5,
+                      "column": 10,
+                      "offset": 49
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "terms": [
+                [
+                  {
+                    "type": "text",
+                    "value": "Term",
+                    "location": {
+                      "source": "source.md",
+                      "start": {
+                        "line": 7,
+                        "column": 1,
+                        "offset": 51
+                      },
+                      "end": {
+                        "line": 7,
+                        "column": 5,
+                        "offset": 55
+                      }
+                    }
+                  }
+                ]
+              ],
+              "definition": [
+                {
+                  "type": "text",
+                  "value": "second",
+                  "location": {
+                    "source": "source.md",
+                    "start": {
+                      "line": 8,
+                      "column": 5,
+                      "offset": 60
+                    },
+                    "end": {
+                      "line": 8,
+                      "column": 11,
+                      "offset": 66
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "location": {
+            "source": "source.md",
+            "start": {
+              "line": 4,
+              "column": 1,
+              "offset": 35
+            },
+            "end": {
+              "line": 8,
+              "column": 11,
+              "offset": 66
+            }
+          }
+        }
+      ],
+      "location": {
+        "source": "source.md",
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 8,
+          "column": 11,
+          "offset": 66
+        }
+      }
+    }
+  ],
+  "location": {
+    "source": "source.md",
+    "start": {
+      "line": 1,
+      "column": 1,
+      "offset": 0
+    },
+    "end": {
+      "line": 9,
+      "column": 1,
+      "offset": 67
+    }
+  }
+}
