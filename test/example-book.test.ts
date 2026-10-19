@@ -57,7 +57,7 @@ test("the example book contains the generated structures", () => {
         "<figure",
         '<pre data-type="program-listing"',
         '<blockquote data-type="epigraph">',
-        '<aside data-type="sidebar">',
+        '<aside data-type="info">',
     ]) {
         assert.ok(html.includes(marker), marker);
     }
@@ -99,4 +99,20 @@ test("pretty printing leaves the content unchanged", () => {
             .replace(/>\s+</g, "><")
             .replace(/\n\s*/g, "\n");
     assert.equal(strip(pretty), strip(html));
+});
+
+test("the project documentation compiles as part III of the example book", () => {
+    const docs = new URL("../../docs/", import.meta.url);
+    const documentation = readdirSync(docs)
+        .filter((file) => file.endsWith(".md"))
+        .sort()
+        .map((name, index) => {
+            const content = readFileSync(new URL(name, docs), "utf8");
+            return { name: `15-docs-${name}`, content: index === 0 ? `{part="Part III"}\n${content}` : content };
+        });
+    const combined = compile({
+        sources: [...sources, ...documentation].sort((a, b) => (a.name < b.name ? -1 : 1)),
+    });
+    assert.deepEqual(combined.diagnostics, []);
+    assert.equal(combined.html.match(/<div data-type="part"/g)?.length, 3);
 });

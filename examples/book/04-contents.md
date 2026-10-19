@@ -1,2 +1,2 @@
-{data-type="toc" toc-level="3"}
+{data-type="toc" toc-level="2"}
 # Contents

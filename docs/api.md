@@ -45,12 +45,14 @@ interface SourceLocation {
 }
 
 interface ParseOptions {
-    sources: SourceDocument[]; // at least one
+    sources: SourceDocument[]; // at least one; exactly one when fragment is true
+    fragment?: boolean; // default false, see "Fragments"
 }
 
 interface RenderOptions {
     prettyPrint?: boolean; // default false
     reportInfo?: boolean; // emit "info" diagnostics, default false
+    idPrefix?: string; // fragments only, see "Fragments"
 }
 
 interface CompileOptions extends ParseOptions, RenderOptions {}
@@ -91,8 +93,21 @@ interface Diagnostic {
 - A result with at least one `error` diagnostic is invalid, but the HTML is still produced.
 - Diagnostics are ordered by source order, then by location, then by phase. Identical input always gives an identical AST, diagnostics and HTML.
 - All results are plain data (JSON-serializable AST) and are not shared between calls; the library keeps no global state.
-- `compile` with one source produces an article, with several a book.
+- `compile` with one source produces an article, with several a book. With `fragment: true` it produces a fragment (see below).
+- **The output is not sanitized.** Raw HTML, link and image URLs and the attributes of attribute blocks are passed through. MarkBook has no secure or insecure mode; consumers that render untrusted sources shall sanitize the generated HTML themselves before it is inserted into a page.
 
+## Fragments
+
+A fragment is the HTML of one self-contained Markdown source, for example a single notebook cell, without the structure of a complete document. Joining several sources into an article or a book is the caller's job: it concatenates or collects the sources and calls `compile` in the normal mode.
+
+```ts
+const { html } = compile({ sources: [{ name: "cell-3", content }], fragment: true, idPrefix: "c3-" });
+```
+
+- `fragment: true` requires exactly one source (`RangeError` otherwise) and sets the `mode` of the `document` node to `"fragment"`. `render` takes the mode from the AST.
+- `html` contains only the rendered blocks: no `<body>`, no wrapper element, no generated table of contents, bibliography, glossary or index. The rules are in [language.md](./language.md#fragments) and [synthesis.md](./synthesis.md#fragments).
+- `idPrefix` is only allowed for fragments (`RangeError` otherwise) and shall be a valid name as defined for explicit IDs. It is prepended to every ID in the HTML and to every internal `href="#..."` produced by links and references, so that several fragments can live in one page. The AST and the diagnostics never contain the prefix. Print and book output do not use it.
+- A fragment is rendered independently: no state is shared between calls, so a caller re-renders only the fragments whose source changed.
 ## Environments
 
 - Node.js `>=22.12.0`.

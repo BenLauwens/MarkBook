@@ -36,6 +36,8 @@ test("every code used in the other documents is in the catalog", () => {
         "FENCE_OPEN",
         "FENCE_CLOSE",
         "FENCE_LINE",
+        "ENVIRONMENT_OPEN",
+        "ENVIRONMENT_CLOSE",
         "FOOTNOTE_DEF",
         "LIST_ITEM",
         "TABLE_ROW",

@@ -48,7 +48,8 @@ Highlights (full reference in [docs/language.md](./docs/language.md)):
 | Section types    | `{data-type="appendix"}` before the heading             |
 | Parts            | `{part="Part I"}` before a chapter                      |
 | Attributes       | `{#id .class name="value"}` on the line before a block  |
-| Admonitions      | `!!! kind "Title"` (any kind; `sidebar` becomes `<aside>`) |
+| Admonitions      | `!!! kind "Title"` (any kind; `{.aside}` makes it an `<aside>`) |
+| Environments     | `::: kind "Title"` … `:::` (unindented; always a `<div>`) |
 | Definition lists | `Term` / `:   Definition` (also used for glossary and bibliography) |
 | Math             | `` ``E = mc^2`` `` inline, ` ```math ` blocks           |
 | Tables           | Julia Markdown pipe tables                              |
@@ -72,16 +73,20 @@ const { html, diagnostics } = compile({
 
 `parse`, `validate`, `render` and `compile` are described in [docs/api.md](./docs/api.md). Diagnostic codes are listed in [docs/diagnostics.md](./docs/diagnostics.md).
 
-In the browser, start from `examples/book.html`: it wires the generated HTML, an example stylesheet, your fonts, Temml and Paged.js together. The optional `markbook/browser` helpers (`renderMath`, `paginate`, `renderBook`, `fillTemplate`) wrap Temml and Paged.js without ever corrupting the generated HTML. Run `npm run assets` once, then `npm run example`. See [docs/rendering.md](./docs/rendering.md).
+In the browser, start from `examples/book.html`: it wires the generated HTML, an example stylesheet, your fonts, Temml and Paged.js together. The optional `markbook/browser` helpers (`renderMath`, `paginate`, `renderBook`, `fillTemplate`) wrap Temml and Paged.js without ever corrupting the generated HTML. Run `npm run assets` once, then `npm run example`; the example page also highlights code listings in the browser with highlight.js before pagination (a dev dependency of the example only; the generated HTML stays free of styling). See [docs/rendering.md](./docs/rendering.md).
 
 ## Requirements
 
 - Node.js `>=22.12.0` (ES modules), or a modern browser for the ESM build.
 - Runtime dependency: `chevrotain`. Optional peer dependencies: `temml`, `pagedjs`.
 
+## Fragments
+
+`compile({ sources: [cell], fragment: true, idPrefix: "c1-" })` renders one self-contained source as plain blocks, without `<body>` or generated TOC, index, glossary and bibliography. The optional `idPrefix` keeps IDs and internal links unique when several fragments share a page. Assembling sources into an article or a book stays the caller's job. See [docs/api.md](./docs/api.md#fragments).
+
 ## Security
 
-MarkBook passes raw HTML through unchanged and does not sanitize it. Sanitize the generated HTML before showing content from untrusted sources.
+MarkBook passes raw HTML through unchanged and does not sanitize it; there is no secure mode. Link URLs and attribute values are passed through too. Sanitize the generated HTML before showing content from untrusted sources.
 
 ## Documentation
 

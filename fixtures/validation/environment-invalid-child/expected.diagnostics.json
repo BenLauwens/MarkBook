@@ -1,0 +1,20 @@
+[
+  {
+    "severity": "error",
+    "code": "ENVIRONMENT_INVALID_CHILD",
+    "message": "figure is not allowed in a environment",
+    "location": {
+      "source": "source.md",
+      "start": {
+        "line": 4,
+        "column": 1,
+        "offset": 19
+      },
+      "end": {
+        "line": 4,
+        "column": 18,
+        "offset": 36
+      }
+    }
+  }
+]

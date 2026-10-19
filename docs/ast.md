@@ -23,7 +23,7 @@ interface Node {
 
 | `type`            | Own fields                                                                       |
 | ----------------- | -------------------------------------------------------------------------------- |
-| `document`        | `mode: "article" \| "book"`, `children` (parts and sections)                      |
+| `document`        | `mode: "article" \| "book" \| "fragment"`, `children` (parts and sections)                      |
 | `part`            | `title: string`, `children` (top-level sections)                                 |
 | `section`         | `sectionType: string`, `title: Inline`, `tocLevel?: number`, `children`           |
 | `nestedSection`   | `level: 1..5` (sect1 to sect5), `title: Inline`, `children`                       |
@@ -32,6 +32,7 @@ interface Node {
 | `table`           | `align: ("left" \| "center" \| "right" \| null)[]`, `header: Inline[]`, `rows: Inline[][]`, `caption?: Inline` |
 | `programListing`  | `language?`, `text` (exact)                                                      |
 | `equation`        | `tex` (exact)                                                                    |
+| `environment`     | `kind`, `title?: Inline`, `children` (blocks)                                    |
 | `admonition`      | `kind`, `title?: Inline`, `children` (blocks)                                    |
 | `blockquote`      | `children` (paragraphs), `attribution?: Inline` (makes it an epigraph)            |
 | `list`            | `ordered: boolean`, `start?: number`, `tight: boolean`, `children` (`listItem`)   |
@@ -45,7 +46,7 @@ Notes:
 - `start` of a `list` is present for every ordered list (the number of the first marker, so possibly 1) and absent for unordered lists; the renderer writes `start` only when it is not 1.
 - A `list` is `tight` when no item holds more than one block other than nested lists and no blank line separates the items; the renderer then emits `<li>text</li>` without `<p>`.
 - `definitionList` entries with several terms share one definition.
-- Synthesis replaces the `definitionList` of a `bibliography` section by a `bibliography` node (`entries: { key: string; description: Inline }[]`) and that of a `glossary` section by a `glossary` node (`entries: { term: Inline; definition: Inline }[]`, sorted). It appends an `index` node (`entries: { term: string; locators: string[] }[]`, sorted; locators are index-term IDs) to the section typed `index` and a `toc` node (`entries: { target: string; level: number; title: Inline }[]`) to the section typed `toc`. All of them are marked `generated`.
+- Synthesis replaces the `definitionList` of a `bibliography` section by a `bibliography` node (`entries: { key: string; description: Inline }[]`) and, when a `glossary` section exists, all other definition lists of the document by one `glossary` node in the first glossary section (`entries: { term: Inline; definition: Inline }[]`, sorted). It appends an `index` node (`entries: { term: string; locators: string[] }[]`, sorted; locators are index-term IDs) to the section typed `index` and a `toc` node (`entries: { target: string; level: number; title: Inline }[]`) to the section typed `toc`. All of them are marked `generated`.
 
 ## Inline nodes
 
@@ -53,7 +54,7 @@ Notes:
 | ------------------- | ----------------------------------- |
 | `text`              | `value`                             |
 | `emphasis`, `strong` | `children: Inline`                 |
-| `inlineCode`        | `value` (exact, after unescaping `` \` ``) |
+| `inlineCode`        | `value` (exact, after unescaping escaped backticks) |
 | `inlineMath`        | `tex` (exact)                       |
 | `link`              | `href`, `children: Inline`          |
 | `image`             | `src`, `alt`                        |

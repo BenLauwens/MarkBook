@@ -189,8 +189,38 @@ test("a line is a fence opening only when the info string has no backtick", () =
     assert.equal(single("```"), "FENCE_OPEN");
     assert.equal(single("```math"), "FENCE_OPEN");
     assert.equal(single("```x``` text"), "TEXT");
-    assert.equal(single("````"), "TEXT");
+    assert.equal(single("````"), "FENCE_OPEN");
+    assert.equal(single("`````"), "TEXT");
+    assert.equal(single("````x```` text"), "TEXT");
     assert.equal(single("``inline``"), "TEXT");
+});
+
+test("a four-backtick fence keeps lines of three backticks as content", () => {
+    assert.deepEqual(pairs("````markdown\n```ts\ncode\n```\n````\nafter"), [
+        ["FENCE_OPEN", "````markdown"],
+        ["EOL", "\n"],
+        ["FENCE_LINE", "```ts"],
+        ["EOL", "\n"],
+        ["FENCE_LINE", "code"],
+        ["EOL", "\n"],
+        ["FENCE_LINE", "```"],
+        ["EOL", "\n"],
+        ["FENCE_CLOSE", "````"],
+        ["EOL", "\n"],
+        ["TEXT", "after"],
+    ]);
+});
+
+test("an unterminated four-backtick fence is reported even after a three-backtick line", () => {
+    const result = lex("````\n```\n");
+    assert.equal(result.diagnostics[0]?.code, "PARSE_UNTERMINATED_FENCE");
+});
+
+test("environment lines", () => {
+    for (const line of ['::: theorem "Title"', "::: remark", "   ::: x-1"])
+        assert.equal(single(line), "ENVIRONMENT_OPEN", line);
+    for (const line of [":::", "  :::  "]) assert.equal(single(line), "ENVIRONMENT_CLOSE", line);
+    for (const line of ["::: Upper", "::::", ":::x"]) assert.equal(single(line), "TEXT", line);
 });
 
 test("an unterminated fence reports PARSE_UNTERMINATED_FENCE at the opening line", () => {

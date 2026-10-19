@@ -19,6 +19,7 @@ This file is the single catalog. The implementation shall define the codes in on
 | `PARSE_UNTERMINATED_INLINE_CODE`     | error    |
 | `PARSE_UNTERMINATED_INLINE_MATH`     | error    |
 | `PARSE_UNTERMINATED_FENCE`           | error    |
+| `PARSE_UNTERMINATED_ENVIRONMENT`     | error    |
 
 ## Sections
 
@@ -58,6 +59,8 @@ This file is the single catalog. The implementation shall define the codes in on
 | `TOC_EMPTY`                    | warning  |
 | `TOC_INVALID_LEVEL`            | error    |
 
+In a fragment, `XREF_NOT_FOUND` and `BIBLIO_REFERENCE_NOT_FOUND` have severity `info`, and the codes `SECTION_MISSING_H1`, `SECTION_MULTIPLE_H1`, `INDEX_EMPTY`, `TOC_EMPTY`, `BIBLIO_EMPTY` and `GLOSSARY_DUPLICATE_TERM` are not reported (see [synthesis.md](./synthesis.md#fragments)).
+
 ## Content model
 
 | Code                         | Severity |
@@ -68,6 +71,8 @@ This file is the single catalog. The implementation shall define the codes in on
 | `DEFINITION_INVALID_CHILD`   | error    |
 | `ADMONITION_INVALID_PARENT`  | error    |
 | `ADMONITION_INVALID_CHILD`   | error    |
+| `ENVIRONMENT_INVALID_PARENT` | error    |
+| `ENVIRONMENT_INVALID_CHILD`  | error    |
 | `BLOCKQUOTE_INVALID_CHILD`   | error    |
 | `FOOTNOTE_INVALID_CHILD`     | error    |
 | `TABLE_STRUCTURE_INVALID`    | error    |

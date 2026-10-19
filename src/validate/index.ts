@@ -4,7 +4,7 @@ import type { Diagnostic, SourceLocation } from "../types.js";
 
 /** Structural validation of docs/language.md ("Validation"). Pure: the AST is never modified. */
 
-const NAME = /^[\p{L}\p{N}_][\p{L}\p{N}_:.-]*$/u;
+export const NAME = /^[\p{L}\p{N}_][\p{L}\p{N}_:.-]*$/u;
 const MAX_LIST_DEPTH = 3;
 
 const BLOCK_TAGS = new Set(
@@ -18,6 +18,7 @@ const CONTAINER_ALLOWED = new Set(["paragraph", "list", "programListing", "equat
 
 const CHILD_CODES: Record<string, string> = {
     admonition: "ADMONITION_INVALID_CHILD",
+    environment: "ENVIRONMENT_INVALID_CHILD",
     listItem: "LIST_INVALID_CHILD",
     footnoteDefinition: "FOOTNOTE_INVALID_CHILD",
     blockquote: "BLOCKQUOTE_INVALID_CHILD",
@@ -93,6 +94,8 @@ function checkContext(context: Context, node: Node, parent: string | undefined):
     if (!code || CONTAINER_ALLOWED.has(node.type)) return;
     if (node.type === "admonition") {
         report(context, "ADMONITION_INVALID_PARENT", `An admonition cannot be inside a ${parent}`, location);
+    } else if (node.type === "environment") {
+        report(context, "ENVIRONMENT_INVALID_PARENT", `An environment cannot be inside a ${parent}`, location);
     } else {
         report(context, code, `${node.type} is not allowed in a ${parent}`, location);
     }

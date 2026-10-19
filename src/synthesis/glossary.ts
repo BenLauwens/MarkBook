@@ -1,16 +1,31 @@
 import type { DocumentNode } from "../ast/index.js";
 import type { Diagnostic, SourceLocation } from "../types.js";
-import { compareTerms, locationOf, plainText, report, sectionsOfType } from "./shared.js";
+import { compareTerms, locationOf, plainText, report, sectionsOfType, walk } from "./shared.js";
 import type { AnyNode } from "./shared.js";
 
-/** Glossary generation of docs/synthesis.md. Works in place. */
+type Entry = { term: AnyNode[]; definition: AnyNode[]; text: string };
+
+/**
+ * Glossary generation of docs/synthesis.md. Works in place. Every definition list of the document (bibliography
+ * sections excepted) holds glossary terms. They are only moved when a glossary section exists.
+ */
 export function generateGlossary(ast: DocumentNode): Diagnostic[] {
     const diagnostics: Diagnostic[] = [];
-    for (const section of sectionsOfType(ast, "glossary")) {
-        section.children = (section.children as AnyNode[]).map((child) => {
-            if (child.type !== "definitionList") return child;
-            const seen = new Set<string>();
-            const entries: { term: AnyNode[]; definition: AnyNode[]; text: string }[] = [];
+    const [target] = sectionsOfType(ast, "glossary");
+    if (!target) return diagnostics;
+    const seen = new Set<string>();
+    const entries: Entry[] = [];
+    let slot: number | undefined;
+    walk(ast, (section) => {
+        if (section.type !== "section" && section.type !== "nestedSection") return;
+        if (section.sectionType === "bibliography") return;
+        const kept: AnyNode[] = [];
+        for (const child of section.children as AnyNode[]) {
+            if (child.type !== "definitionList") {
+                kept.push(child);
+                continue;
+            }
+            if (section === target && slot === undefined) slot = kept.length;
             for (const entry of child.entries as { terms: AnyNode[][]; definition: AnyNode[] }[]) {
                 for (const term of entry.terms) {
                     const text = plainText(term).normalize("NFC");
@@ -28,13 +43,17 @@ export function generateGlossary(ast: DocumentNode): Diagnostic[] {
                     entries.push({ term, definition: entry.definition, text });
                 }
             }
-            entries.sort((a, b) => compareTerms(a.text, b.text));
-            return {
-                type: "glossary",
-                generated: true,
-                entries: entries.map(({ term, definition }) => ({ term, definition })),
-            };
-        });
-    }
+        }
+        section.children = kept;
+    });
+    if (entries.length === 0 && slot === undefined) return diagnostics;
+    entries.sort((a, b) => compareTerms(a.text, b.text));
+    const node: AnyNode = {
+        type: "glossary",
+        generated: true,
+        entries: entries.map(({ term, definition }) => ({ term, definition })),
+    };
+    const children = target.children as AnyNode[];
+    children.splice(slot ?? children.length, 0, node);
     return diagnostics;
 }

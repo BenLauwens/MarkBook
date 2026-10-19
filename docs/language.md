@@ -9,16 +9,18 @@ Conventions:
 - "Shall" marks a requirement; "may" marks an option.
 - Every diagnostic code mentioned here is defined in [diagnostics.md](./diagnostics.md).
 
-## 1. Documents
+## Documents
 
 | Sources   | Output                       | Interpretation                            |
 | --------- | ---------------------------- | ----------------------------------------- |
 | 1         | `<body data-type="article">` | The source is a single top-level section. |
 | 2 or more | `<body data-type="book">`    | Each source becomes one top-level section. |
 
+A single source can also be compiled as a fragment (see "Fragments" below).
+
 Source order is preserved. A source name (for example `chapter-01.md`) is only used for diagnostics and source locations.
 
-## 2. Top-level sections
+## Top-level sections
 
 Every source shall start with exactly one level-1 heading, optionally preceded by an attribute block.
 
@@ -37,7 +39,16 @@ The `data-type` value is a lowercase identifier. Without it, the section is a `c
 
 An unknown value produces `SECTION_INVALID_TYPE`. A missing level-1 heading produces `SECTION_MISSING_H1`; a second one in the same source produces `SECTION_MULTIPLE_H1`.
 
-## 3. Nested sections
+## Fragments
+
+A fragment is one source compiled with `fragment: true` ([api.md](./api.md#fragments)). It is a sequence of blocks, not a document, so the document-level rules are relaxed:
+
+- No level-1 heading is required, and content may precede the first heading. `SECTION_MISSING_H1` and `SECTION_MULTIPLE_H1` are not reported. A heading of any level starts a section as described here, and `SECTION_LEVEL_SKIP` is only checked against the previous heading of the same fragment (the first heading never skips).
+- The `data-type` and `part` attributes of a heading are accepted as usual, but a fragment never creates a part wrapper or book structure.
+- The output has no `<body>` and no wrapper; the blocks follow each other in source order. Everything else, including block and inline syntax, typography and escapes, is identical to a document.
+- Raw HTML is passed through, exactly as in a document.
+
+## Nested sections
 
 Headings of level 2 to 6 create `sect1` to `sect5`. Levels shall not be skipped (`SECTION_LEVEL_SKIP`).
 
@@ -50,7 +61,7 @@ Headings of level 2 to 6 create `sect1` to `sect5`. Levels shall not be skipped 
 | `#####`  | `<section data-type="sect4">` |
 | `######` | `<section data-type="sect5">` |
 
-## 4. Parts
+## Parts
 
 A part groups consecutive top-level sections. Declare it with the `part` attribute.
 
@@ -64,7 +75,7 @@ A part groups consecutive top-level sections. Declare it with the `part` attribu
 
 Both chapters become children of one part, in source order. A part ends when another part begins, when a top-level section that is not a chapter appears, or at the end of the book. Parts are not numbered automatically.
 
-## 5. Attribute blocks
+## Attribute blocks
 
 An attribute block is a line of `{...}` that applies to the **immediately following** block.
 
@@ -84,24 +95,41 @@ Rules:
 - A blank line between the attribute block and its target breaks the association and produces `ATTRIBUTE_ORPHANED`.
 - More than one attribute block on the same target produces `ATTRIBUTE_MULTIPLE_BLOCKS`.
 - Attribute blocks shall not precede raw HTML (`ATTRIBUTE_ON_RAW_HTML`).
-- A `{...}` line is an attribute block only if its content starts with `#` or `.` or contains `=`; otherwise it is inline text with an index term (see section 9).
+- A `{...}` line is an attribute block only if its content starts with `#` or `.` or contains `=`; otherwise it is inline text with an index term (see the "Inline elements" section).
 - Some attributes are consumed and not emitted, for example `attribution` on epigraphs and `part` on top-level sections.
 
-## 6. Identifiers
+## Identifiers
 
 Elements that need stable IDs: parts, top-level sections, nested sections, equations, figures, tables, footnotes, bibliography entries, TOC targets and index terms.
 
-- Explicit IDs (`{#installation}`) are preserved. An explicit ID shall be a name (section 9); otherwise `ID_INVALID`. An explicit ID shall be unique in the whole document (all sources of a book, case-sensitive); every later use produces `ID_DUPLICATE`.
-- Missing IDs are generated from the title: Unicode-normalize to NFC, lowercase (locale-independent), keep Unicode letters, marks and digits, turn whitespace into `-` and remove other punctuation. `Installation Guide` becomes `installation-guide`, `Größe & Maß` becomes `größe-maß`. A title that yields an empty slug uses `section` as base.
+- Explicit IDs (`{#installation}`) are preserved. An explicit ID shall be a name (the "Inline elements" section); otherwise `ID_INVALID`. An explicit ID shall be unique in the whole document (all sources of a book, case-sensitive); every later use produces `ID_DUPLICATE`.
+- Missing IDs are generated from the title: Unicode-normalize to NFC, lowercase (locale-independent), keep Unicode letters, marks and digits, turn whitespace into `-` and remove other punctuation. `Installation Guide` becomes `installation-guide`, `Größe & Maß` becomes `größe-maß`. A title that yields an empty slug uses `section` as base. A generated ID never starts with a digit (it would not be a valid CSS selector): the prefix `section-` is added, so `1. Documents` becomes `section-1-documents`.
 - Generated IDs that collide receive numeric suffixes in document order: `installation`, `installation-2`, `installation-3`. A generated ID never collides with an explicit one.
 - Generated IDs are deterministic and stable for identical input.
 - Generated IDs are assigned to parts, top-level sections, nested sections and figures with a caption (base `figure` when the caption yields no slug). Equations, tables and other blocks only have the ID the author wrote. A footnote definition takes its label as ID unless it has an explicit ID, and the label is reserved so that no generated ID takes it.
 - The slug is made from the plain text of the title: the text of emphasis, strong, links, code and images is kept; math, references, index markers and inline HTML are ignored. Runs of whitespace become a single `-`.
 - A generated ID that needed a numeric suffix is reported as `AUTO_ID_GENERATED` (info).
 
-## 7. Container blocks
+## Container blocks
 
-### 7.1 Admonitions
+### Environments
+
+```markdown
+::: theorem "Pythagoras"
+In a right triangle, the squares of the legs sum to the square of the hypotenuse.
+:::
+```
+
+```html
+<div data-type="theorem">
+  <h5>Pythagoras</h5>
+  <p>In a right triangle, …</p>
+</div>
+```
+
+An environment opens with `::: kind "Title"` (the kind is a lowercase identifier, the quoted title is optional) and closes with a line of `:::`. The content is not indented. Environments behave like admonitions: they hold paragraphs, lists, program listings, equations, block quotes and raw HTML, but no environments, admonitions, figures or tables. A `:::` line inside a fenced listing is content. An environment is always a `<div>`; the class `aside` is an ordinary class there and is emitted as written (only admonitions become `<aside>`). An unclosed environment gives `PARSE_UNTERMINATED_ENVIRONMENT`.
+
+### Admonitions
 
 ```markdown
 !!! note "Important"
@@ -116,15 +144,15 @@ Elements that need stable IDs: parts, top-level sections, nested sections, equat
 </div>
 ```
 
-The kind (`note` above) is any lowercase identifier; MarkBook declares no standard admonition types and does not check the kind. It becomes the `data-type` value, and the quoted title, if present, is rendered as an `<h5>`. The only special case is `sidebar`, which maps to the HTMLBook element `<aside data-type="sidebar">`.
+The kind (`note` above) is any lowercase identifier; MarkBook declares no standard admonition types and does not check the kind. It becomes the `data-type` value, and the quoted title, if present, is rendered as an `<h5>`. There are no special kinds. With the class `aside` (`{.aside}` before the block) the element is `<aside data-type="kind">` instead of `<div>`; the `aside` class itself is not emitted.
 
-### 7.2 Lists
+### Lists
 
 Unordered markers: `*`, `+`, `-`. Ordered markers: `1.` and `1)`; a list may start at any positive integer. The maximum nesting depth is 3 (`LIST_MAX_DEPTH_EXCEEDED`). Inconsistent indentation produces `LIST_INVALID_INDENTATION`.
 
 Simple items render as `<li>Item</li>`, not `<li><p>Item</p></li>`.
 
-### 7.3 Definition lists
+### Definition lists
 
 Pandoc-compatible.
 
@@ -146,7 +174,7 @@ JavaScript
 
 Terms contain inline content. Definitions contain inline content only (`DEFINITION_INVALID_CHILD`).
 
-### 7.4 Block quotes and epigraphs
+### Block quotes and epigraphs
 
 ```markdown
 > Quote
@@ -172,11 +200,12 @@ An `attribution` attribute turns a quote into an epigraph. The attribute is cons
 </blockquote>
 ```
 
-### 7.5 Content model
+### Content model
 
 | Container   | Allowed children                                                     |
 | ----------- | -------------------------------------------------------------------- |
 | Admonition  | paragraphs, lists, program listings, equations, block quotes, raw HTML |
+| Environment | paragraphs, lists, program listings, equations, block quotes, raw HTML |
 | List item   | paragraphs, lists, program listings, equations, block quotes, raw HTML |
 | Footnote    | paragraphs, lists, program listings, equations, block quotes, raw HTML |
 | Definition  | inline content only                                                  |
@@ -184,17 +213,19 @@ An `attribution` attribute turns a quote into an epigraph. The attribute is cons
 
 Sections, figures and tables (a table is a figure) are forbidden in all of them (raw HTML is not allowed in block quotes). Admonitions are also forbidden inside admonitions, list items and footnotes, and footnotes cannot contain footnotes.
 
-Violations produce `ADMONITION_INVALID_PARENT`, `ADMONITION_INVALID_CHILD`, `LIST_INVALID_CHILD`, `DEFINITION_INVALID_CHILD`, `BLOCKQUOTE_INVALID_CHILD` and `FOOTNOTE_INVALID_CHILD`. They are validated before synthesis.
+Environments are also forbidden inside environments, admonitions, list items and footnotes.
 
-## 8. Other blocks
+Violations produce `ENVIRONMENT_INVALID_PARENT`, `ENVIRONMENT_INVALID_CHILD`, `ADMONITION_INVALID_PARENT`, `ADMONITION_INVALID_CHILD`, `LIST_INVALID_CHILD`, `DEFINITION_INVALID_CHILD`, `BLOCKQUOTE_INVALID_CHILD` and `FOOTNOTE_INVALID_CHILD`. They are validated before synthesis.
 
-### 8.1 Paragraphs
+## Other blocks
+
+### Paragraphs
 
 Consecutive non-blank lines form a `<p>`.
 
-### 8.2 Figures
+### Figures
 
-A standard Markdown image link that is alone in its paragraph becomes a figure. The link text is the `alt` text and the optional `title` attribute (written like the title of a table, section 8.3) is the `<figcaption>` content, parsed as inline content. Without a title there is no `<figcaption>`. A title after the URL (`![alt](url "title")`) is not allowed and produces `IMAGE_TITLE_NOT_ALLOWED`. An image anywhere else (inside running text, a heading or a table cell, or next to other content) is not allowed and produces `INLINE_IMAGE_NOT_ALLOWED`.
+A standard Markdown image link that is alone in its paragraph becomes a figure. The link text is the `alt` text and the optional `title` attribute (written like the title of a table, the "Tables" section) is the `<figcaption>` content, parsed as inline content. Without a title there is no `<figcaption>`. A title after the URL (`![alt](url "title")`) is not allowed and produces `IMAGE_TITLE_NOT_ALLOWED`. An image anywhere else (inside running text, a heading or a table cell, or next to other content) is not allowed and produces `INLINE_IMAGE_NOT_ALLOWED`.
 
 ```markdown
 {title="Overview of the architecture"}
@@ -208,7 +239,7 @@ A standard Markdown image link that is alone in its paragraph becomes a figure. 
 </figure>
 ```
 
-### 8.3 Tables
+### Tables
 
 Tables follow the Julia Markdown (`Markdown` standard library) pipe-table syntax: a header row, a separator row with optional alignment colons, and body rows.
 
@@ -219,9 +250,9 @@ Tables follow the Julia Markdown (`Markdown` standard library) pipe-table syntax
 | a    |     1 |
 ```
 
-A table is always rendered inside a `<figure data-type="table">`; the attribute block (ID, classes) belongs to the figure. The optional `title` attribute is parsed as inline content and becomes the `<figcaption>`, placed before the `<table>`; without a title there is no `<figcaption>`. Tables are therefore not allowed where figures are not allowed (section 7.5). The table has `<thead>` and `<tbody>`; alignment is preserved with `align` (`left`, `center`, `right`). Cells contain inline content only (`TABLE_INVALID_CELL_CONTENT`). Inconsistent column counts or a missing separator row produce `TABLE_STRUCTURE_INVALID`. A literal pipe inside a cell is written `\|`.
+A table is always rendered inside a `<figure data-type="table">`; the attribute block (ID, classes) belongs to the figure. The optional `title` attribute is parsed as inline content and becomes the `<figcaption>`, placed before the `<table>`; without a title there is no `<figcaption>`. Tables are therefore not allowed where figures are not allowed (the "Content model" section). The table has `<thead>` and `<tbody>`; alignment is preserved as the class `left`, `center` or `right` on each `<th>` and `<td>` (the generated HTML carries no presentational attributes; the stylesheet sets the alignment). Cells contain inline content only (`TABLE_INVALID_CELL_CONTENT`). Inconsistent column counts or a missing separator row produce `TABLE_STRUCTURE_INVALID`. A literal pipe inside a cell is written `\|`.
 
-### 8.4 Program listings
+### Program listings
 
 A fenced block with an optional language.
 
@@ -239,7 +270,9 @@ const x = 1;
 
 The content is emitted exactly (HTML-escaped, nothing else). An unterminated fence produces `PARSE_UNTERMINATED_FENCE`.
 
-### 8.5 Equations
+A listing that itself contains three-backtick fences, for example MarkBook source, is opened and closed with four backticks instead. Lines of three backticks inside it are content; only a line of exactly four backticks ends it. The info string, the equation form (`math`) and the output are the same.
+
+### Equations
 
 A fenced block with the language `math`.
 
@@ -260,7 +293,7 @@ E = mc^2
 
 The content is LaTeX and is preserved exactly. Temml renders it in the browser. The ID is explicit, no id will be generated automatically
 
-### 8.6 Footnote definitions
+### Footnote definitions
 
 ```markdown
 [^history]:
@@ -276,18 +309,18 @@ The content is LaTeX and is preserved exactly. Temml renders it in the browser. 
 
 The definition may appear anywhere in the book; labels are unique book-wide. Resolution rules are in [synthesis.md](./synthesis.md).
 
-### 8.7 Raw HTML
+### Raw HTML
 
-Block-level HTML is a pass-through escape hatch; see section 10.
+Block-level HTML is a pass-through escape hatch; see the "Literal content and raw HTML" section.
 
-## 9. Inline elements
+## Inline elements
 
 | Syntax                         | Output                                                       |
 | ------------------------------ | ------------------------------------------------------------ |
 | `*text*` or `_text_`           | `<em>text</em>`                                              |
 | `**text**` or `__text__`       | `<strong>text</strong>`                                      |
-| `` `code` ``                   | `<code>code</code>`                                          |
-| ` ``E = mc^2`` `               | `<span class="math-tex" data-type="tex">\(E = mc^2\)</span>` |
+| `\`code\``                     | `<code>code</code>`                                          |
+| `\`\`E = mc^2\`\``               | `<span class="math-tex" data-type="tex">\(E = mc^2\)</span>` |
 | `[label](https://example.org)` | `<a href="https://example.org">label</a>`                    |
 | `[#eq1]`                       | `<a href="#eq1" data-type="xref"></a>` (empty; CSS generates the text) |
 | `[@knuth84]`                   | `<a href="#knuth84" data-type="biblioref">knuth84</a>`       |
@@ -296,7 +329,7 @@ Block-level HTML is a pass-through escape hatch; see section 10.
 | inline HTML                    | preserved exactly                                            |
 
 - An index term `{term}` shall not start with `#` or `.` and shall not contain `=`; otherwise the braces are an attribute block, so the two never clash. A literal brace is written `\{`.
-- A code span that contains a backtick escapes it: `` `a\`b` `` renders `<code>a`b</code>`.
+- A code span that contains a backtick escapes it with a backslash; the source of a span holding a, a backtick and b renders `<code>a\`b</code>`.
 - All internal references use fragment links (`#id`).
 - Plain URLs are not detected; they stay text.
 - A cross reference may target any element with an ID (`XREF_NOT_FOUND`, `XREF_DUPLICATE_TARGET`).
@@ -319,21 +352,21 @@ Literal containers are therefore protected before anything else runs.
 The inline parser receives the lines of one block and joins them with `\n`; a line break stays a `\n` in the text. It emits only nodes with a `location`; delimiters belong to the location of their node. It never fails: syntax that is not completed stays plain text.
 
 - **Text:** adjacent text is merged into one `text` node and empty text nodes are not produced.
-- **Code:** a run of exactly one backtick opens a code span that ends at the next backtick that is not escaped; while searching, a backslash escapes a following backtick or backslash. `` \` `` yields a backtick; every other backslash is kept, so `` `a\\` `` is the code `a\\`. A run of exactly two backticks opens inline mathematics that ends at the next run of two. The content of both is verbatim (not trimmed). A run of three or more backticks is plain text. Without a closing delimiter the opening run stays text and `PARSE_UNTERMINATED_INLINE_CODE` or `PARSE_UNTERMINATED_INLINE_MATH` is reported at it.
+- **Code:** a run of exactly one backtick opens a code span that ends at the next backtick that is not escaped; while searching, a backslash escapes a following backtick or backslash. A backslash followed by a backtick yields a backtick; every other backslash is kept, so `` `a\\` `` is the code `a\\`. A run of exactly two backticks opens inline mathematics that ends at the next run of two. The content of both is verbatim (not trimmed). A run of three or more backticks is plain text. Without a closing delimiter the opening run stays text and `PARSE_UNTERMINATED_INLINE_CODE` or `PARSE_UNTERMINATED_INLINE_MATH` is reported at it.
 - **Emphasis:** `*` and `_` open emphasis, `**` and `__` strong emphasis. A delimiter run opens only if followed by a non-whitespace character and closes only if preceded by one. `_` and `__` do not open or close inside a word (`snake_case` stays text); `*` does. Delimiters of different kinds do not close each other, and unmatched delimiters stay text. `***x***` is `emphasis` containing `strong`.
-- **Links:** `[label](href)` is a `link` whose label is parsed as inline content; `href` is non-empty, contains no whitespace and ends at the first `)`. A label contains no other link: brackets inside a label stay text. `![alt](src)` is an `image`; `alt` is raw text and there is no title. `[#id]` is a `crossReference` (target without `#`), `[@key]` a `citation`, `[^label]` a `footnoteReference`. A target, key or label is a *name*: a Unicode letter, digit or `_`, followed by Unicode letters, digits, `_`, `-`, `.` or `:`. Generated IDs (section 6) are always names, and a name is also the syntax of an explicit ID. Other brackets stay text. A bracket pair followed by `(…)` is a link even if its label looks like a reference.
+- **Links:** `[label](href)` is a `link` whose label is parsed as inline content; `href` is non-empty, contains no whitespace and ends at the first `)`. A label contains no other link: brackets inside a label stay text. `![alt](src)` is an `image`; `alt` is raw text and there is no title. `[#id]` is a `crossReference` (target without `#`), `[@key]` a `citation`, `[^label]` a `footnoteReference`. A target, key or label is a *name*: a Unicode letter, digit or `_`, followed by Unicode letters, digits, `_`, `-`, `.` or `:`. Generated IDs (the "Identifiers" section) are always names, and a name is also the syntax of an explicit ID. Other brackets stay text. A bracket pair followed by `(…)` is a link even if its label looks like a reference.
 - **Index terms:** `{term}` on one line is an `indexTerm`; `term` is raw text, trimmed. A `{` that does not form an index term stays text.
 - **Inline HTML:** an opening, closing or self-closing tag (`<name …>`, `</name>`, `<name/>`) and a comment (`<!-- … -->`) are `inlineHtml` nodes holding the exact source. A tag has no `<` or `>` in its attributes. Text between an opening and a closing tag is parsed normally. `<` that does not form a tag stays text.
-- **Escapes:** the escapes of section 11 are removed here (`\|` too, so table cells work); `\#` is removed only at the start of a line. A backslash before any other character, including the characters typography escapes (`.`, `-`, `"`, `'`), is kept in the text; the typography step consumes it.
+- **Escapes:** the escapes of the "Typography" section are removed here (`\|` too, so table cells work); `\#` is removed only at the start of a line. A backslash before any other character, including the characters typography escapes (`.`, `-`, `"`, `'`), is kept in the text; the typography step consumes it.
 - **Literal nodes** (`inlineCode`, `inlineMath`, `inlineHtml`) protect their content from every other rule.
 
-## 10. Literal content and raw HTML
+## Literal content and raw HTML
 
 Inline code, inline mathematics, program listings, equation blocks, block raw HTML and inline raw HTML preserve their content exactly. Inside them the parser applies no Markdown, typography, LaTeX validation, attribute injection or normalization.
 
 Raw HTML is never sanitized, rewritten, normalized or validated. Consumers that render untrusted sources shall sanitize the output (see [AGENTS.md](../AGENTS.md#security)).
 
-## 11. Typography
+## Typography
 
 Applied to normal text only, after synthesis:
 
@@ -344,7 +377,7 @@ Applied to normal text only, after synthesis:
 | `---`           | `—` (em dash) |
 | straight quotes | curly quotes  |
 
-Not applied inside literal content (section 10). It is applied to the `text` nodes of every inline sequence (paragraphs, titles, captions, table cells, definitions, generated entries) and to the displayed plain strings: part titles and index entry terms. Attribute values such as image alt text are not changed. Typography is a separate step after synthesis and does not modify the AST it is given by the public API (it works on the copy).
+Not applied inside literal content (the "Literal content and raw HTML" section). It is applied to the `text` nodes of every inline sequence (paragraphs, titles, captions, table cells, definitions, generated entries) and to the displayed plain strings: part titles and index entry terms. Attribute values such as image alt text are not changed. Typography is a separate step after synthesis and does not modify the AST it is given by the public API (it works on the copy).
 
 - **Dashes and ellipsis:** matched longest first, from left to right: `---`, then `--`, then `...`. `----` gives an em dash and a hyphen; `....` gives an ellipsis and a period. A single hyphen never changes.
 - **Double quotes:** `"` becomes an opening quote when the previous character is the start of the inline sequence, whitespace, or one of `(` `[` `{` `“` `‘` `–` `—`; otherwise a closing quote.
@@ -353,16 +386,17 @@ Not applied inside literal content (section 10). It is applied to the `text` nod
 
 ### Escapes
 
-A backslash before one of these characters yields the literal character and suppresses its meaning: `\\`, `\*`, `\_`, `\[`, `\]`, `\{`, `\|`, `` \` `` and `\#` at the start of a line. Typography is suppressed by escaping its first character: `\...` stays three dots, `\--` stays two hyphens, `\"` and `\'` stay straight quotes. The whole run of the escaped character stays literal (`\....` stays four dots). A backslash before any other character is kept as is. The inline parser has already reduced `\\` to one backslash, so `\\"` cannot be distinguished from `\"`. Escapes are not interpreted inside literal content (section 10), except `` \` `` in code spans.
+A backslash before one of these characters yields the literal character and suppresses its meaning: `\\`, `\*`, `\_`, `\[`, `\]`, `\{`, `\|`, a backtick and `\#` at the start of a line. Typography is suppressed by escaping its first character: `\...` stays three dots, `\--` stays two hyphens, `\"` and `\'` stay straight quotes. The whole run of the escaped character stays literal (`\....` stays four dots). A backslash before any other character is kept as is. The inline parser has already reduced `\\` to one backslash, so `\\"` cannot be distinguished from `\"`. Escapes are not interpreted inside literal content (the "Literal content and raw HTML" section), except escaped backticks in code spans.
 
-## 12. Block recognition
+## Block recognition
 
 - **Indentation:** content that belongs to a list item, an admonition or a footnote definition is indented by exactly four spaces per nesting level; a tab counts as four spaces. Other indentation inside lists produces `LIST_INVALID_INDENTATION`.
 - **Lists:** a change of marker character (`*`, `+`, `-`) or of ordered style (`.`, `)`) starts a new list. A list is tight when no item holds more than one block other than nested lists and no blank line separates items.
 - **Raw HTML block:** a line that starts (after at most three spaces) with `<` followed by a letter, `/` or `!`. The block ends at the next blank line. Inline raw HTML is a tag, closing tag or comment inside running text.
 - **Admonition, footnote definition:** the marker line (`!!! kind "Title"`, `[^label]:`) is followed by a blank line and an indented block.
+- **Environment:** `::: kind "Title"` opens and a line of `:::` closes the environment; nested opens and closes are counted so that validation can report an inner environment.
 - **Figure:** a paragraph that consists of exactly one image.
-- **Equation and listing fences:** three backticks; the fence ends at the next line that consists of three backticks.
+- **Equation and listing fences:** three backticks, ended by the next line of three backticks; or four backticks, ended by the next line of four backticks (lines of three backticks are then content).
 - **Headings:** `#` markers followed by a space. A heading line cannot be continued over several lines.
 
 ### Lexical analysis
@@ -371,10 +405,12 @@ The lexer is line oriented. Every line is an optional content token followed by 
 
 | Token        | Line                                                                                      |
 | ------------ | ----------------------------------------------------------------------------------------- |
-| `ATTRIBUTES` | `{...}` alone on the line, starting with `#` or `.` or containing `=` (see section 5)     |
-| `FENCE_OPEN` | three backticks and an info string without backticks; starts the literal fence mode        |
+| `ATTRIBUTES` | `{...}` alone on the line, starting with `#` or `.` or containing `=` (see the "Attribute blocks" section)     |
+| `FENCE_OPEN` | three or four backticks and an info string without backticks; starts the literal fence mode |
 | `HEADING`    | one to six `#` followed by whitespace                                                     |
 | `ADMONITION` | `!!! kind` with an optional quoted title, kind lowercase                                  |
+| `ENVIRONMENT_OPEN` | `::: kind` with an optional quoted title, kind lowercase                           |
+| `ENVIRONMENT_CLOSE` | a line of `:::`                                                                    |
 | `FOOTNOTE_DEF` | `[^label]:` alone on the line                                                           |
 | `HTML`       | `<` followed by a letter, `/` or `!`, after at most three spaces                           |
 | `QUOTE`      | `>`                                                                                       |
@@ -384,7 +420,7 @@ The lexer is line oriented. Every line is an optional content token followed by 
 | `BLANK`      | spaces and tabs only                                                                      |
 | `TEXT`       | anything else                                                                             |
 
-In the fence mode the lines are `FENCE_LINE` (kept exactly, including indentation and whitespace-only lines) until a `FENCE_CLOSE`, a line of exactly three backticks. A fence still open at the end of the source produces `PARSE_UNTERMINATED_FENCE` at the opening line. A line that starts with `{` followed by `#`, `.` or a name and `=`, and has no `}`, is `TEXT` and produces `PARSE_UNTERMINATED_ATTRIBUTE_BLOCK`. Inline constructs are not lexed here; the inline parser handles them.
+In the fence mode the lines are `FENCE_LINE` (kept exactly, including indentation and whitespace-only lines) until a `FENCE_CLOSE`, a line of exactly as many backticks as the opening (three or four). A fence still open at the end of the source produces `PARSE_UNTERMINATED_FENCE` at the opening line. A line that starts with `{` followed by `#`, `.` or a name and `=`, and has no `}`, is `TEXT` and produces `PARSE_UNTERMINATED_ATTRIBUTE_BLOCK`. Inline constructs are not lexed here; the inline parser handles them.
 
 ### Block parsing
 
@@ -404,18 +440,18 @@ In the fence mode the lines are `FENCE_LINE` (kept exactly, including indentatio
 
 - **Identifiers:** the explicit ID (`attributes.id`) of every section, nested section and block is checked. An ID that is not a name gives `ID_INVALID` (and is not checked for duplicates). The first node with an ID owns it; later nodes with the same ID give `ID_DUPLICATE`.
 - **TOC level:** a section whose `tocLevel` is not an integer from 1 to 6, or that still carries a non-numeric `toc-level` attribute, gives `TOC_INVALID_LEVEL`.
-- **Content model:** the children of admonitions, list items, footnote definitions and block quotes follow section 7.5. A child that is not allowed gives the code of its parent: `ADMONITION_INVALID_CHILD`, `LIST_INVALID_CHILD`, `FOOTNOTE_INVALID_CHILD` or `BLOCKQUOTE_INVALID_CHILD`. Exceptions: an admonition that is a direct child of an admonition, a list item or a footnote definition gives `ADMONITION_INVALID_PARENT`; a block quote accepts paragraphs only. Raw HTML is allowed in admonitions, list items and footnote definitions (as pass-through, it is never examined). Figures, tables, definition lists and footnote definitions are not allowed in any container.
+- **Content model:** the children of admonitions, list items, footnote definitions and block quotes follow the "Content model" section. A child that is not allowed gives the code of its parent: `ADMONITION_INVALID_CHILD`, `LIST_INVALID_CHILD`, `FOOTNOTE_INVALID_CHILD` or `BLOCKQUOTE_INVALID_CHILD`. Exceptions: an admonition that is a direct child of an admonition, a list item or a footnote definition gives `ADMONITION_INVALID_PARENT`; a block quote accepts paragraphs only. Raw HTML is allowed in admonitions, list items and footnote definitions (as pass-through, it is never examined). Figures, tables, definition lists and footnote definitions are not allowed in any container.
 - **List depth:** a list with three list ancestors (depth 4) gives `LIST_MAX_DEPTH_EXCEEDED`. Deeper lists are not reported again. Depth counts list ancestors however many other containers lie between.
 - **Inline images:** an `image` node that is not the single content of a figure paragraph gives `INLINE_IMAGE_NOT_ALLOWED` (in running text, headings, captions, table cells and so on).
 - **Inline-only content:** table cells (`TABLE_INVALID_CELL_CONTENT`) and the terms and definitions of definition lists (`DEFINITION_INVALID_CHILD`) are inline content. Inline HTML there shall not be an opening or closing tag of a block-level element: `address`, `article`, `aside`, `blockquote`, `dd`, `details`, `dialog`, `div`, `dl`, `dt`, `fieldset`, `figcaption`, `figure`, `footer`, `form`, `h1` to `h6`, `header`, `hgroup`, `hr`, `li`, `main`, `nav`, `ol`, `p`, `pre`, `section`, `table`, `tbody`, `td`, `tfoot`, `th`, `thead`, `tr`, `ul` (tag names are case-insensitive). Every such tag is reported, including those inside emphasis and links.
 - **Not validated here:** references, footnote labels, bibliography keys and the content of literal nodes (see synthesis).
 
-## 13. HTML structure
+## HTML structure
 
 - **Sections:** `<section data-type="chapter" id="inline"><h1>Title</h1> ...</section>`. Nested sections use the same structure with `data-type="sect1"` to `"sect5"`. The heading element is always `<h1>`; the depth is expressed by `data-type`.
 - **Parts:** `<div data-type="part" id="part-i"><h1>Part I</h1> ...sections...</div>`. A generated part ID is the slug of its title (`part-i`).
-- **Body:** `<body data-type="book">` or `<body data-type="article">`.
-- **Attributes:** the attributes of the element itself come first (`data-type`, `href`, `src`, `align`, ...), then `id`, `class` and the named attributes of an attribute block in source order. A class list that the element already has (`math-tex` on equations) comes first. Values are HTML-escaped (`&`, `<`, `>`, `"`).
+- **Body:** `<body data-type="book">` or `<body data-type="article">`. A fragment has no body and no wrapper element.
+- **Attributes:** the attributes of the element itself come first (`data-type`, `href`, `src`, ...), then `id`, `class` and the named attributes of an attribute block in source order. A class list that the element already has (`math-tex` on equations) comes first. Values are HTML-escaped (`&`, `<`, `>`, `"`).
 - **Serialization:** text is escaped (`&`, `<`, `>`); inline HTML and block raw HTML are written unchanged. Each block-level element starts on its own line; with `prettyPrint` the children of container elements are indented by two spaces per level. Inline content, `<pre>` content and raw HTML are never reindented. The output ends with a newline. `<img>` is written `<img src="…" alt="…" />`.
 - **Tight lists:** the first paragraph of a tight item is written without `<p>`, directly after `<li>`; `<li>a</li>` when it is the only child, otherwise the other children follow on their own lines.
 - **Equations:** `<div data-type="equation" class="math-tex">` containing `\[`, the TeX and `\]`, each on its own line.
@@ -423,5 +459,5 @@ In the fence mode the lines are `FENCE_LINE` (kept exactly, including indentatio
 - **Generated nodes:** bibliography `<dl data-type="bibliography">` with `<dt data-type="biblioentry" id="key">key</dt>` and `<dd data-type="bibliodescription">`; glossary `<dt data-type="glossterm">` and `<dd data-type="glossdef">`; index `<ol>` with `<li data-type="index-term">Term<a …></a><a …></a></li>` (locators follow the term without whitespace; CSS adds the separators); TOC `<nav data-type="toc">` with nested `<ol><li><a href="#id">Title</a>…</li></ol>`, a new nested list inside the last `<li>` whenever the level increases.
 - **Figures and tables:** the ID is emitted on `<figure>` and `<table>`.
 - **Index terms:** IDs `idx-1`, `idx-2`, ... in document order; they never collide with explicit IDs (a collision skips the number).
-- **Tables:** `<figure data-type="table"><figcaption>…</figcaption><table><thead><tr><th>...</th></tr></thead><tbody><tr><td>...</td></tr></tbody></table></figure>`; an `align` attribute is only written for non-default alignment.
+- **Tables:** `<figure data-type="table"><figcaption>…</figcaption><table><thead><tr><th>...</th></tr></thead><tbody><tr><td>...</td></tr></tbody></table></figure>`; a class is only written for non-default alignment.
 - **Ordered lists:** `<ol start="3">` only when the start is not 1.

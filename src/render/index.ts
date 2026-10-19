@@ -1,7 +1,7 @@
 import type { DocumentNode } from "../ast/index.js";
 import type { AnyNode } from "../synthesis/shared.js";
 
-/** HTMLBook serialization of docs/language.md section 13. */
+/** HTMLBook serialization of docs/language.md "HTML structure". */
 
 type Pair = [string, string];
 
@@ -13,6 +13,11 @@ export function escapeAttribute(value: string): string {
     return escapeText(value).replace(/"/g, "&quot;");
 }
 
+/** Set by renderHtml for the duration of one synchronous call (fragments only). */
+let idPrefix = "";
+
+const target = (id: string): string => escapeAttribute(idPrefix + id);
+
 function nodes(value: unknown): AnyNode[] {
     return Array.isArray(value) ? (value as AnyNode[]) : [];
 }
@@ -21,17 +26,26 @@ function str(value: unknown): string {
     return typeof value === "string" ? value : "";
 }
 
-function attributesOf(node: AnyNode, own: Pair[] = [], baseClasses: string[] = [], idOverride?: string): string {
+function attributesOf(
+    node: AnyNode,
+    own: Pair[] = [],
+    baseClasses: string[] = [],
+    idOverride?: string,
+    dropClasses: string[] = [],
+): string {
     const pairs: Pair[] = [...own];
     const attributes = node.attributes as
         { id?: string; classes?: string[]; named?: Record<string, string> } | undefined;
     const id = idOverride ?? attributes?.id;
-    if (id !== undefined) pairs.push(["id", id]);
-    const classes = [...baseClasses, ...(attributes?.classes ?? [])];
+    if (id !== undefined) pairs.push(["id", idPrefix + id]);
+    const classes = [...baseClasses, ...(attributes?.classes ?? []).filter((name) => !dropClasses.includes(name))];
     if (classes.length > 0) pairs.push(["class", classes.join(" ")]);
     for (const [name, value] of Object.entries(attributes?.named ?? {})) pairs.push([name, value]);
     return pairs.map(([name, value]) => ` ${name}="${escapeAttribute(value)}"`).join("");
 }
+
+const link = (href: string): string =>
+    escapeAttribute(idPrefix !== "" && href.startsWith("#") ? `#${idPrefix}${href.slice(1)}` : href);
 
 function inline(items: unknown): string {
     return nodes(items).map(inlineNode).join("");
@@ -50,20 +64,20 @@ function inlineNode(node: AnyNode): string {
         case "inlineMath":
             return `<span class="math-tex" data-type="tex">\\(${escapeText(str(node.tex))}\\)</span>`;
         case "link":
-            return `<a href="${escapeAttribute(str(node.href))}">${inline(node.children)}</a>`;
+            return `<a href="${link(str(node.href))}">${inline(node.children)}</a>`;
         case "image": {
             return `<img src="${escapeAttribute(str(node.src))}" alt="${escapeAttribute(str(node.alt))}" />`;
         }
         case "crossReference":
-            return `<a href="#${escapeAttribute(str(node.target))}" data-type="xref"></a>`;
+            return `<a href="#${target(str(node.target))}" data-type="xref"></a>`;
         case "citation": {
             const key = str(node.key);
-            return `<a href="#${escapeAttribute(key)}" data-type="biblioref">${escapeText(key)}</a>`;
+            return `<a href="#${target(key)}" data-type="biblioref">${escapeText(key)}</a>`;
         }
         case "footnoteReference":
-            return `<a href="#${escapeAttribute(str(node.label))}" data-type="footnote"></a>`;
+            return `<a href="#${target(str(node.label))}" data-type="footnote"></a>`;
         case "indexTerm": {
-            const id = node.id === undefined ? "" : ` id="${escapeAttribute(str(node.id))}"`;
+            const id = node.id === undefined ? "" : ` id="${target(str(node.id))}"`;
             return `<span data-type="index-term"${id}>${escapeText(str(node.term))}</span>`;
         }
         case "inlineHtml":
@@ -143,12 +157,21 @@ class Writer {
                 this.line(depth + 1, "\\]");
                 this.line(depth, "</div>");
                 break;
-            case "admonition": {
-                const name = node.kind === "sidebar" ? "aside" : "div";
-                this.container(depth, `<${name}${attributesOf(node, [["data-type", str(node.kind)]])}>`, name, () => {
-                    if (node.title !== undefined) this.element(depth + 1, "<h5>", "h5", inline(node.title));
-                    this.blocks(node.children, depth + 1);
-                });
+            case "admonition":
+            case "environment": {
+                const classes = (node.attributes as { classes?: string[] } | undefined)?.classes;
+                const aside = node.type === "admonition" && classes?.includes("aside");
+                const name = aside ? "aside" : "div";
+                const own: Pair[] = [["data-type", str(node.kind)]];
+                this.container(
+                    depth,
+                    `<${name}${attributesOf(node, own, [], undefined, aside ? ["aside"] : [])}>`,
+                    name,
+                    () => {
+                        if (node.title !== undefined) this.element(depth + 1, "<h5>", "h5", inline(node.title));
+                        this.blocks(node.children, depth + 1);
+                    },
+                );
                 break;
             }
             case "blockquote": {
@@ -230,7 +253,7 @@ class Writer {
         const align = (node.align as (string | null)[]) ?? [];
         const cell = (name: string, content: unknown, column: number, d: number): void => {
             const value = align[column];
-            this.element(d, `<${name}${value ? ` align="${value}"` : ""}>`, name, inline(content));
+            this.element(d, `<${name}${value ? ` class="${value}"` : ""}>`, name, inline(content));
         };
         this.container(depth, `<figure${attributesOf(node, [["data-type", "table"]])}>`, "figure", () => {
             if (node.caption !== undefined) {
@@ -315,8 +338,20 @@ class Writer {
 }
 
 /** Serializes a synthesized document; typography must already be applied. */
-export function renderHtml(ast: DocumentNode, prettyPrint = false): string {
+export function renderHtml(ast: DocumentNode, prettyPrint = false, prefix = ""): string {
     const writer = new Writer(prettyPrint);
-    writer.container(0, `<body data-type="${ast.mode}">`, "body", () => writer.blocks(ast.children, 1));
-    return writer.lines.join("\n") + "\n";
+    idPrefix = prefix;
+    try {
+        if (ast.mode === "fragment") {
+            for (const child of ast.children) {
+                if (child.type === "section" && child.sectionType === "fragment") writer.blocks(child.children, 0);
+                else writer.block(child as unknown as AnyNode, 0);
+            }
+        } else {
+            writer.container(0, `<body data-type="${ast.mode}">`, "body", () => writer.blocks(ast.children, 1));
+        }
+    } finally {
+        idPrefix = "";
+    }
+    return writer.lines.length === 0 ? "" : writer.lines.join("\n") + "\n";
 }

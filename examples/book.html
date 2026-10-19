@@ -13,6 +13,15 @@
     <script src="vendor/pagedjs/paged.polyfill.js"></script>
     <script type="module">
         import { renderBook } from "./vendor/markbook/browser.js";
+        import hljs from "./vendor/highlightjs/highlight.js";
+        // The language emits escaped text only; the listings are highlighted here, before Paged.js starts.
+        const languages = { js: "javascript", javascript: "javascript", ts: "typescript", typescript: "typescript", markdown: "markdown", html: "xml" };
+        function highlightListings(root) {
+            for (const listing of root.querySelectorAll('pre[data-type="program-listing"][data-code-language]')) {
+                const language = languages[listing.getAttribute("data-code-language")];
+                if (language) listing.innerHTML = hljs.highlight(listing.textContent, { language }).value;
+            }
+        }
         // Mainmatter before the first chapter or part is numbered in Roman numerals; the first
         // roman section and the first chapter or part (re)start the page counter.
         function markNumbering(body) {
@@ -30,19 +39,48 @@
                 started = true;
             }
         }
-        // Paged.js floats a footnote from where the element sits, so each definition moves to its reference.
+        // The note moves to its reference, where a numbered call replaces the link. The note itself is hidden in the text;
+        // the page handler below shows it in the outer margin.
         function placeFootnotes(root) {
+            let n = 0, chapter = null;
             for (const ref of root.querySelectorAll('a[data-type="footnote"]')) {
+                const current = ref.closest("section:not([data-type^='sect'])");
+                if (current !== chapter) { chapter = current; n = 0; }
                 const note = root.querySelector(ref.getAttribute("href"));
-                if (note) ref.replaceWith(note);
+                if (!note) continue;
+                const call = document.createElement("sup");
+                call.className = "footnote-call";
+                call.dataset.number = note.dataset.number = ++n;
+                ref.replaceWith(call, note);
             }
         }
-        // A running element stays in the margin box of every later page; an aside belongs to its own page only.
+        // A running element holds a single aside and stays in the margin box of every later page. The handler fills the box
+        // itself: it stacks the asides and footnotes defined on the page, and moves the stack clear of a wide figure.
         class AsidePerPage extends window.Paged.Handler {
             afterPageLayout(pageElement) {
-                if (pageElement.querySelector(".pagedjs_page_content aside")) return;
-                for (const box of pageElement.querySelectorAll(".pagedjs_margin-left-middle, .pagedjs_margin-right-middle")) {
-                    box.querySelector(".pagedjs_margin-content")?.replaceChildren();
+                const asides = [...pageElement.querySelectorAll('.pagedjs_page_content aside, .pagedjs_page_content div[data-type="footnote"]')];
+                for (const box of pageElement.querySelectorAll(".pagedjs_margin-left-middle .pagedjs_margin-content, .pagedjs_margin-right-middle .pagedjs_margin-content")) {
+                    box.style.transform = "";
+                    box.replaceChildren(...asides.map((aside) => {
+                        const clone = aside.cloneNode(true);
+                        clone.removeAttribute("id");
+                        clone.style.display = "block";
+                        clone.style.margin = "0 0 0.8em";
+                        return clone;
+                    }));
+                    const wide = [...pageElement.querySelectorAll(".pagedjs_page_content figure.wide")].map((f) => f.getBoundingClientRect());
+                    if (!asides.length || !wide.length) continue;
+                    const area = pageElement.querySelector(".pagedjs_page_content").getBoundingClientRect();
+                    for (const figure of wide) {
+                        const stack = box.firstElementChild.getBoundingClientRect();
+                        const last = box.lastElementChild.getBoundingClientRect();
+                        const top = stack.top, bottom = last.bottom;
+                        if (bottom < figure.top || top > figure.bottom) continue;
+                        const below = figure.bottom + 8 - top;
+                        const above = figure.top - 8 - bottom;
+                        const shift = bottom + below <= area.bottom ? below : above;
+                        box.style.transform = `translateY(${shift}px)`;
+                    }
                 }
             }
         }
@@ -53,11 +91,19 @@
             template.dataset.ref = "pagedjs-content";
             template.content.append(...document.body.childNodes);
             document.body.append(template);
+            highlightListings(template.content);
             placeFootnotes(template.content);
             markNumbering(template.content);
             for (const chapter of template.content.querySelectorAll("section:not([data-type^='sect'])")) {
                 let n = 0;
                 for (const h of chapter.querySelectorAll(':scope > section[data-type="sect1"] > h1')) { h.setAttribute("data-number", ++n); h.setAttribute("data-running-title", `${n}. ${h.textContent}`); }
+            }
+            // Definitions and axioms count separately; theorems, lemmas, corollaries and propositions share one sequence.
+            const sequences = { definition: "definition", axiom: "axiom", theorem: "theorem", lemma: "theorem", corollary: "theorem", proposition: "theorem" };
+            const counts = {};
+            for (const environment of template.content.querySelectorAll("div[data-type], aside[data-type]")) {
+                const sequence = sequences[environment.getAttribute("data-type")];
+                if (sequence) environment.setAttribute("data-number", (counts[sequence] = (counts[sequence] ?? 0) + 1));
             }
             // Paged.js target-text() would return the text of the whole section, so references to sections carry the heading title.
             for (const x of template.content.querySelectorAll('a[data-type="xref"]')) {
@@ -69,6 +115,14 @@
             for (const a of template.content.querySelectorAll('nav[data-type="toc"] a[href^="#"]')) {
                 const h = template.content.querySelector(`section[data-type="sect1"][id="${CSS.escape(a.getAttribute("href").slice(1))}"] > h1[data-number]`);
                 if (h) a.prepend(`${h.dataset.number}. `);
+            }
+            // Roman-numbered entries show roman page numbers; the TOC entries get a level (part 0, chapter-like 1, sect1 2, ...).
+            for (const a of template.content.querySelectorAll('nav[data-type="toc"] a[href^="#"]')) {
+                const target = template.content.querySelector(`[id="${CSS.escape(a.getAttribute("href").slice(1))}"]`);
+                if (target?.closest('[data-numbering="roman"]')) a.setAttribute("data-roman", "");
+                const type = target?.getAttribute("data-type") ?? "";
+                const level = type === "part" ? 0 : /^sect\d$/.test(type) ? Number(type.slice(4)) + 1 : 1;
+                a.setAttribute("data-level", String(level));
             }
             const { math, pagination } = await renderBook({
                 root: template.content,

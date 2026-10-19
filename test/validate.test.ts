@@ -99,6 +99,16 @@ test("admonitions, list items and footnotes accept paragraphs, lists, listings, 
     assert.deepEqual(bodyCodes(`* item\n\n${indented}`), []);
 });
 
+test("an environment in an environment, an admonition or a list item is ENVIRONMENT_INVALID_PARENT", () => {
+    assert.deepEqual(bodyCodes("::: a\n::: b\nInner.\n:::\n:::"), ["ENVIRONMENT_INVALID_PARENT"]);
+    assert.deepEqual(bodyCodes("!!! note\n\n    ::: b\n    Inner.\n    :::"), ["ENVIRONMENT_INVALID_PARENT"]);
+});
+
+test("an environment accepts the children of an admonition only", () => {
+    assert.deepEqual(bodyCodes("::: a\n!!! note\n\n    X.\n:::"), ["ADMONITION_INVALID_PARENT"]);
+    assert.deepEqual(bodyCodes("::: a\n![x](u)\n:::"), ["ENVIRONMENT_INVALID_CHILD"]);
+});
+
 test("an admonition in an admonition, a list item or a footnote is ADMONITION_INVALID_PARENT", () => {
     assert.deepEqual(bodyCodes("!!! note\n\n    !!! tip\n\n        Inner."), ["ADMONITION_INVALID_PARENT"]);
     assert.deepEqual(bodyCodes("* item\n\n    !!! tip\n\n        Inner."), ["ADMONITION_INVALID_PARENT"]);

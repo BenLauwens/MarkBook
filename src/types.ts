@@ -19,11 +19,13 @@ export interface SourceLocation {
 
 export interface ParseOptions {
     sources: SourceDocument[];
+    fragment?: boolean;
 }
 
 export interface RenderOptions {
     prettyPrint?: boolean;
     reportInfo?: boolean;
+    idPrefix?: string;
 }
 
 export interface CompileOptions extends ParseOptions, RenderOptions {}

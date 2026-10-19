@@ -16,7 +16,7 @@ import type {
     CompileResult,
     ParseResult,
 } from "./types.js";
-import { validateDocument } from "./validate/index.js";
+import { NAME, validateDocument } from "./validate/index.js";
 
 export { diagnosticCatalog };
 
@@ -33,6 +33,15 @@ function checkRenderOptions(options: unknown): void {
         const value = (options as Record<string, unknown>)[key];
         if (value !== undefined && typeof value !== "boolean") throw new TypeError(`options.${key} must be a boolean`);
     }
+    const prefix = (options as Record<string, unknown>).idPrefix;
+    if (prefix !== undefined && typeof prefix !== "string") throw new TypeError("options.idPrefix must be a string");
+}
+
+function checkPrefix(mode: DocumentNode["mode"], options: RenderOptions | undefined): void {
+    const prefix = options?.idPrefix;
+    if (prefix === undefined) return;
+    if (mode !== "fragment") throw new RangeError("options.idPrefix requires a fragment");
+    if (!NAME.test(prefix)) throw new RangeError("options.idPrefix must be a valid name");
 }
 
 /** Orders by source position in the document, then offset, then phase; diagnostics without a location come last. */
@@ -63,13 +72,17 @@ function renderPhase(
     ast: DocumentNode,
     options: RenderOptions | undefined,
 ): { html: string; diagnostics: Diagnostic[] } {
+    checkPrefix(ast.mode, options);
     const { document, diagnostics } = synthesize(ast);
     applyTypography(document);
-    return { html: renderHtml(document, options?.prettyPrint === true), diagnostics };
+    return { html: renderHtml(document, options?.prettyPrint === true, options?.idPrefix ?? ""), diagnostics };
 }
 
 export function parse(options: ParseOptions): ParseResult {
-    const { document, diagnostics } = parseDocument(collectSources(options), { parseInline });
+    const { document, diagnostics } = parseDocument(collectSources(options), {
+        parseInline,
+        fragment: options.fragment === true,
+    });
     return { ast: document, diagnostics: order(document, [diagnostics], true) };
 }
 
@@ -88,7 +101,10 @@ export function render(ast: DocumentNode, options?: RenderOptions): RenderResult
 export function compile(options: CompileOptions): CompileResult {
     const sources = collectSources(options);
     checkRenderOptions(options);
-    const { document, diagnostics: parsed } = parseDocument(sources, { parseInline });
+    const { document, diagnostics: parsed } = parseDocument(sources, {
+        parseInline,
+        fragment: options.fragment === true,
+    });
     const { html, diagnostics: synthesized } = renderPhase(document, options);
     return {
         ast: document,

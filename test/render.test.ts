@@ -132,8 +132,23 @@ test("an admonition with and without a title", () => {
     );
 });
 
-test("a sidebar is an aside", () => {
-    assert.equal(inner("!!! sidebar\n\n    Side."), '<aside data-type="sidebar">\n<p>Side.</p>\n</aside>\n');
+test("a sidebar admonition is a div unless it has the class aside", () => {
+    assert.equal(inner("!!! sidebar\n\n    Side."), '<div data-type="sidebar">\n<p>Side.</p>\n</div>\n');
+    assert.equal(
+        inner('{.aside}\n!!! sidebar "Side"\n\n    Text.'),
+        '<aside data-type="sidebar">\n<h5>Side</h5>\n<p>Text.</p>\n</aside>\n',
+    );
+});
+
+test("an environment is always a div; the class aside is an ordinary class there", () => {
+    assert.equal(
+        inner('::: theorem "Law"\nText.\n:::'),
+        '<div data-type="theorem">\n<h5>Law</h5>\n<p>Text.</p>\n</div>\n',
+    );
+    assert.equal(
+        inner("{.aside .wide}\n::: remark\nText.\n:::"),
+        '<div data-type="remark" class="aside wide">\n<p>Text.</p>\n</div>\n',
+    );
 });
 
 test("blockquotes and epigraphs", () => {
@@ -179,8 +194,8 @@ test("figures with and without a caption", () => {
 test("a table is always rendered inside a figure", () => {
     assert.equal(
         inner("| A | B | C | D |\n|:--|:-:|--:|---|\n| 1 | 2 | 3 | 4 |"),
-        '<figure data-type="table">\n<table>\n<thead>\n<tr>\n<th align="left">A</th>\n<th align="center">B</th>\n<th align="right">C</th>\n<th>D</th>\n</tr>\n</thead>\n' +
-            '<tbody>\n<tr>\n<td align="left">1</td>\n<td align="center">2</td>\n<td align="right">3</td>\n<td>4</td>\n</tr>\n</tbody>\n</table>\n</figure>\n',
+        '<figure data-type="table">\n<table>\n<thead>\n<tr>\n<th class="left">A</th>\n<th class="center">B</th>\n<th class="right">C</th>\n<th>D</th>\n</tr>\n</thead>\n' +
+            '<tbody>\n<tr>\n<td class="left">1</td>\n<td class="center">2</td>\n<td class="right">3</td>\n<td>4</td>\n</tr>\n</tbody>\n</table>\n</figure>\n',
     );
 });
 
@@ -404,4 +419,10 @@ test("render reports synthesis diagnostics but does not validate", () => {
 test("render honours prettyPrint", () => {
     const { ast } = parse({ sources: [{ name: "a.md", content: "# T\n\nText\n" }] });
     assert.ok(render(ast, { prettyPrint: true }).html.includes('\n  <section data-type="chapter" id="t">\n'));
+});
+
+test("an escaped pipe in a table cell is a pipe, also inside code", () => {
+    const html = inner("| `a \\| b` | c \\| d |\n|---|---|\n| 1 | 2 |");
+    assert.ok(html.includes("<th><code>a | b</code></th>"), html);
+    assert.ok(html.includes("<th>c | d</th>"), html);
 });

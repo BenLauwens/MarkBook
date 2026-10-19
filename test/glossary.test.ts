@@ -104,16 +104,20 @@ test("several terms sharing one definition give one entry each", () => {
     assert.deepEqual(entries[0].definition, entries[1].definition);
 });
 
-test("each definition list of the section becomes its own glossary; duplicates are checked per glossary", () => {
-    const { document, diagnostics } = run(`${GLOSS}b\n:   one\n\nParagraph.\n\nb\n:   two\n`);
+test("the definition lists of a glossary section are merged into one glossary node", () => {
+    const { document, diagnostics } = run(`${GLOSS}b\n:   one\n\nParagraph.\n\na\n:   two\n`);
     assert.deepEqual(diagnostics, []);
     assert.deepEqual(
         children(document).map((node: { type: string }) => node.type),
-        ["glossary", "paragraph", "glossary"],
+        ["glossary", "paragraph"],
+    );
+    assert.deepEqual(
+        children(document)[0].entries.map((entry: { term: never }) => text(entry.term)),
+        ["a", "b"],
     );
 });
 
-test("definition lists in other sections are untouched and a glossary section may be empty", () => {
+test("without a glossary section definition lists stay where they are", () => {
     const other = run("# Chapter\n\nTerm\n:   Meaning.\n");
     assert.equal(children(other.document)[0].type, "definitionList");
     assert.deepEqual(other.diagnostics, []);
@@ -122,9 +126,38 @@ test("definition lists in other sections are untouched and a glossary section ma
     assert.equal(children(empty.document)[0].type, "paragraph");
 });
 
-test("glossary sections of several sources are processed independently", () => {
-    const { document, diagnostics } = run(`${GLOSS}a\n:   one\n`, `${GLOSS}a\n:   two\n`);
+test("with a glossary section the terms of all sections move into it, sorted", () => {
+    const { document, diagnostics } = run(
+        "# Chapter\n\nText.\n\nzeta\n:   Z.\n\n## Nested\n\nalpha\n:   A.\n",
+        `${GLOSS}mid\n:   M.\n`,
+    );
     assert.deepEqual(diagnostics, []);
-    assert.equal(children(document, 0)[0].type, "glossary");
-    assert.equal(children(document, 1)[0].type, "glossary");
+    const chapter = children(document, 0);
+    assert.deepEqual(
+        chapter.map((node: { type: string }) => node.type),
+        ["paragraph", "nestedSection"],
+    );
+    assert.deepEqual(
+        chapter[1].children.map((node: { type: string }) => node.type),
+        [],
+    );
+    assert.deepEqual(
+        children(document, 1)[0].entries.map((entry: { term: never }) => text(entry.term)),
+        ["alpha", "mid", "zeta"],
+    );
+});
+
+test("duplicates across sections keep the first and bibliography lists are not glossary terms", () => {
+    const { document, diagnostics } = run(
+        `# Chapter\n\na\n:   first\n`,
+        `${GLOSS}a\n:   second\n`,
+        '{data-type="bibliography"}\n# Refs\n\n@k\n:   Entry.\n',
+    );
+    assert.deepEqual(
+        diagnostics.map((d) => d.code),
+        ["GLOSSARY_DUPLICATE_TERM"],
+    );
+    assert.equal(children(document, 2)[0].type, "definitionList");
+    const [entry] = children(document, 1)[0].entries;
+    assert.equal(text(entry.definition), "first");
 });

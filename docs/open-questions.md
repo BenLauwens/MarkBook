@@ -9,7 +9,7 @@ None.
 ## Decided
 
 - Index terms `{term}` shall not start with `#` or `.` and shall not contain `=`; this removes the clash with attribute blocks.
-- Escapes: `\\ \* \_ \[ \] \{ \| \`` and a leading `\#`; typography is suppressed by escaping its first character. Backticks inside code spans are escaped with `\``.
+- Escapes: `\\ \* \_ \[ \] \{ \|`, an escaped backtick and a leading `\#`; typography is suppressed by escaping its first character. Backticks inside code spans are escaped with a backslash.
 - Tables use Julia Markdown pipe-table syntax.
 - Figures come from standard Markdown image links: the link text is the alt text, the title is the figcaption.
 - No standard admonition types; an unknown kind is just a `data-type` value; the title is an `<h5>`.

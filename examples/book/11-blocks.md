@@ -39,8 +39,10 @@ A loose list whose items hold several blocks:
 {#definitions}
 ## Definition Lists
 
-HTMLBook
-:   A vocabulary for publishing.
+Definitions are glossary terms. Because this book has a glossary section, the two definitions below are listed there instead of here.
+
+Markdown
+:   A lightweight markup language.
 
 JS
 JavaScript
@@ -59,7 +61,7 @@ JavaScript
 {#admonitions}
 ## Admonitions
 
-MarkBook declares no admonition types; the kind is any lowercase word.
+MarkBook declares no admonition types; the kind is any lowercase word. This book styles the kinds `note`, `info`, `tip`, `question`, `warning`, `danger` and `example`.
 
 !!! note "Important"
 
@@ -72,16 +74,81 @@ MarkBook declares no admonition types; the kind is any lowercase word.
 
     A warning without a title.
 
-!!! sidebar "Aside"
+{.aside}
+!!! info "Information"
 
-    A sidebar becomes an `aside` element.
+    An admonition with the class `aside` becomes an `aside` element.
+
+{.aside}
+!!! tip "Tip"
+
+    A second aside on the same page is stacked below the first; asides never overlap.
+
+!!! question "Question"
+
+    An open question.
+
+!!! danger "Danger"
+
+    Something that can go wrong.
+
+!!! example "Example"
+
+    An illustration.
+
+{#environments}
+## Environments
+
+An environment is a named block that needs no indentation. It opens with a kind and an optional title and ends at a line of three colons.
+
+::: abstract
+An abstract is set with wide padding at both sides and no numbering.
+:::
+
+::: definition "Environment"
+A named block that needs no indentation. Definitions and axioms are numbered separately.
+:::
+
+::: axiom "Parallels"
+Through a point outside a line passes exactly one parallel.
+:::
+
+::: theorem "Pythagoras"
+In a right triangle, the squares of the two legs sum to the square of the hypotenuse.
+
+It becomes a `div` whose `data-type` is the environment kind, with the title as `h5`.
+:::
+
+::: proof
+Theorems, lemmas, corollaries and propositions share one number sequence and one colour; a proof is not numbered.
+:::
+
+::: lemma
+A lemma is numbered after the theorem above.
+:::
+
+::: corollary "Consequence"
+A corollary follows from a theorem.
+:::
+
+::: proposition
+A proposition completes the shared sequence.
+:::
+
+::: example
+An environment without a title has no heading.
+:::
+
+::: remark "Remark"
+The kind `remark` has no colours of its own, so it falls back to slate. Only admonitions can become margin asides.
+:::
 
 {#figures}
 ## Figures
 
 A figure is an image alone in its paragraph. The link text is the alt text and the title is the caption.
 
-{#fig-pipeline title="From sources to HTMLBook"}
+{#fig-pipeline .wide title="From sources to HTMLBook"}
 ![Processing pipeline](images/architecture.svg)
 
 An image without a title has no caption:
@@ -110,6 +177,16 @@ function greet(name: string): string {
 ```
 A listing without a language, with  *no*  markup  and "straight" quotes...
 ```
+
+Listings tagged `js`, `ts`, `html` or `markdown` are syntax highlighted when the example is built. A listing that must show triple backticks is fenced with four:
+
+````markdown
+A fenced listing inside a listing:
+
+```ts
+const nested = true;
+```
+````
 
 {#equations}
 ## Equations

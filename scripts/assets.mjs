@@ -25,6 +25,25 @@ for (const entry of manifest.npm) {
     for (const file of entry.files) copy(join(directory, file.from), file.to);
 }
 
+// highlight.js ships CommonJS; wrap the core and the example languages into one browser ES module.
+{
+    const directory = join(root, "node_modules/highlight.js");
+    const installed = JSON.parse(readFileSync(join(directory, "package.json"), "utf8")).version;
+    if (installed !== manifest.highlight.version) {
+        throw new Error(`highlight.js ${installed} is installed, the manifest pins ${manifest.highlight.version}`);
+    }
+    const wrap = (file) =>
+        `(() => { const module = { exports: {} }; ((module, exports) => {\n${readFileSync(join(directory, file), "utf8")}\n})(module, module.exports); return module.exports; })()`;
+    const registrations = manifest.highlight.languages
+        .map((name) => `hljs.registerLanguage(${JSON.stringify(name)}, ${wrap(`lib/languages/${name}.js`)});`)
+        .join("\n");
+    const target = "examples/vendor/highlightjs/highlight.js";
+    mkdirSync(dirname(join(root, target)), { recursive: true });
+    writeFileSync(join(root, target), `const hljs = ${wrap("lib/core.js")};\n${registrations}\nexport default hljs;\n`);
+    console.log(`  ${target}`);
+    copy(join(directory, "LICENSE"), "examples/vendor/highlightjs/LICENSE");
+}
+
 for (const entry of manifest.downloads) {
     if (entry.files.every((file) => existsSync(join(root, file.to)))) {
         console.log(`${entry.name}: present`);

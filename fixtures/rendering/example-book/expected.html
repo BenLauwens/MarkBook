@@ -41,17 +41,14 @@
 <li><a href="#definitions">Definition Lists</a></li>
 <li><a href="#quotes">Quotes and Epigraphs</a></li>
 <li><a href="#admonitions">Admonitions</a></li>
+<li><a href="#environments">Environments</a></li>
 <li><a href="#figures">Figures</a></li>
 <li><a href="#tables">Tables</a></li>
 <li><a href="#listings">Program Listings</a></li>
 <li><a href="#equations">Equations</a></li>
 <li><a href="#raw">Raw HTML</a></li>
 <li><a href="#attributes">Attributes</a></li>
-<li><a href="#nested">Nested Sections</a>
-<ol>
-<li><a href="#nested-1">Level Three</a></li>
-</ol>
-</li>
+<li><a href="#nested">Nested Sections</a></li>
 </ol>
 </li>
 </ol>
@@ -84,7 +81,7 @@
 </section>
 <section data-type="preface" id="preface">
 <h1>Preface</h1>
-<p>This book exercises every construct of the MarkBook language, so that a single compilation shows the whole pipeline: parsing, synthesis, HTMLBook output, and the pagination done by the browser.</p>
+<p>This book exercises the constructs of the MarkBook language, so that a single compilation shows the whole pipeline: parsing, synthesis, HTMLBook output, and the pagination done by the browser.</p>
 <p>It is also the reference example for the page template. Each chapter is short on purpose; the interesting part is the markup.</p>
 </section>
 <section data-type="foreword" id="foreword">
@@ -93,7 +90,7 @@
 </section>
 <section data-type="introduction" id="introduction">
 <h1>Introduction</h1>
-<p>The book has three chapters in two parts, an appendix, a bibliography, a glossary and an index. The chapters are <a href="#inline" data-type="xref"></a>, <a href="#blocks" data-type="xref"></a> and <a href="#synthesis" data-type="xref"></a>.</p>
+<p>The book has three parts. Parts I and II tour the language in three chapters: <a href="#inline" data-type="xref"></a>, <a href="#blocks" data-type="xref"></a> and <a href="#synthesis" data-type="xref"></a>. Part III reproduces the project documentation in eight chapters. An appendix, a bibliography, a glossary and an index follow. The block chapter shows, among other things, admonitions, environments such as theorems and remarks, admonitions as margin asides, tables and highlighted program listings.</p>
 </section>
 <div data-type="part" id="part-i">
 <h1>Part I</h1>
@@ -182,13 +179,7 @@
 </section>
 <section data-type="sect1" id="definitions">
 <h1>Definition Lists</h1>
-<dl>
-<dt>HTMLBook</dt>
-<dd>A vocabulary for publishing.</dd>
-<dt>JS</dt>
-<dt>JavaScript</dt>
-<dd>A programming language.</dd>
-</dl>
+<p>Definitions are glossary terms. Because this book has a glossary section, the two definitions below are listed there instead of here.</p>
 </section>
 <section data-type="sect1" id="quotes">
 <h1>Quotes and Epigraphs</h1>
@@ -203,7 +194,7 @@
 </section>
 <section data-type="sect1" id="admonitions">
 <h1>Admonitions</h1>
-<p>MarkBook declares no admonition types; the kind is any lowercase word.</p>
+<p>MarkBook declares no admonition types; the kind is any lowercase word. This book styles the kinds <code>note</code>, <code>info</code>, <code>tip</code>, <code>question</code>, <code>warning</code>, <code>danger</code> and <code>example</code>.</p>
 <div data-type="note">
 <h5>Important</h5>
 <p>A note with a title and a list:</p>
@@ -215,15 +206,71 @@
 <div data-type="warning">
 <p>A warning without a title.</p>
 </div>
-<aside data-type="sidebar">
-<h5>Aside</h5>
-<p>A sidebar becomes an <code>aside</code> element.</p>
+<aside data-type="info">
+<h5>Information</h5>
+<p>An admonition with the class <code>aside</code> becomes an <code>aside</code> element.</p>
 </aside>
+<aside data-type="tip">
+<h5>Tip</h5>
+<p>A second aside on the same page is stacked below the first; asides never overlap.</p>
+</aside>
+<div data-type="question">
+<h5>Question</h5>
+<p>An open question.</p>
+</div>
+<div data-type="danger">
+<h5>Danger</h5>
+<p>Something that can go wrong.</p>
+</div>
+<div data-type="example">
+<h5>Example</h5>
+<p>An illustration.</p>
+</div>
+</section>
+<section data-type="sect1" id="environments">
+<h1>Environments</h1>
+<p>An environment is a named block that needs no indentation. It opens with a kind and an optional title and ends at a line of three colons.</p>
+<div data-type="abstract">
+<p>An abstract is set with wide padding at both sides and no numbering.</p>
+</div>
+<div data-type="definition">
+<h5>Environment</h5>
+<p>A named block that needs no indentation. Definitions and axioms are numbered separately.</p>
+</div>
+<div data-type="axiom">
+<h5>Parallels</h5>
+<p>Through a point outside a line passes exactly one parallel.</p>
+</div>
+<div data-type="theorem">
+<h5>Pythagoras</h5>
+<p>In a right triangle, the squares of the two legs sum to the square of the hypotenuse.</p>
+<p>It becomes a <code>div</code> whose <code>data-type</code> is the environment kind, with the title as <code>h5</code>.</p>
+</div>
+<div data-type="proof">
+<p>Theorems, lemmas, corollaries and propositions share one number sequence and one colour; a proof is not numbered.</p>
+</div>
+<div data-type="lemma">
+<p>A lemma is numbered after the theorem above.</p>
+</div>
+<div data-type="corollary">
+<h5>Consequence</h5>
+<p>A corollary follows from a theorem.</p>
+</div>
+<div data-type="proposition">
+<p>A proposition completes the shared sequence.</p>
+</div>
+<div data-type="example">
+<p>An environment without a title has no heading.</p>
+</div>
+<div data-type="remark">
+<h5>Remark</h5>
+<p>The kind <code>remark</code> has no colours of its own, so it falls back to slate. Only admonitions can become margin asides.</p>
+</div>
 </section>
 <section data-type="sect1" id="figures">
 <h1>Figures</h1>
 <p>A figure is an image alone in its paragraph. The link text is the alt text and the title is the caption.</p>
-<figure id="fig-pipeline">
+<figure id="fig-pipeline" class="wide">
 <img src="images/architecture.svg" alt="Processing pipeline" />
 <figcaption>From sources to HTMLBook</figcaption>
 </figure>
@@ -239,26 +286,26 @@
 <table>
 <thead>
 <tr>
-<th align="left">Construct</th>
-<th align="center">Kind</th>
-<th align="right">Count</th>
+<th class="left">Construct</th>
+<th class="center">Kind</th>
+<th class="right">Count</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="left">Heading</td>
-<td align="center">block</td>
-<td align="right">6</td>
+<td class="left">Heading</td>
+<td class="center">block</td>
+<td class="right">6</td>
 </tr>
 <tr>
-<td align="left">Emphasis</td>
-<td align="center">inline</td>
-<td align="right">2</td>
+<td class="left">Emphasis</td>
+<td class="center">inline</td>
+<td class="right">2</td>
 </tr>
 <tr>
-<td align="left">A | pipe</td>
-<td align="center">inline</td>
-<td align="right">10</td>
+<td class="left">A | pipe</td>
+<td class="center">inline</td>
+<td class="right">10</td>
 </tr>
 </tbody>
 </table>
@@ -270,6 +317,12 @@
     return `Hello, ${name}! &lt;b&gt;&amp;amp;&lt;/b&gt;`;
 }</pre>
 <pre data-type="program-listing">A listing without a language, with  *no*  markup  and "straight" quotes...</pre>
+<p>Listings tagged <code>js</code>, <code>ts</code>, <code>html</code> or <code>markdown</code> are syntax highlighted when the example is built. A listing that must show triple backticks is fenced with four:</p>
+<pre data-type="program-listing" data-code-language="markdown">A fenced listing inside a listing:
+
+```ts
+const nested = true;
+```</pre>
 </section>
 <section data-type="sect1" id="equations">
 <h1>Equations</h1>
@@ -373,34 +426,46 @@ a^2 + b^2 = c^2
 <table>
 <thead>
 <tr>
-<th align="left">Construct</th>
-<th align="left">Syntax</th>
+<th class="left">Construct</th>
+<th class="left">Syntax</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="left">Section type</td>
-<td align="left"><code>{data-type="chapter"}</code></td>
+<td class="left">Section type</td>
+<td class="left"><code>{data-type="chapter"}</code></td>
 </tr>
 <tr>
-<td align="left">Part</td>
-<td align="left"><code>{part="Part I"}</code></td>
+<td class="left">Part</td>
+<td class="left"><code>{part="Part I"}</code></td>
 </tr>
 <tr>
-<td align="left">Index term</td>
-<td align="left"><code>{term}</code></td>
+<td class="left">Index term</td>
+<td class="left"><code>{term}</code></td>
 </tr>
 <tr>
-<td align="left">Cross reference</td>
-<td align="left"><code>[#id]</code></td>
+<td class="left">Cross reference</td>
+<td class="left"><code>[#id]</code></td>
 </tr>
 <tr>
-<td align="left">Citation</td>
-<td align="left"><code>[@key]</code></td>
+<td class="left">Citation</td>
+<td class="left"><code>[@key]</code></td>
 </tr>
 <tr>
-<td align="left">Footnote</td>
-<td align="left"><code>[^label]</code></td>
+<td class="left">Footnote</td>
+<td class="left"><code>[^label]</code></td>
+</tr>
+<tr>
+<td class="left">Admonition</td>
+<td class="left"><code>!!! kind "title"</code></td>
+</tr>
+<tr>
+<td class="left">Environment</td>
+<td class="left"><code>::: kind "title"</code></td>
+</tr>
+<tr>
+<td class="left">Margin aside</td>
+<td class="left"><code>{.aside}</code></td>
 </tr>
 </tbody>
 </table>
@@ -421,6 +486,12 @@ a^2 + b^2 = c^2
 <dl data-type="glossary">
 <dt data-type="glossterm">HTMLBook</dt>
 <dd data-type="glossdef">A semantic HTML vocabulary for books.</dd>
+<dt data-type="glossterm">JavaScript</dt>
+<dd data-type="glossdef">A programming language.</dd>
+<dt data-type="glossterm">JS</dt>
+<dd data-type="glossdef">A programming language.</dd>
+<dt data-type="glossterm">Markdown</dt>
+<dd data-type="glossdef">A lightweight markup language.</dd>
 <dt data-type="glossterm">Paged.js</dt>
 <dd data-type="glossdef">A polyfill for CSS paged media.</dd>
 <dt data-type="glossterm">Temml</dt>

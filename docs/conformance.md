@@ -32,6 +32,8 @@ The book in [examples/book/](../examples/book) uses every construct of the langu
 | Diagnostics | every code in [diagnostics.md](./diagnostics.md) has at least one fixture; the code module matches the catalog |
 | Regression  | every fixed bug gets a fixture                                                |
 
+Fragment tests (`fragment: true`) cover: output without `<body>` or generated sections; content before the first heading; headings that do not start at level 1; references outside the fragment (`info`); local footnotes; `idPrefix` on IDs, footnote and cross-reference links, `#` links and index anchors; the `RangeError` for several sources, and for `idPrefix` without `fragment`; identical blocks in document and fragment mode; no prefix in the AST or in diagnostics.
+
 Further requirements:
 
 - The suite uses Node's built-in test runner.

@@ -116,6 +116,13 @@ export interface AdmonitionNode extends NodeBase {
     title?: Inline;
     children: BlockNode[];
 }
+
+export interface EnvironmentNode extends NodeBase {
+    type: "environment";
+    kind: string;
+    title?: Inline;
+    children: BlockNode[];
+}
 export interface BlockquoteNode extends NodeBase {
     type: "blockquote";
     children: BlockNode[];
@@ -157,6 +164,7 @@ export type BlockNode =
     | ProgramListingNode
     | EquationNode
     | AdmonitionNode
+    | EnvironmentNode
     | BlockquoteNode
     | ListNode
     | ListItemNode
@@ -186,6 +194,6 @@ export interface PartNode extends NodeBase {
 }
 export interface DocumentNode extends NodeBase {
     type: "document";
-    mode: "article" | "book";
+    mode: "article" | "book" | "fragment";
     children: (PartNode | SectionNode)[];
 }

@@ -34,6 +34,15 @@ Why this order:
 
 Structural validation (section hierarchy, attribute placement, content model, duplicate explicit IDs, malformed tables and lists) never modifies the AST. Reference validation (unresolved cross references, citations and footnotes) is a by-product of the matching synthesis step and is reported through the same diagnostics list. See [api.md](./api.md) for how phases map to the public API.
 
+## Fragments
+
+For a fragment ([api.md](./api.md#fragments)) synthesis is limited to what a single source can resolve:
+
+- **Book assembly, TOC, bibliography, glossary and index generation are skipped.** A top-level section of type `toc`, `bibliography`, `glossary` or `index` is rendered as authored. Definition lists stay definition lists, and `INDEX_EMPTY`, `TOC_EMPTY`, `BIBLIO_EMPTY` and `GLOSSARY_DUPLICATE_TERM` are not reported. Index markers are still rendered as anchors with IDs.
+- **IDs** are assigned and resolved inside the fragment as in a document. `idPrefix` is applied last, on the rendered output (see api.md).
+- **Cross references and citations** are resolved against the fragment only. A reference to a target outside the fragment is not an error: it is rendered like a resolved one, and the diagnostic (`XREF_NOT_FOUND`, `BIBLIO_REFERENCE_NOT_FOUND`) is reported with severity `info`. A prefix is also applied to these links, so a caller that wants to link across fragments shall not use `idPrefix`.
+- **Footnotes** are local to the fragment: all footnote diagnostics keep their severity. Numbering of footnotes, headings and environments is not done by MarkBook; it is the page's job (see [rendering.md](./rendering.md)).
+
 ## Book assembly
 
 - Sources are ordered as given.
@@ -79,7 +88,7 @@ A bibliography section is declared with `{data-type="bibliography"}`. Entries re
 
 ## Glossary
 
-A glossary section is declared with `{data-type="glossary"}`; its definition list becomes the glossary.
+A glossary section is declared with `{data-type="glossary"}`. Every definition list of the document is a list of glossary terms, wherever it is written (bibliography sections excepted, see "Bibliography"). Without a glossary section the lists stay where they are and render as ordinary `<dl>` elements. With one, no definition list is rendered in place: all terms are moved into the glossary.
 
 ```html
 <dl data-type="glossary">
@@ -91,7 +100,7 @@ A glossary section is declared with `{data-type="glossary"}`; its definition lis
 - Entries are sorted in a locale-independent way: the key is the NFC-normalized term lowercased with `toLowerCase()`, compared by Unicode code point; ties are broken by the original code points.
 - For duplicate terms only the first definition is kept (`GLOSSARY_DUPLICATE_TERM`, warning).
 - Terms are compared after NFC normalization and case-sensitively; the sort key uses the plain text of the term. Terms sharing one definition give one entry each.
-- Each direct definition list of a glossary section becomes its own generated `glossary` node; duplicates are checked per node, the later one is reported at its term.
+- All definition lists, in document order, are replaced by one generated `glossary` node placed in the first glossary section, at the position of its first definition list (at its end when it has none). Further glossary sections receive nothing. Duplicates are checked over the whole document and the later one is reported at its term.
 - Generation happens only when a glossary section exists.
 
 ## Index

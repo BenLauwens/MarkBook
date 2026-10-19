@@ -36,11 +36,19 @@ const ATTRIBUTES = token(
     new RegExp(`[ \\t]*\\{(?:[#.]|(?=${attributeBody}=))${attributeBody}\\}[ \\t]*${lineEnd}`),
 );
 const FENCE_OPEN = token("FENCE_OPEN", new RegExp(`[ \\t]*\`\`\`[^\`\\r\\n]*${lineEnd}`), { push_mode: "fence" });
+const FENCE4_OPEN = token("FENCE_OPEN4", new RegExp(`[ \\t]*\`\`\`\`[^\`\\r\\n]*${lineEnd}`), {
+    push_mode: "fence4",
+});
 const HEADING = token("HEADING", new RegExp(`[ \\t]*#{1,6}[ \\t]+${rest}`));
 const ADMONITION = token(
     "ADMONITION",
     new RegExp(`[ \\t]*!!![ \\t]+[a-z][a-z0-9-]*(?:[ \\t]+"[^"\\r\\n]*")?[ \\t]*${lineEnd}`),
 );
+const ENVIRONMENT_OPEN = token(
+    "ENVIRONMENT_OPEN",
+    new RegExp(`[ \\t]*:::[ \\t]+[a-z][a-z0-9-]*(?:[ \\t]+"[^"\\r\\n]*")?[ \\t]*${lineEnd}`),
+);
+const ENVIRONMENT_CLOSE = token("ENVIRONMENT_CLOSE", new RegExp(`[ \\t]*:::[ \\t]*${lineEnd}`));
 const FOOTNOTE_DEF = token("FOOTNOTE_DEF", new RegExp(`[ \\t]*\\[\\^[^\\]\\s]+\\]:[ \\t]*${lineEnd}`));
 const HTML = token("HTML", new RegExp(` {0,3}<[A-Za-z/!]${rest}`));
 const QUOTE = token("QUOTE", new RegExp(`[ \\t]*>${rest}`));
@@ -51,6 +59,8 @@ const BLANK = token("BLANK", new RegExp(`[ \\t]+${lineEnd}`));
 const TEXT = token("TEXT", /[^\r\n]+/);
 const FENCE_CLOSE = token("FENCE_CLOSE", new RegExp(`[ \\t]*\`\`\`[ \\t]*${lineEnd}`), { pop_mode: true });
 const FENCE_LINE = token("FENCE_LINE", /[^\r\n]+/);
+const FENCE4_CLOSE = token("FENCE_CLOSE4", new RegExp(`[ \\t]*\`\`\`\`[ \\t]*${lineEnd}`), { pop_mode: true });
+const FENCE4_LINE = token("FENCE_LINE4", /[^\r\n]+/);
 
 const lexer = new Lexer(
     {
@@ -59,8 +69,11 @@ const lexer = new Lexer(
                 EOL,
                 ATTRIBUTES,
                 FENCE_OPEN,
+                FENCE4_OPEN,
                 HEADING,
                 ADMONITION,
+                ENVIRONMENT_OPEN,
+                ENVIRONMENT_CLOSE,
                 FOOTNOTE_DEF,
                 HTML,
                 QUOTE,
@@ -71,6 +84,7 @@ const lexer = new Lexer(
                 TEXT,
             ],
             fence: [EOL, FENCE_CLOSE, FENCE_LINE],
+            fence4: [EOL, FENCE4_CLOSE, FENCE4_LINE],
         },
         defaultMode: "default",
     },
@@ -94,7 +108,7 @@ export function tokenize(source: Source): LexResult {
     let openFence: LexToken | undefined;
     for (const raw of output.tokens) {
         const item: LexToken = {
-            type: raw.tokenType.name,
+            type: raw.tokenType.name.replace(/4$/, ""),
             image: raw.image,
             start: raw.startOffset,
             end: raw.startOffset + raw.image.length,

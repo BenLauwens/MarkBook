@@ -1,6 +1,6 @@
 import type { DocumentNode } from "../ast/index.js";
 
-/** Typography of docs/language.md section 11. */
+/** Typography of docs/language.md "Typography". */
 
 const ESCAPABLE = new Set([".", "-", '"', "'"]);
 const OPENING = /[\s([{\u201C\u2018\u2013\u2014]/u;

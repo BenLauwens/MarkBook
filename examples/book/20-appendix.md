@@ -12,3 +12,6 @@
 | Cross reference | `[#id]`                     |
 | Citation        | `[@key]`                    |
 | Footnote        | `[^label]`                  |
+| Admonition      | `!!! kind "title"`          |
+| Environment     | `::: kind "title"`          |
+| Margin aside    | `{.aside}`                  |

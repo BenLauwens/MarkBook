@@ -52,6 +52,7 @@
             ]
         }
     ],
+    "highlight": { "version": "11.12.0", "languages": ["javascript", "typescript", "markdown", "xml"] },
     "downloads": [
         {
             "name": "JuliaMono",

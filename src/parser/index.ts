@@ -27,6 +27,7 @@ export type InlineParser = (span: InlineSpan, diagnostics: Diagnostic[]) => Inli
 
 export interface ParserOptions {
     parseInline?: InlineParser;
+    fragment?: boolean;
 }
 
 export interface ParseResult {
@@ -262,6 +263,8 @@ function paragraphEnd(lines: Line[], from: number, headings: boolean): number {
             case "ATTRIBUTES":
             case "FENCE_OPEN":
             case "ADMONITION":
+            case "ENVIRONMENT_OPEN":
+            case "ENVIRONMENT_CLOSE":
             case "FOOTNOTE_DEF":
             case "QUOTE":
             case "TABLE_ROW":
@@ -377,6 +380,16 @@ function tableStarts(lines: Line[], i: number): boolean {
     );
 }
 
+// Literal spans keep their backslashes, so an escaped pipe of a table cell is unescaped here.
+function unescapePipes(nodes: Inline): Inline {
+    for (const node of nodes) {
+        if (node.type === "inlineCode") node.value = node.value.replace(/\\\|/g, "|");
+        else if (node.type === "inlineMath") node.tex = node.tex.replace(/\\\|/g, "|");
+        else if ("children" in node) unescapePipes(node.children);
+    }
+    return nodes;
+}
+
 function parseTable(
     context: Context,
     lines: Line[],
@@ -387,7 +400,7 @@ function parseTable(
     let end = i;
     while (end < lines.length && isTableLine(lines[end] as Line) && !isBlank(lines[end] as Line)) end++;
     const rowOf = (line: Line): Inline[] =>
-        splitCells(line.text).map((cell) => inline(context, [trimmed(line, cell.start, cell.end)]));
+        splitCells(line.text).map((cell) => unescapePipes(inline(context, [trimmed(line, cell.start, cell.end)])));
     const header = lines[i] as Line;
     const headerCells = rowOf(header);
     const separatorLine = lines[i + 1];
@@ -618,6 +631,45 @@ function definitionList(
     return { node, next };
 }
 
+function environmentNode(
+    context: Context,
+    lines: Line[],
+    i: number,
+    depth: number,
+    attributes: Attributes | undefined,
+): { node: BlockNode; next: number } {
+    const open = lines[i] as Line;
+    let level = 1;
+    let k = i + 1;
+    while (k < lines.length) {
+        const kind = (lines[k] as Line).kind;
+        if (kind === "ENVIRONMENT_OPEN") level++;
+        else if (kind === "ENVIRONMENT_CLOSE" && --level === 0) break;
+        k++;
+    }
+    const closed = k < lines.length ? (lines[k] as Line) : undefined;
+    if (!closed) {
+        report(context, "PARSE_UNTERMINATED_ENVIRONMENT", trimmed(open), "The environment has no closing :::");
+    }
+    const match = /^:::\s+([a-z][a-z0-9-]*)(?:\s+"([^"]*)")?$/.exec(open.text.trim()) as RegExpExecArray;
+    const quote = open.text.indexOf('"');
+    const title =
+        match[2] !== undefined && match[2] !== ""
+            ? inline(context, [{ start: open.start + quote + 1, end: open.start + quote + 1 + match[2].length }])
+            : undefined;
+    const body = lines.slice(i + 1, k);
+    const lastBody = body.filter((line) => !isBlank(line)).pop();
+    const range = { start: trimmed(open).start, end: trimmed(closed ?? lastBody ?? open).end };
+    const node = make<BlockNode>(
+        context,
+        "environment",
+        { kind: match[1], title, children: parseBlocks(context, body, false, depth + 1) },
+        attributes,
+        range,
+    );
+    return { node, next: closed ? k + 1 : k };
+}
+
 function fenceNode(
     context: Context,
     lines: Line[],
@@ -638,7 +690,7 @@ function fenceNode(
         body.push(line);
     }
     const text = body.map((line, index) => line.text + (index < body.length - 1 ? line.eol : "")).join("");
-    const info = open.text.trim().slice(3).trim();
+    const info = open.text.trim().replace(/^`+/, "").trim();
     const last = closed ?? body[body.length - 1] ?? open;
     const range = { start: trimmed(open).start, end: trimmed(last).end };
     const node =
@@ -721,6 +773,18 @@ function parseBlocks(context: Context, lines: Line[], headings: boolean, depth: 
                 const result = fenceNode(context, lines, i, take()?.attributes);
                 out.push(result.node);
                 i = result.next;
+                continue;
+            }
+            case "ENVIRONMENT_OPEN": {
+                const result = environmentNode(context, lines, i, depth, take()?.attributes);
+                out.push(result.node);
+                i = result.next;
+                continue;
+            }
+            case "ENVIRONMENT_CLOSE": {
+                orphan();
+                report(context, "PARSE_UNEXPECTED_TOKEN", trimmed(line), "A closing ::: has no matching opening line");
+                i++;
                 continue;
             }
             case "ADMONITION":
@@ -867,6 +931,32 @@ interface SourceResult {
     part: string | undefined;
 }
 
+function openTopSection(context: Context, first: HeadingItem): { open: Open; part: string | undefined } {
+    const attributes: Attributes = { ...first.attributes };
+    if (attributes.named) attributes.named = { ...attributes.named };
+    const range = first.attributeRange ?? { start: first.start, end: first.end };
+    const rawType = takeNamed(attributes, "data-type");
+    const sectionType = rawType ?? "chapter";
+    if (!topLevelTypes.has(sectionType)) {
+        report(context, "SECTION_INVALID_TYPE", range, `Unknown section type "${sectionType}"`);
+    }
+    const toc = attributes.named?.["toc-level"];
+    let tocLevel: number | undefined;
+    if (toc !== undefined && /^\d+$/.test(toc)) {
+        tocLevel = Number.parseInt(toc, 10);
+        takeNamed(attributes, "toc-level");
+    }
+    const part = takeNamed(attributes, "part");
+    const node = make<SectionNode>(
+        context,
+        "section",
+        { sectionType, title: first.title, tocLevel, children: [] },
+        attributes,
+        undefined,
+    );
+    return { open: { node, level: 0, start: first.attributeRange?.start ?? first.start, end: first.end }, part };
+}
+
 function parseSource(source: Source, parseInline: InlineParser, diagnostics: Diagnostic[]): SourceResult {
     const lexed = tokenize(source);
     const context: Context = { source, diagnostics: [], parseInline };
@@ -884,29 +974,9 @@ function parseSource(source: Source, parseInline: InlineParser, diagnostics: Dia
     let top: Open;
     let index = 0;
     if (first && first.type === "heading" && first.level === 1) {
-        const attributes: Attributes = { ...first.attributes };
-        if (attributes.named) attributes.named = { ...attributes.named };
-        const range = first.attributeRange ?? { start: first.start, end: first.end };
-        const rawType = takeNamed(attributes, "data-type");
-        const sectionType = rawType ?? "chapter";
-        if (!topLevelTypes.has(sectionType)) {
-            report(context, "SECTION_INVALID_TYPE", range, `Unknown section type "${sectionType}"`);
-        }
-        const toc = attributes.named?.["toc-level"];
-        let tocLevel: number | undefined;
-        if (toc !== undefined && /^\d+$/.test(toc)) {
-            tocLevel = Number.parseInt(toc, 10);
-            takeNamed(attributes, "toc-level");
-        }
-        part = takeNamed(attributes, "part");
-        const node = make<SectionNode>(
-            context,
-            "section",
-            { sectionType, title: first.title, tocLevel, children: [] },
-            attributes,
-            undefined,
-        );
-        top = { node, level: 0, start: first.attributeRange?.start ?? first.start, end: first.end };
+        const opened = openTopSection(context, first);
+        top = opened.open;
+        part = opened.part;
         index = 1;
     } else {
         const range = first ? { start: locationStart(first), end: locationEnd(first) } : { start: 0, end: 0 };
@@ -967,6 +1037,83 @@ function parseSource(source: Source, parseInline: InlineParser, diagnostics: Dia
     return { section: top.node as SectionNode, part };
 }
 
+/** A fragment has no document structure: level-1 headings open top-level sections, other content sits in a "fragment" wrapper. */
+function parseFragment(source: Source, parseInline: InlineParser, diagnostics: Diagnostic[]): SectionNode[] {
+    const lexed = tokenize(source);
+    const context: Context = { source, diagnostics: [], parseInline };
+    const items = parseBlocks(context, sourceLines(source), true, 0);
+    const sections: SectionNode[] = [];
+    let stack: Open[] = [];
+    let seenHeading = false;
+
+    const finish = (open: Open) => {
+        (open.node as { location?: SourceLocation }).location = location(context, open.start, open.end);
+    };
+    const touch = (end: number) => {
+        for (const open of stack) open.end = Math.max(open.end, end);
+    };
+    const close = () => {
+        while (stack.length > 0) finish(stack.pop() as Open);
+    };
+    const wrapper = (): Open => {
+        const node = make<SectionNode>(
+            context,
+            "section",
+            { sectionType: "fragment", title: [], children: [] },
+            undefined,
+            undefined,
+        );
+        return { node, level: 0, start: 0, end: 0 };
+    };
+
+    for (const item of items) {
+        if (item.type !== "heading") {
+            if (stack.length === 0) {
+                stack = [wrapper()];
+                sections.push(stack[0]?.node as SectionNode);
+            }
+            (stack[stack.length - 1] as Open).node.children.push(item as SectionChild);
+            touch(locationEnd(item));
+            continue;
+        }
+        if (item.level === 1) {
+            close();
+            const { open } = openTopSection(context, item);
+            stack = [open];
+            sections.push(open.node as SectionNode);
+            seenHeading = true;
+            continue;
+        }
+        if (stack.length === 0) {
+            stack = [wrapper()];
+            sections.push(stack[0]?.node as SectionNode);
+        }
+        const nested = item.level - 1;
+        const current = (stack[stack.length - 1] as Open).level;
+        if (seenHeading && nested > current + 1) {
+            report(context, "SECTION_LEVEL_SKIP", { start: item.start, end: item.end }, "A heading level is skipped");
+        }
+        seenHeading = true;
+        while (stack.length > 1 && (stack[stack.length - 1] as Open).level >= nested) {
+            finish(stack.pop() as Open);
+        }
+        const node = make<NestedSectionNode>(
+            context,
+            "nestedSection",
+            { level: nested, title: item.title, children: [] },
+            item.attributes,
+            undefined,
+        );
+        (stack[stack.length - 1] as Open).node.children.push(node);
+        stack.push({ node, level: nested, start: item.attributeRange?.start ?? item.start, end: item.end });
+        touch(item.end);
+    }
+    close();
+
+    diagnostics.push(...[...lexed.diagnostics, ...context.diagnostics].sort(byOffset));
+    return sections;
+}
+
 function byOffset(a: Diagnostic, b: Diagnostic): number {
     return (a.location?.start.offset ?? 0) - (b.location?.start.offset ?? 0);
 }
@@ -982,6 +1129,18 @@ function locationEnd(item: Item): number {
 export function parseDocument(sources: Source[], options: ParserOptions = {}): ParseResult {
     const parseInline = options.parseInline ?? plainInline;
     const diagnostics: Diagnostic[] = [];
+    if (options.fragment === true) {
+        const only = sources[0] as Source;
+        return {
+            document: {
+                type: "document",
+                mode: "fragment",
+                children: parseFragment(only, parseInline, diagnostics),
+                location: locationOf(only, 0, only.content.length),
+            },
+            diagnostics,
+        };
+    }
     const children: (PartNode | SectionNode)[] = [];
     let currentPart: { title: string; node: PartNode } | undefined;
 

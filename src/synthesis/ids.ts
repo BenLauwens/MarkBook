@@ -3,7 +3,7 @@ import type { Diagnostic, SourceLocation } from "../types.js";
 import { bibliographyKeys, idOf, plainText, report, walk } from "./shared.js";
 import type { AnyNode } from "./shared.js";
 
-/** ID assignment of docs/language.md section 6. */
+/** ID assignment of docs/language.md "Identifiers". */
 
 export function slugify(text: string, base = "section"): string {
     const slug = text
@@ -50,6 +50,8 @@ export function assignIds(ast: DocumentNode): Diagnostic[] {
         } else {
             return;
         }
+        // A leading digit would make the ID unusable in a CSS selector such as `#1-documents`.
+        if (/^\p{N}/u.test(base)) base = `section-${base}`;
         let id = base;
         let suffix = 1;
         while (taken.has(id)) id = `${base}-${++suffix}`;

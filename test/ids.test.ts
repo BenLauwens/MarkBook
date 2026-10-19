@@ -7,7 +7,7 @@ import { collectSources } from "../src/source/index.js";
 import { assignIds, slugify } from "../src/synthesis/ids.js";
 import type { Diagnostic } from "../src/types.js";
 
-// Step 8a: ID assignment (docs/language.md section 6, docs/synthesis.md "ID assignment"). `assignIds` works in place
+// Step 8a: ID assignment (docs/language.md "Identifiers", docs/synthesis.md "ID assignment"). `assignIds` works in place
 // on a tree the caller owns (the public pipeline hands it a copy); explicit IDs are reserved first, then IDs are
 // generated in document order for parts, sections, nested sections and figures that have a caption. Footnote
 // definitions take their label as ID. Equations, tables and other blocks get an ID only when the author wrote one.
@@ -40,7 +40,7 @@ const idsOf = (...contents: string[]) => {
 
 const codes = (diagnostics: Diagnostic[]) => diagnostics.map((diagnostic) => diagnostic.code);
 
-test("slugify follows language.md section 6", () => {
+test("slugify follows the language.md Identifiers section", () => {
     assert.equal(slugify("Installation Guide"), "installation-guide");
     assert.equal(slugify("Größe & Maß"), "größe-maß");
     assert.equal(slugify("  Many   spaces\tand\nlines  "), "many-spaces-and-lines");
@@ -64,6 +64,11 @@ test("slugify uses the given base for an empty slug", () => {
 test("a title without letters, marks or digits yields the base section", () => {
     assert.equal(slugify("!!!"), "section");
     assert.equal(slugify(""), "section");
+});
+
+test("a generated ID never starts with a digit", () => {
+    const { ids } = idsOf("# 1. Documents\n\n## 2024 Plans\n\n## 2024 Plans\n");
+    assert.deepEqual(ids, ["section-1-documents", "section-2024-plans", "section-2024-plans-2"]);
 });
 
 test("sections, nested sections and parts get IDs from their titles in document order", () => {

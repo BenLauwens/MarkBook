@@ -8,7 +8,7 @@ import { collectSources } from "../src/source/index.js";
 import { synthesize } from "../src/synthesis/index.js";
 import { applyTypography, typographize } from "../src/typography/index.js";
 
-// Step 9: typography (docs/language.md section 11). `typographize(text, previous)` is the pure text rule;
+// Step 9: typography (docs/language.md "Typography"). `typographize(text, previous)` is the pure text rule;
 // `previous` is the character before the text ("" at the start of an inline sequence). `applyTypography(ast)`
 // works in place on the synthesized tree and touches only `text` nodes (and the plain strings that are displayed:
 // part titles and index entry terms). Literal content (code, math, raw HTML, listings, equations) has no text

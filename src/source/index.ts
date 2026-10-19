@@ -26,6 +26,10 @@ export function collectSources(options: ParseOptions): Source[] {
     const { sources } = options;
     if (!Array.isArray(sources)) throw new TypeError("options.sources must be an array");
     if (sources.length === 0) throw new RangeError("options.sources must contain at least one source");
+    const { fragment } = options;
+    if (fragment !== undefined && typeof fragment !== "boolean")
+        throw new TypeError("options.fragment must be a boolean");
+    if (fragment === true && sources.length !== 1) throw new RangeError("A fragment requires exactly one source");
 
     const names = new Set<string>();
     return sources.map((entry: unknown, index) => {
