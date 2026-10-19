@@ -77,7 +77,7 @@ test("the documented scripts exist", () => {
 });
 
 test("the package exports the browser helpers as a separate entry", () => {
-    assert.deepEqual(pkg.exports["./browser"], { types: "./dist/browser.d.ts", import: "./dist/browser.js" });
+    assert.deepEqual(pkg.exports["./browser"], { types: "./dist/browser/index.d.ts", import: "./dist/browser.js" });
 });
 
 test("the build script writes the browser bundle and the default stylesheet", () => {

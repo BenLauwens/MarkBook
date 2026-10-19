@@ -120,7 +120,7 @@ dist/
   index.js
   index.d.ts
   browser.js       (optional helpers, `markbook/browser`)
-  browser.d.ts
+  browser/index.d.ts
   default.css      (example stylesheet)
 examples/
   book.html        (example page template, see rendering.md)
