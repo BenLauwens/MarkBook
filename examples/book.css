@@ -296,7 +296,7 @@ nav li,
     text-align: start;
 }
 p + p {
-    text-indent: 1.2em;
+    margin-top: 0.2em;
 }
 code,
 pre {
@@ -459,7 +459,6 @@ section[data-type="sect5"] > h1 {
 [data-type="titlepage"] p,
 [data-type="halftitlepage"] p {
     text-align: center;
-    text-indent: 0;
 }
 
 /* Only sect1 headings are numbered; the script sets data-number because Paged.js counters break across split sections */
@@ -594,6 +593,12 @@ div[data-type="abstract"] {
 :is(div, aside)[data-type="proof"]::before {
     content: "Proof.";
 }
+:is(div, aside)[data-type="proof"][data-titled]::before {
+    content: "Proof";
+}
+:is(div, aside)[data-type="proof"][data-titled] > h5::after {
+    content: ".";
+}
 :is(div, aside)[data-number]::before,
 :is(div, aside)[data-type="proof"]::before {
     font-weight: bold;
@@ -626,17 +631,11 @@ figcaption {
     font-size: 1em;
     font-style: italic;
 }
-figure:not([data-type="table"]) {
-    counter-increment: figure;
-}
-figure[data-type="table"] {
-    counter-increment: table;
-}
 figure:not([data-type="table"]) > figcaption::before {
-    content: "Figure " counter(figure) ". ";
+    content: "Figure " attr(data-number) ". ";
 }
 figure[data-type="table"] > figcaption::before {
-    content: "Table " counter(table) ". ";
+    content: "Table " attr(data-number) ". ";
 }
 
 table {
@@ -676,11 +675,8 @@ div[data-type="equation"] {
     text-align: center;
     position: relative;
 }
-div[data-type="equation"][id] {
-    counter-increment: equation;
-}
-div[data-type="equation"][id]::after {
-    content: "(" counter(equation) ")";
+div[data-type="equation"][id][data-number]::after {
+    content: "(" attr(data-number) ")";
     position: absolute;
     right: 0;
     top: 50%;
@@ -688,8 +684,7 @@ div[data-type="equation"][id]::after {
 }
 
 /* Cross references: the text is generated here, never stored in HTML.
-   The template uses the ID prefixes eq-, fig- and tbl- to pick a label;
-   every other target shows its heading title. */
+   The page script stores the label ("Figure 2") or the heading title in data-title. */
 
 a[data-type="xref"] {
     color: inherit;
@@ -697,15 +692,6 @@ a[data-type="xref"] {
 }
 a[data-type="xref"]::after {
     content: attr(data-title);
-}
-a[data-type="xref"][href^="#eq-"]::after {
-    content: "Equation " target-counter(attr(href), equation);
-}
-a[data-type="xref"][href^="#fig-"]::after {
-    content: "Figure " target-counter(attr(href), figure);
-}
-a[data-type="xref"][href^="#tbl-"]::after {
-    content: "Table " target-counter(attr(href), table);
 }
 a[data-type="biblioref"]::before {
     content: "[";

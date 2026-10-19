@@ -104,12 +104,23 @@
             for (const environment of template.content.querySelectorAll("div[data-type], aside[data-type]")) {
                 const sequence = sequences[environment.getAttribute("data-type")];
                 if (sequence) environment.setAttribute("data-number", (counts[sequence] = (counts[sequence] ?? 0) + 1));
+                if (environment.firstElementChild?.matches("h5")) environment.setAttribute("data-titled", "");
+            }
+            // Figures, tables and numbered equations are numbered here too, because Paged.js counters restart in split sections.
+            const labels = { figure: "Figure", table: "Table", equation: "Equation" };
+            const numbers = { figure: 0, table: 0, equation: 0 };
+            for (const element of template.content.querySelectorAll("figure, div[data-type='equation'][id]")) {
+                const kind = element.matches("figure") ? (element.getAttribute("data-type") === "table" ? "table" : "figure") : "equation";
+                element.setAttribute("data-number", ++numbers[kind]);
+                element.setAttribute("data-label", `${labels[kind]} ${numbers[kind]}`);
+                element.querySelector(":scope > figcaption")?.setAttribute("data-number", numbers[kind]);
             }
             // Paged.js target-text() would return the text of the whole section, so references to sections carry the heading title.
             for (const x of template.content.querySelectorAll('a[data-type="xref"]')) {
                 const target = template.content.querySelector(`[id="${CSS.escape(x.getAttribute("href").slice(1))}"]`);
                 const heading = target?.matches("section") ? target.querySelector(":scope > :is(h1,h2,h3,h4,h5,h6)") : null;
                 if (heading) x.setAttribute("data-title", heading.textContent);
+                else if (target?.hasAttribute("data-label")) x.setAttribute("data-title", target.getAttribute("data-label"));
             }
             // The TOC and the running footer show the number before the title.
             for (const a of template.content.querySelectorAll('nav[data-type="toc"] a[href^="#"]')) {

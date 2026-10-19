@@ -15,7 +15,7 @@
             "import": "./dist/index.js"
         },
         "./browser": {
-            "types": "./dist/browser.d.ts",
+            "types": "./dist/browser/index.d.ts",
             "import": "./dist/browser.js"
         }
     },
