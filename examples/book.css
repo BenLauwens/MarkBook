@@ -306,23 +306,14 @@ pre {
 pre[data-type="program-listing"] {
     margin: 0.8em 0;
     padding: 0.7em 0.9em;
-    color: #1f2933;
-    background: #eef5f9;
-    border: 1px solid #b8cbd8;
-    border-left: 4px solid #2b6f9e;
+    color: #202832;
+    background: #eef1f4;
+    border: 1px solid #c6ced7;
+    border-left: 4px solid #315f86;
     border-radius: 0 8px 8px 0;
     line-height: 1.25;
     white-space: pre-wrap;
     break-inside: avoid;
-}
-pre[data-code-language="js"],
-pre[data-code-language="javascript"],
-pre[data-code-language="ts"],
-pre[data-code-language="typescript"] {
-    color: #202832;
-    background: #eef1f4;
-    border-color: #c6ced7;
-    border-left-color: #315f86;
 }
 .hljs-keyword,
 .hljs-built_in,
@@ -469,9 +460,8 @@ section[data-type="sect1"] > h1[data-number]::before {
 
 /* Running titles */
 
-body > section > h1,
-[data-type="part"] > section > h1 {
-    string-set: top-title content(text);
+h1[data-chapter-title] {
+    string-set: top-title attr(data-chapter-title);
 }
 section[data-type="sect1"] > h1 {
     string-set: sect-title attr(data-running-title);
@@ -482,6 +472,8 @@ section[data-type="sect1"] > h1 {
 :where(div[data-type]:not([data-type="equation"]):not([data-type="footnote"]):not([data-type="part"]):not([data-type="abstract"]), aside[data-type]:not([data-type="equation"]):not([data-type="footnote"]):not([data-type="part"]):not([data-type="abstract"])) {
     --admonition-background: #f1f1f4;
     --admonition-color: #475569;
+    --admonition-border: #cbd2db;
+    --admonition-left: #475569;
 }
 
 :is(div, aside)[data-type]:not([data-type="equation"]):not([data-type="footnote"]):not([data-type="part"]):not([data-type="abstract"]) {
@@ -495,6 +487,19 @@ section[data-type="sect1"] > h1 {
 }
 div[data-type]:not([data-type="equation"]):not([data-type="footnote"]):not([data-type="part"]):not([data-type="abstract"]) {
     margin: 0.8em 0;
+}
+aside[data-type="example"][data-type]:not([data-type="equation"]):not([data-type="footnote"]):not([data-type="part"]):not([data-type="abstract"]),
+aside[data-type="exercise"][data-type]:not([data-type="equation"]):not([data-type="footnote"]):not([data-type="part"]):not([data-type="abstract"]) {
+    color: inherit;
+    background: none;
+    border: none;
+    border-radius: 0;
+    padding-left: 0;
+    padding-right: 0;
+}
+aside[data-type="example"] > h5,
+aside[data-type="exercise"] > h5 {
+    color: inherit;
 }
 :is(div, aside)[data-type="note"] {
     --admonition-background: #eef4ff;
@@ -519,6 +524,12 @@ div[data-type]:not([data-type="equation"]):not([data-type="footnote"]):not([data
 :is(div, aside)[data-type="danger"] {
     --admonition-background: #fdecec;
     --admonition-color: #b91c1c;
+}
+:is(div, aside)[data-type="exercise"] {
+    --admonition-background: #fdf8d6;
+    --admonition-color: #6b5900;
+    --admonition-border: #e6d889;
+    --admonition-left: #c9a800;
 }
 :is(div, aside)[data-type="example"] {
     --admonition-background: #fbf1e6;
@@ -614,6 +625,15 @@ aside > h5 {
     font-size: 1em;
     color: var(--admonition-color, inherit);
 }
+:is(div, aside)[data-type="example"] > h5,
+:is(div, aside)[data-type="exercise"] > h5 {
+    font-weight: normal;
+}
+
+aside,
+aside[data-type] {
+    font-size: 9pt;
+}
 
 /* A wide figure also uses the outer margin, up to 0.5cm from the page edge */
 .pagedjs_right_page figure.wide {
@@ -628,8 +648,9 @@ figure {
     break-inside: avoid;
 }
 figcaption {
-    font-size: 1em;
+    font-size: 10pt;
     font-style: italic;
+    font-weight: normal;
 }
 figure:not([data-type="table"]) > figcaption::before {
     content: "Figure " attr(data-number) ". ";
@@ -652,7 +673,7 @@ td {
 th {
     color: #244a69;
     background: #eef1f4;
-    font-weight: 700;
+    font-weight: normal;
 }
 th.left,
 td.left {

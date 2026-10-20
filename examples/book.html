@@ -55,22 +55,39 @@
             }
         }
         // A running element holds a single aside and stays in the margin box of every later page. The handler fills the box
-        // itself: it stacks the asides and footnotes defined on the page, and moves the stack clear of a wide figure.
+        // itself: it stacks the asides and footnotes defined on the page, pushes those that no longer fit to the next page,
+        // and moves the stack clear of a wide figure.
         class AsidePerPage extends window.Paged.Handler {
+            carried = [];
             afterPageLayout(pageElement) {
-                const asides = [...pageElement.querySelectorAll('.pagedjs_page_content aside, .pagedjs_page_content div[data-type="footnote"]')];
-                for (const box of pageElement.querySelectorAll(".pagedjs_margin-left-middle .pagedjs_margin-content, .pagedjs_margin-right-middle .pagedjs_margin-content")) {
+                const items = [...this.carried, ...pageElement.querySelectorAll('.pagedjs_page_content aside, .pagedjs_page_content div[data-type="footnote"]')];
+                this.carried = [];
+                const area = pageElement.querySelector(".pagedjs_page_content").getBoundingClientRect();
+                const boxes = [...pageElement.querySelectorAll(".pagedjs_margin-left-middle .pagedjs_margin-content, .pagedjs_margin-right-middle .pagedjs_margin-content")];
+                const fill = (box, entries) => box.replaceChildren(...entries.map((aside) => {
+                    const clone = aside.cloneNode(true);
+                    clone.removeAttribute("id");
+                    clone.style.display = "block";
+                    clone.style.margin = "0 0 0.8em";
+                    return clone;
+                }));
+                let shown = items;
+                if (boxes.length) {
+                    // The first item always stays, so an item taller than the page cannot be pushed forever.
+                    shown = [];
+                    for (const item of items) {
+                        fill(boxes[0], [...shown, item]);
+                        const top = boxes[0].firstElementChild.getBoundingClientRect().top;
+                        const bottom = boxes[0].lastElementChild.getBoundingClientRect().bottom;
+                        if (shown.length && bottom - top > area.height) this.carried.push(item);
+                        else shown.push(item);
+                    }
+                } else this.carried = [];
+                for (const box of boxes) {
                     box.style.transform = "";
-                    box.replaceChildren(...asides.map((aside) => {
-                        const clone = aside.cloneNode(true);
-                        clone.removeAttribute("id");
-                        clone.style.display = "block";
-                        clone.style.margin = "0 0 0.8em";
-                        return clone;
-                    }));
+                    fill(box, shown);
                     const wide = [...pageElement.querySelectorAll(".pagedjs_page_content figure.wide")].map((f) => f.getBoundingClientRect());
-                    if (!asides.length || !wide.length) continue;
-                    const area = pageElement.querySelector(".pagedjs_page_content").getBoundingClientRect();
+                    if (!shown.length || !wide.length) continue;
                     for (const figure of wide) {
                         const stack = box.firstElementChild.getBoundingClientRect();
                         const last = box.lastElementChild.getBoundingClientRect();
@@ -95,6 +112,8 @@
             placeFootnotes(template.content);
             markNumbering(template.content);
             for (const chapter of template.content.querySelectorAll("section:not([data-type^='sect'])")) {
+                const title = chapter.querySelector(":scope > h1");
+                if (title) title.setAttribute("data-chapter-title", title.textContent);
                 let n = 0;
                 for (const h of chapter.querySelectorAll(':scope > section[data-type="sect1"] > h1')) { h.setAttribute("data-number", ++n); h.setAttribute("data-running-title", `${n}. ${h.textContent}`); }
             }

@@ -1,9 +1,17 @@
-// Builds the library: type declarations with tsc and the ES module bundle with esbuild.
-import { spawnSync } from "node:child_process";
+// Builds the library: type declarations with tsc and the ES module bundle with esbuild (esbuild-wasm when the native binary is unavailable).
+import { execFileSync, spawnSync } from "node:child_process";
 import { copyFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { build } from "esbuild";
+
+// Native esbuild may be blocked (for example by group policy); fall back to the WASM build.
+let esbuildModule = "esbuild";
+try {
+    execFileSync(process.execPath, ["-e", "require('esbuild').transformSync('')"], { stdio: "ignore" });
+} catch {
+    esbuildModule = "esbuild-wasm";
+}
+const { build } = await import(esbuildModule);
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 

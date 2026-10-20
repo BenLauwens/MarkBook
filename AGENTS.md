@@ -37,7 +37,7 @@ Do not duplicate normative content in this file or in the README; link to it.
 - **Runtime:** Node.js `>=22.12.0`, native ES modules (`"type": "module"`), as in JSCells.
 - **Parser:** Chevrotain for lexing, parsing, syntax diagnostics and error recovery. Do not use markdown-it, marked, remark, unified, micromark or any CommonMark parser as the document parser, and never use mdast, hast or a CommonMark AST as the internal model.
 - **Dependencies:** `chevrotain` is the only runtime dependency. `temml` and `pagedjs` are optional peer dependencies used only by `src/browser/` and the consumer's page. Add no other runtime dependency without discussion.
-- **Tooling:** `tsc` for type checking and declarations, esbuild for the browser bundle, Node's built-in test runner, ESLint 9 (flat config) with typescript-eslint, Prettier (4-space indentation, like JSCells).
+- **Tooling:** `tsc` for type checking and declarations, esbuild for the browser bundle (falling back to esbuild-wasm when the native binary is blocked), Node's built-in test runner, ESLint 9 (flat config) with typescript-eslint, Prettier (4-space indentation, like JSCells).
 
 ## Architecture
 
