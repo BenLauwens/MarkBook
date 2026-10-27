@@ -67,8 +67,50 @@ test("attributes are emitted as id, class, then named attributes in source order
     assert.equal(inner('{.a .b z="1" #p y="2"}\nText'), '<p id="p" class="a b" z="1" y="2">Text</p>\n');
 });
 
+test("inline classes are preserved on figure and table wrappers", () => {
+    for (const classes of [".inline", ".wide .inline"]) {
+        const { html, diagnostics } = compile({
+            sources: [
+                {
+                    name: "inline.md",
+                    content: `# Inline\n\n{${classes} #image}\n![Image](image.svg)\n\n{${classes} #table}\n| A | B |\n| - | - |\n| 1 | 2 |\n`,
+                },
+            ],
+        });
+        assert.deepEqual(diagnostics, []);
+        const value = classes.replace(/\./g, "");
+        assert.ok(html.includes(`<figure id="image" class="${value}">`));
+        assert.ok(html.includes(`<figure data-type="table" id="table" class="${value}">`));
+    }
+});
+
 test("attribute values are escaped", () => {
     assert.equal(inner("{title=\"a & <c> 'd'\"}\nText").includes("title=\"a &amp; &lt;c&gt; 'd'\""), true);
+});
+
+test("recovery output for reserved kinds cannot masquerade as footnotes, parts or equations", () => {
+    for (const kind of ["footnote", "part", "equation", "chapter", "toc", "index"]) {
+        for (const source of [`::: ${kind} "Title"\nVisible body.\n:::`, `!!! ${kind} "Title"\n\n    Visible body.`]) {
+            const result = compile({ sources: [{ name: "bad.md", content: source }], fragment: true });
+            assert.ok(result.diagnostics.some((diagnostic) => diagnostic.code.endsWith("_RESERVED_KIND")));
+            assert.ok(!result.html.includes(`data-type="${kind}"`));
+            assert.ok(result.html.includes("<h5>Title</h5>"));
+            assert.ok(result.html.includes("<p>Visible body.</p>"));
+            assert.equal(render(result.ast).html, result.html);
+        }
+    }
+});
+
+test("named attributes cannot restore or override an environment's semantic kind", () => {
+    for (const kind of ["footnote", "template"]) {
+        const result = compile({
+            sources: [{ name: "kind.md", content: `{data-type="part"}\n::: ${kind}\nContent.\n:::` }],
+            fragment: true,
+        });
+        assert.ok(!result.html.includes('data-type="part"'));
+        if (kind === "template") assert.ok(result.html.includes('data-type="template"'));
+        else assert.ok(!result.html.includes('data-type="footnote"'));
+    }
 });
 
 test("paragraph text is escaped", () => {
@@ -128,26 +170,49 @@ test("index terms get the generated id", () => {
 test("an admonition with and without a title", () => {
     assert.equal(
         inner('!!! note "Important"\n\n    Content.\n\n!!! warning\n\n    Careful.'),
-        '<div data-type="note">\n<h5>Important</h5>\n<p>Content.</p>\n</div>\n<div data-type="warning">\n<p>Careful.</p>\n</div>\n',
+        '<aside data-type="note">\n<h5>Important</h5>\n<p>Content.</p>\n</aside>\n<aside data-type="warning">\n<p>Careful.</p>\n</aside>\n',
     );
 });
 
-test("a sidebar admonition is a div unless it has the class aside", () => {
-    assert.equal(inner("!!! sidebar\n\n    Side."), '<div data-type="sidebar">\n<p>Side.</p>\n</div>\n');
+test("an admonition is always an aside; the class inline is its only modifier", () => {
+    assert.equal(inner("!!! sidebar\n\n    Side."), '<aside data-type="sidebar">\n<p>Side.</p>\n</aside>\n');
     assert.equal(
-        inner('{.aside}\n!!! sidebar "Side"\n\n    Text.'),
-        '<aside data-type="sidebar">\n<h5>Side</h5>\n<p>Text.</p>\n</aside>\n',
+        inner('{.inline}\n!!! tip "Hint"\n\n    Text.'),
+        '<aside data-type="tip" class="inline">\n<h5>Hint</h5>\n<p>Text.</p>\n</aside>\n',
     );
 });
 
-test("an environment is always a div; the class aside is an ordinary class there", () => {
+test("footnote references follow explicit definition IDs, including fragment prefixes", () => {
+    const source = "# Notes\n\nA note[^a.b].\n\n{#actual:id}\n[^a.b]:\n\n    Definition.\n";
+    for (const fragment of [false, true]) {
+        const { html, diagnostics } = compile({
+            sources: [{ name: "notes.md", content: source }],
+            fragment,
+            ...(fragment ? { idPrefix: "cell-" } : {}),
+        });
+        assert.deepEqual(diagnostics, []);
+        const id = `${fragment ? "cell-" : ""}actual:id`;
+        assert.ok(html.includes(`href="#${id}" data-type="footnote"`));
+        assert.ok(html.includes(`<div data-type="footnote" id="${id}">`));
+    }
+    assert.ok(inner("A note[^a.b].\n\n[^a.b]:\n\n    Default ID.").includes('href="#a.b"'));
+});
+
+test("an environment is always a div", () => {
     assert.equal(
         inner('::: theorem "Law"\nText.\n:::'),
         '<div data-type="theorem">\n<h5>Law</h5>\n<p>Text.</p>\n</div>\n',
     );
     assert.equal(
-        inner("{.aside .wide}\n::: remark\nText.\n:::"),
-        '<div data-type="remark" class="aside wide">\n<p>Text.</p>\n</div>\n',
+        inner("{.wide}\n::: remark\nText.\n:::"),
+        '<div data-type="remark" class="wide">\n<p>Text.</p>\n</div>\n',
+    );
+});
+
+test("template environments render their title and content as an unnumbered div", () => {
+    assert.equal(
+        inner('::: template "Reusable pattern"\nReplace the placeholders.\n:::'),
+        '<div data-type="template">\n<h5>Reusable pattern</h5>\n<p>Replace the placeholders.</p>\n</div>\n',
     );
 });
 

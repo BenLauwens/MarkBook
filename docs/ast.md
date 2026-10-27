@@ -21,6 +21,7 @@ interface Node {
 
 ## Block nodes
 
+{.inline}
 | `type`            | Own fields                                                                       |
 | ----------------- | -------------------------------------------------------------------------------- |
 | `document`        | `mode: "article" \| "book" \| "fragment"`, `children` (parts and sections)                      |

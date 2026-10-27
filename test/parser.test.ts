@@ -348,8 +348,8 @@ test("an admonition has a kind, an optional title and indented block content", (
         { type: "admonition", kind: "note", title: [t("Important")], children: [p("First."), p("Second.")] },
         p("After."),
     ]);
-    assert.deepEqual(blocks("{.aside}\n!!! sidebar\n\n    Aside."), [
-        { type: "admonition", kind: "sidebar", attributes: { classes: ["aside"] }, children: [p("Aside.")] },
+    assert.deepEqual(blocks("{.inline}\n!!! sidebar\n\n    Aside."), [
+        { type: "admonition", kind: "sidebar", attributes: { classes: ["inline"] }, children: [p("Aside.")] },
     ]);
 });
 
@@ -358,11 +358,11 @@ test("an environment has a kind, an optional title and unindented content closed
         { type: "environment", kind: "theorem", title: [t("Pythagoras")], children: [p("First."), p("Second.")] },
         p("After."),
     ]);
-    assert.deepEqual(blocks("{.aside #e}\n::: remark\nText.\n:::"), [
+    assert.deepEqual(blocks("{.wide #e}\n::: remark\nText.\n:::"), [
         {
             type: "environment",
             kind: "remark",
-            attributes: { id: "e", classes: ["aside"] },
+            attributes: { id: "e", classes: ["wide"] },
             children: [p("Text.")],
         },
     ]);

@@ -106,7 +106,7 @@ Elements that need stable IDs: parts, top-level sections, nested sections, equat
 - Missing IDs are generated from the title: Unicode-normalize to NFC, lowercase (locale-independent), keep Unicode letters, marks and digits, turn whitespace into `-` and remove other punctuation. `Installation Guide` becomes `installation-guide`, `Größe & Maß` becomes `größe-maß`. A title that yields an empty slug uses `section` as base. A generated ID never starts with a digit (it would not be a valid CSS selector): the prefix `section-` is added, so `1. Documents` becomes `section-1-documents`.
 - Generated IDs that collide receive numeric suffixes in document order: `installation`, `installation-2`, `installation-3`. A generated ID never collides with an explicit one.
 - Generated IDs are deterministic and stable for identical input.
-- Generated IDs are assigned to parts, top-level sections, nested sections and figures with a caption (base `figure` when the caption yields no slug). Equations, tables and other blocks only have the ID the author wrote. A footnote definition takes its label as ID unless it has an explicit ID, and the label is reserved so that no generated ID takes it.
+- Generated IDs are assigned to parts, top-level sections, nested sections and figures with a caption (base `figure` when the caption yields no slug). Equations, tables and other blocks only have the ID the author wrote. A footnote definition takes its label as ID unless it has an explicit ID, and the label is reserved so that no generated ID takes it. Footnote references use the definition's actual ID, including an explicit ID when present.
 - The slug is made from the plain text of the title: the text of emphasis, strong, links, code and images is kept; math, references, index markers and inline HTML are ignored. Runs of whitespace become a single `-`.
 - A generated ID that needed a numeric suffix is reported as `AUTO_ID_GENERATED` (info).
 
@@ -127,7 +127,7 @@ In a right triangle, the squares of the legs sum to the square of the hypotenuse
 </div>
 ```
 
-An environment opens with `::: kind "Title"` (the kind is a lowercase identifier, the quoted title is optional) and closes with a line of `:::`. The content is not indented. Environments behave like admonitions: they hold paragraphs, lists, program listings, equations, block quotes and raw HTML, but no environments, admonitions, figures or tables. A `:::` line inside a fenced listing is content. An environment is always a `<div>`; the class `aside` is an ordinary class there and is emitted as written (only admonitions become `<aside>`). An unclosed environment gives `PARSE_UNTERMINATED_ENVIRONMENT`.
+An environment opens with `::: kind "Title"` (the kind is a lowercase identifier, the quoted title is optional) and closes with a line of `:::`. The content is not indented. Environments behave like admonitions: they hold paragraphs, lists, program listings, equations, block quotes and raw HTML, but no environments, admonitions, figures or tables. A `:::` line inside a fenced listing is content. An environment is always a `<div>`, part of the text flow; all classes are emitted as written. An unclosed environment gives `PARSE_UNTERMINATED_ENVIRONMENT`.
 
 ### Admonitions
 
@@ -138,13 +138,20 @@ An environment opens with `::: kind "Title"` (the kind is a lowercase identifier
 ```
 
 ```html
-<div data-type="note">
+<aside data-type="note">
   <h5>Important</h5>
   <p>Content.</p>
-</div>
+</aside>
 ```
 
-The kind (`note` above) is any lowercase identifier; MarkBook declares no standard admonition types and does not check the kind. It becomes the `data-type` value, and the quoted title, if present, is rendered as an `<h5>`. There are no special kinds. With the class `aside` (`{.aside}` before the block) the element is `<aside data-type="kind">` instead of `<div>`; the `aside` class itself is not emitted.
+The kind (`note` above) is a lowercase identifier other than a reserved HTMLBook structural name (below). MarkBook declares no standard admonition types. The kind becomes the `data-type` value, and the quoted title, if present, is rendered as an `<h5>`. An admonition is side material and is always an `<aside>`; an environment is the `<div>` counterpart. A stylesheet decides the placement: the example book sets admonitions in the outer margin in print, and the class `inline` (`{.inline}` before the block, emitted as written) keeps one in the text column. Apart from `wide` on figures and tables, `inline` is the only class with a meaning to the example stylesheet; MarkBook itself never adds classes to admonitions or environments.
+
+Both environments and admonitions reject these reserved kinds:
+
+- Document and section structure: `article`, `book`, `fragment`, `part`, all top-level section types listed above, and `sect1` through `sect5`.
+- Blocks and inline semantics: `equation`, `footnote`, `table`, `program-listing`, `tex`, `xref`, `biblioref`, `index-term`, `index-locator`, `epigraph`, `attribution`, `biblioentry`, `bibliodescription`, `glossterm`, `glossdef`.
+
+Validation reports `ENVIRONMENT_RESERVED_KIND` or `ADMONITION_RESERVED_KIND` at the offending block. Recovery HTML retains the block's title and content but omits its reserved `data-type`, so it cannot masquerade as a footnote, part or other structural element. A named `data-type` attribute cannot override an environment/admonition's kind or restore a rejected kind. Other kinds remain valid, including `abstract`, `theorem`, `proof`, `template` and custom names. The example stylesheet gives some of these kinds specialized presentation; `abstract` remains an intentionally supported plain-block kind.
 
 ### Lists
 
@@ -403,6 +410,7 @@ A backslash before one of these characters yields the literal character and supp
 
 The lexer is line oriented. Every line is an optional content token followed by an `EOL` token (`\n`, `\r\n` or `\r`); an empty line has no content token and the last line may have no `EOL`. The tokens are lossless: their images concatenate to the source. The content token is the first rule that matches the whole line, ignoring leading spaces and tabs:
 
+{.inline}
 | Token        | Line                                                                                      |
 | ------------ | ----------------------------------------------------------------------------------------- |
 | `ATTRIBUTES` | `{...}` alone on the line, starting with `#` or `.` or containing `=` (see the "Attribute blocks" section)     |

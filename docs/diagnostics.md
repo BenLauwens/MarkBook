@@ -71,8 +71,10 @@ In a fragment, `XREF_NOT_FOUND` and `BIBLIO_REFERENCE_NOT_FOUND` have severity `
 | `DEFINITION_INVALID_CHILD`   | error    |
 | `ADMONITION_INVALID_PARENT`  | error    |
 | `ADMONITION_INVALID_CHILD`   | error    |
+| `ADMONITION_RESERVED_KIND`   | error    |
 | `ENVIRONMENT_INVALID_PARENT` | error    |
 | `ENVIRONMENT_INVALID_CHILD`  | error    |
+| `ENVIRONMENT_RESERVED_KIND`  | error    |
 | `BLOCKQUOTE_INVALID_CHILD`   | error    |
 | `FOOTNOTE_INVALID_CHILD`     | error    |
 | `TABLE_STRUCTURE_INVALID`    | error    |

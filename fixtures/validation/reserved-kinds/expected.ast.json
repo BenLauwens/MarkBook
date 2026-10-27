@@ -1,0 +1,209 @@
+{
+  "type": "document",
+  "mode": "article",
+  "children": [
+    {
+      "type": "section",
+      "sectionType": "chapter",
+      "title": [
+        {
+          "type": "text",
+          "value": "Reserved kinds",
+          "location": {
+            "source": "source.md",
+            "start": {
+              "line": 1,
+              "column": 3,
+              "offset": 2
+            },
+            "end": {
+              "line": 1,
+              "column": 17,
+              "offset": 16
+            }
+          }
+        }
+      ],
+      "children": [
+        {
+          "type": "environment",
+          "kind": "footnote",
+          "title": [
+            {
+              "type": "text",
+              "value": "Ordinary content",
+              "location": {
+                "source": "source.md",
+                "start": {
+                  "line": 4,
+                  "column": 15,
+                  "offset": 50
+                },
+                "end": {
+                  "line": 4,
+                  "column": 31,
+                  "offset": 66
+                }
+              }
+            }
+          ],
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Keep this text visible.",
+                  "location": {
+                    "source": "source.md",
+                    "start": {
+                      "line": 5,
+                      "column": 1,
+                      "offset": 68
+                    },
+                    "end": {
+                      "line": 5,
+                      "column": 24,
+                      "offset": 91
+                    }
+                  }
+                }
+              ],
+              "location": {
+                "source": "source.md",
+                "start": {
+                  "line": 5,
+                  "column": 1,
+                  "offset": 68
+                },
+                "end": {
+                  "line": 5,
+                  "column": 24,
+                  "offset": 91
+                }
+              }
+            }
+          ],
+          "attributes": {
+            "id": "not-a-footnote"
+          },
+          "location": {
+            "source": "source.md",
+            "start": {
+              "line": 4,
+              "column": 1,
+              "offset": 36
+            },
+            "end": {
+              "line": 6,
+              "column": 4,
+              "offset": 95
+            }
+          }
+        },
+        {
+          "type": "admonition",
+          "kind": "part",
+          "title": [
+            {
+              "type": "text",
+              "value": "Not a part wrapper",
+              "location": {
+                "source": "source.md",
+                "start": {
+                  "line": 9,
+                  "column": 11,
+                  "offset": 121
+                },
+                "end": {
+                  "line": 9,
+                  "column": 29,
+                  "offset": 139
+                }
+              }
+            }
+          ],
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Keep this text visible too.",
+                  "location": {
+                    "source": "source.md",
+                    "start": {
+                      "line": 11,
+                      "column": 5,
+                      "offset": 146
+                    },
+                    "end": {
+                      "line": 11,
+                      "column": 32,
+                      "offset": 173
+                    }
+                  }
+                }
+              ],
+              "location": {
+                "source": "source.md",
+                "start": {
+                  "line": 11,
+                  "column": 5,
+                  "offset": 146
+                },
+                "end": {
+                  "line": 11,
+                  "column": 32,
+                  "offset": 173
+                }
+              }
+            }
+          ],
+          "attributes": {
+            "id": "not-a-part"
+          },
+          "location": {
+            "source": "source.md",
+            "start": {
+              "line": 9,
+              "column": 1,
+              "offset": 111
+            },
+            "end": {
+              "line": 11,
+              "column": 32,
+              "offset": 173
+            }
+          }
+        }
+      ],
+      "location": {
+        "source": "source.md",
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 11,
+          "column": 32,
+          "offset": 173
+        }
+      }
+    }
+  ],
+  "location": {
+    "source": "source.md",
+    "start": {
+      "line": 1,
+      "column": 1,
+      "offset": 0
+    },
+    "end": {
+      "line": 12,
+      "column": 1,
+      "offset": 174
+    }
+  }
+}

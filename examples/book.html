@@ -12,7 +12,7 @@
     </script>
     <script src="vendor/pagedjs/paged.polyfill.js"></script>
     <script type="module">
-        import { renderBook } from "./vendor/markbook/browser.js";
+        import { renderBook, numberFootnotes, labelCrossReferences } from "./vendor/markbook/browser.js";
         import hljs from "./vendor/highlightjs/highlight.js";
         // The language emits escaped text only; the listings are highlighted here, before Paged.js starts.
         const languages = { js: "javascript", javascript: "javascript", ts: "typescript", typescript: "typescript", markdown: "markdown", html: "xml" };
@@ -42,16 +42,14 @@
         // The note moves to its reference, where a numbered call replaces the link. The note itself is hidden in the text;
         // the page handler below shows it in the outer margin.
         function placeFootnotes(root) {
-            let n = 0, chapter = null;
-            for (const ref of root.querySelectorAll('a[data-type="footnote"]')) {
-                const current = ref.closest("section:not([data-type^='sect'])");
-                if (current !== chapter) { chapter = current; n = 0; }
-                const note = root.querySelector(ref.getAttribute("href"));
-                if (!note) continue;
+            const { references, errors } = numberFootnotes(root);
+            for (const error of errors) console.error(error);
+            for (const { reference, definition, number, first } of references) {
                 const call = document.createElement("sup");
                 call.className = "footnote-call";
-                call.dataset.number = note.dataset.number = ++n;
-                ref.replaceWith(call, note);
+                call.dataset.number = number;
+                if (first) reference.replaceWith(call, definition);
+                else reference.replaceWith(call);
             }
         }
         // Browsers do not break display math. A display equation wider than its container (the margin) is split into
@@ -174,11 +172,36 @@
         }
         // A running element holds a single aside and stays in the margin box of every later page. The handler fills the box
         // itself: it stacks the asides and footnotes defined on the page in document order, pushes those that no longer fit to
-        // the next page, and moves the stack into the free space beside a wide figure. Figures and tables that are not wide are shown here too.
+        // the next page, and moves the stack into the free space beside a wide figure. Figures and tables without wide or inline are shown here too.
         class AsidePerPage extends window.Paged.Handler {
             carried = [];
-            afterPageLayout(pageElement) {
-                const items = [...this.carried, ...pageElement.querySelectorAll('.pagedjs_page_content aside, .pagedjs_page_content div[data-type="footnote"], .pagedjs_page_content figure:not(.wide):not(aside figure)')];
+            async afterRendered(pages, chunker) {
+                while (this.carried.length) {
+                    const pending = this.carried.length;
+                    const previous = pages[pages.length - 1];
+                    const content = document.createDocumentFragment();
+                    const continuation = document.createElement("div");
+                    if (previous.name) continuation.dataset.page = previous.name;
+                    continuation.dataset.splitFrom = "margin-continuation";
+                    content.append(continuation);
+                    const page = chunker.addPage();
+                    page.element.dataset.marginContinuation = "";
+                    await chunker.hooks.beforePageLayout.trigger(page, content, undefined, chunker);
+                    chunker.emit("page", page);
+                    page.createWrapper();
+                    await chunker.hooks.afterPageLayout.trigger(page.element, page, undefined, chunker);
+                    await chunker.hooks.finalizePage.trigger(page.element, page, undefined, chunker);
+                    chunker.emit("renderedPage", page);
+                    if (this.carried.length >= pending) throw new Error("Margin continuation made no progress.");
+                }
+                chunker.pagesArea.style.setProperty("--pagedjs-page-count", chunker.total);
+            }
+            afterPageLayout(pageElement, page) {
+                if (page.blank) {
+                    for (const box of pageElement.querySelectorAll(".pagedjs_margin-left-middle .pagedjs_margin-content, .pagedjs_margin-right-middle .pagedjs_margin-content")) box.replaceChildren();
+                    return;
+                }
+                const items = [...this.carried, ...pageElement.querySelectorAll('.pagedjs_page_content aside:not(.inline), .pagedjs_page_content div[data-type="footnote"], .pagedjs_page_content figure:not(.wide):not(.inline):not(aside figure)')];
                 this.carried = [];
                 const area = pageElement.querySelector(".pagedjs_page_content").getBoundingClientRect();
                 const boxes = [...pageElement.querySelectorAll(".pagedjs_margin-left-middle .pagedjs_margin-content, .pagedjs_margin-right-middle .pagedjs_margin-content")];
@@ -186,7 +209,7 @@
                     box.replaceChildren(...entries.map((aside) => {
                         const clone = aside.cloneNode(true);
                         clone.removeAttribute("id");
-                        clone.style.display = "block";
+                        clone.style.display = clone.matches("aside") ? "" : "block";
                         clone.style.margin = "0 0 0.8em";
                         return clone;
                     }));
@@ -212,7 +235,7 @@
                 const main = boxes.reduce((best, box) => (!best || box.clientWidth > best.clientWidth ? box : best), null);
                 for (const box of boxes) if (box !== main) box.replaceChildren();
                 // Free vertical space beside the wide figures: the stack must fit in one of these gaps.
-                const wide = [...pageElement.querySelectorAll(".pagedjs_page_content figure.wide")].map((f) => f.getBoundingClientRect()).sort((p, q) => p.top - q.top);
+                const wide = [...pageElement.querySelectorAll(".pagedjs_page_content figure.wide:not(.inline)")].map((f) => f.getBoundingClientRect()).sort((p, q) => p.top - q.top);
                 const gaps = [];
                 let cursor = area.top;
                 for (const figure of wide) {
@@ -220,16 +243,18 @@
                     cursor = Math.max(cursor, figure.bottom + 8);
                 }
                 if (area.bottom > cursor) gaps.push({ top: cursor, bottom: area.bottom });
-                const capacity = Math.max(...gaps.map((gap) => gap.bottom - gap.top), 0) || area.height;
+                const capacity = Math.max(...gaps.map((gap) => gap.bottom - gap.top), 0);
                 let shown = items;
                 if (main) {
-                    // Items keep the order of the document: the first item always stays, so an item taller than the page cannot be
-                    // pushed forever, and once an item does not fit it and every later item move to the next page.
+                    // An item that cannot fit beside a wide figure waits for the next page, along with every later item.
                     shown = [];
                     for (const item of items) {
                         fill(main, [...shown, item]);
                         const height = main.lastElementChild.getBoundingClientRect().bottom - main.firstElementChild.getBoundingClientRect().top;
-                        if (this.carried.length || (shown.length && height > capacity)) this.carried.push(item);
+                        if (!shown.length && height > area.height + 1) {
+                            throw new Error("A margin item is taller than a page. Shorten it or move its content into the main text.");
+                        }
+                        if (this.carried.length || height > capacity + 1) this.carried.push(item);
                         else shown.push(item);
                     }
                     main.style.transform = "";
@@ -241,7 +266,7 @@
                         const shifts = (candidates.length ? candidates : gaps).map((gap) => Math.min(Math.max(top, gap.top), Math.max(gap.top, gap.bottom - height)) - top);
                         if (shifts.length) main.style.transform = `translateY(${shifts.reduce((best, shift) => (Math.abs(shift) < Math.abs(best) ? shift : best))}px)`;
                     }
-                } else this.carried = [];
+                } else if (items.length) throw new Error("No outer margin box is available for margin content.");
             }
         }
         window.Paged.registerHandlers(AsidePerPage);
@@ -268,6 +293,16 @@
                 if (sequence) environment.setAttribute("data-number", (counts[sequence] = (counts[sequence] ?? 0) + 1));
                 if (environment.firstElementChild?.matches("h5")) environment.setAttribute("data-titled", "");
             }
+            for (const aside of template.content.querySelectorAll('aside[data-titled]:not([data-type="abstract"])')) {
+                const title = aside.firstElementChild;
+                const header = document.createElement("header");
+                header.className = "admonition-heading";
+                const type = aside.getAttribute("data-type");
+                const number = aside.getAttribute("data-number");
+                header.dataset.label = `${type}${number ? ` ${number}` : ""}.`;
+                title.before(header);
+                header.append(title);
+            }
             // Figures, tables and numbered equations are numbered here too, because Paged.js counters restart in split sections.
             const labels = { figure: "Figure", table: "Table", equation: "Equation" };
             const numbers = { figure: 0, table: 0, equation: 0 };
@@ -277,13 +312,7 @@
                 element.setAttribute("data-label", `${labels[kind]} ${numbers[kind]}`);
                 element.querySelector(":scope > figcaption")?.setAttribute("data-number", numbers[kind]);
             }
-            // Paged.js target-text() would return the text of the whole section, so references to sections carry the heading title.
-            for (const x of template.content.querySelectorAll('a[data-type="xref"]')) {
-                const target = template.content.querySelector(`[id="${CSS.escape(x.getAttribute("href").slice(1))}"]`);
-                const heading = target?.matches("section") ? target.querySelector(":scope > :is(h1,h2,h3,h4,h5,h6)") : null;
-                if (heading) x.setAttribute("data-title", heading.textContent);
-                else if (target?.hasAttribute("data-label")) x.setAttribute("data-title", target.getAttribute("data-label"));
-            }
+            for (const error of labelCrossReferences(template.content).errors) console.error("Cross-reference:", error);
             // The TOC and the running footer show the number before the title.
             for (const a of template.content.querySelectorAll('nav[data-type="toc"] a[href^="#"]')) {
                 const h = template.content.querySelector(`section[data-type="sect1"][id="${CSS.escape(a.getAttribute("href").slice(1))}"] > h1[data-number]`);

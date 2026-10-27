@@ -5,7 +5,7 @@ import { validate } from "../src/index.js";
 import { parseInline } from "../src/inline/index.js";
 import { parseDocument } from "../src/parser/index.js";
 import { collectSources } from "../src/source/index.js";
-import { validateDocument } from "../src/validate/index.js";
+import { RESERVED_KINDS, validateDocument } from "../src/validate/index.js";
 
 // Step 7: structural validation (docs/language.md, "Validation"). `validateDocument` is the pure function behind the
 // public `validate`. It checks identifiers, TOC levels, the content model, list depth and inline-only content on
@@ -24,6 +24,29 @@ const bodyCodes = (markdown: string) => codes(body(markdown));
 test("a valid document has no diagnostics", () => {
     assert.deepEqual(codes("# A\n\nText.\n\n## B\n\nMore.\n"), []);
     assert.deepEqual(run(body("")), []);
+});
+
+test("structural HTMLBook kinds are rejected for both environments and admonitions", () => {
+    for (const kind of RESERVED_KINDS) {
+        for (const [source, code] of [
+            [`::: ${kind}\nBody.\n:::`, "ENVIRONMENT_RESERVED_KIND"],
+            [`!!! ${kind}\n\n    Body.`, "ADMONITION_RESERVED_KIND"],
+        ] as const) {
+            const diagnostics = run(body(source));
+            assert.deepEqual(
+                diagnostics.map((item) => item.code),
+                [code],
+                `${kind}: ${source}`,
+            );
+            assert.equal(diagnostics[0]?.severity, "error");
+            assert.equal(diagnostics[0]?.location?.start.line, 3);
+            assert.ok(diagnostics[0]?.message.includes(kind));
+        }
+    }
+    for (const kind of ["abstract", "theorem", "proof", "template", "custom-kind", "note"]) {
+        assert.deepEqual(bodyCodes(`::: ${kind}\nBody.\n:::`), []);
+        assert.deepEqual(bodyCodes(`!!! ${kind}\n\n    Body.`), []);
+    }
 });
 
 test("diagnostics carry the catalog severity, a message and the location of the offending node", () => {

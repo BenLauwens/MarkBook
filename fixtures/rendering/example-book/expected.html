@@ -194,38 +194,38 @@
 </section>
 <section data-type="sect1" id="admonitions">
 <h1>Admonitions</h1>
-<p>MarkBook declares no admonition types; the kind is any lowercase word. This book styles the kinds <code>note</code>, <code>info</code>, <code>tip</code>, <code>question</code>, <code>warning</code>, <code>danger</code> and <code>example</code>.</p>
-<div data-type="note">
+<p>An admonition is side material and becomes an <code>aside</code> element. In print it is set in the outer margin; the class <code>inline</code> keeps it in the text column. MarkBook declares no admonition types; the kind is any lowercase word. This book styles the kinds <code>note</code>, <code>info</code>, <code>tip</code>, <code>question</code>, <code>warning</code>, <code>danger</code> and <code>example</code>.</p>
+<aside data-type="note">
 <h5>Important</h5>
 <p>A note with a title and a list:</p>
 <ul>
 <li>one</li>
 <li>two</li>
 </ul>
-</div>
-<div data-type="warning">
+</aside>
+<aside data-type="warning">
 <p>A warning without a title.</p>
-</div>
+</aside>
 <aside data-type="info">
 <h5>Information</h5>
-<p>An admonition with the class <code>aside</code> becomes an <code>aside</code> element.</p>
+<p>Admonitions in the margin are stacked in document order and never overlap.</p>
 </aside>
-<aside data-type="tip">
+<aside data-type="tip" class="inline">
 <h5>Tip</h5>
-<p>A second aside on the same page is stacked below the first; asides never overlap.</p>
+<p>This admonition has the class <code>inline</code> and stays in the text column in print.</p>
 </aside>
-<div data-type="question">
+<aside data-type="question">
 <h5>Question</h5>
 <p>An open question.</p>
-</div>
-<div data-type="danger">
+</aside>
+<aside data-type="danger">
 <h5>Danger</h5>
 <p>Something that can go wrong.</p>
-</div>
-<div data-type="example">
+</aside>
+<aside data-type="example">
 <h5>Example</h5>
 <p>An illustration.</p>
-</div>
+</aside>
 </section>
 <section data-type="sect1" id="environments">
 <h1>Environments</h1>
@@ -264,7 +264,7 @@
 </div>
 <div data-type="remark">
 <h5>Remark</h5>
-<p>The kind <code>remark</code> has no colours of its own, so it falls back to slate. Only admonitions can become margin asides.</p>
+<p>The kind <code>remark</code> has no colours of its own, so it falls back to slate. An environment always stays in the text.</p>
 </div>
 </section>
 <section data-type="sect1" id="figures">
@@ -464,8 +464,8 @@ a^2 + b^2 = c^2
 <td class="left"><code>::: kind "title"</code></td>
 </tr>
 <tr>
-<td class="left">Margin aside</td>
-<td class="left"><code>{.aside}</code></td>
+<td class="left">Inline admonition</td>
+<td class="left"><code>{.inline}</code></td>
 </tr>
 </tbody>
 </table>

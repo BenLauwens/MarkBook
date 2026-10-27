@@ -2,6 +2,115 @@
 
 export const BODY_MARKER = "<!-- markbook:body -->";
 
+export interface ReferenceElement {
+    textContent: string | null;
+    getAttribute(name: string): string | null;
+    setAttribute(name: string, value: string): void;
+    matches(selector: string): boolean;
+    querySelector(selector: string): ReferenceElement | null;
+}
+
+export interface ReferenceRoot {
+    querySelectorAll(selector: string): Iterable<ReferenceElement>;
+}
+
+/** Assigns visible reference text without treating an authored ID as a CSS selector. */
+export function labelCrossReferences(root: ReferenceRoot): { errors: string[] } {
+    const errors: string[] = [];
+    const targets = new Map<string, ReferenceElement>();
+    const ambiguous = new Set<string>();
+    for (const element of root.querySelectorAll("[id]")) {
+        const id = element.getAttribute("id");
+        if (id === null) continue;
+        if (targets.has(id)) ambiguous.add(id);
+        targets.set(id, element);
+    }
+    for (const reference of root.querySelectorAll('a[data-type="xref"]')) {
+        const href = reference.getAttribute("href");
+        const id = href?.startsWith("#") ? href.slice(1) : undefined;
+        const target = id === undefined || ambiguous.has(id) ? undefined : targets.get(id);
+        let label = id || href || "?";
+        if (!target) {
+            errors.push(`Cross-reference ${href ?? "(without href)"} has no unique target.`);
+        } else {
+            const heading = target.querySelector(":scope > h1");
+            const title = target.querySelector(":scope > h5, :scope > .admonition-heading > h5");
+            const kind = target.getAttribute("data-type");
+            const number = target.getAttribute("data-number");
+            const explicit = target.getAttribute("data-label")?.trim();
+            if (explicit) label = explicit;
+            else if (heading?.textContent?.trim()) label = heading.textContent.trim();
+            else if (kind && target.matches("div, aside") && kind !== "footnote" && kind !== "equation") {
+                const type = kind.charAt(0).toUpperCase() + kind.slice(1);
+                label = `${type}${number ? ` ${number}` : ""}${title?.textContent?.trim() ? `: ${title.textContent.trim()}` : ""}`;
+            } else if (title?.textContent?.trim()) label = title.textContent.trim();
+        }
+        reference.setAttribute("data-title", label);
+    }
+    return { errors };
+}
+
+export interface FootnoteElement {
+    getAttribute(name: string): string | null;
+    setAttribute(name: string, value: string): void;
+    removeAttribute(name: string): void;
+    closest(selector: string): FootnoteElement | null;
+}
+
+export interface FootnoteRoot {
+    querySelectorAll(selector: string): Iterable<FootnoteElement>;
+}
+
+export interface NumberedFootnote {
+    reference: FootnoteElement;
+    definition: FootnoteElement;
+    number: number;
+    first: boolean;
+}
+
+export interface FootnoteNumbers {
+    references: NumberedFootnote[];
+    errors: string[];
+}
+
+/** Numbers by first reference, restarting per top-level section; repeated references retain their identity. */
+export function numberFootnotes(root: FootnoteRoot): FootnoteNumbers {
+    const result: FootnoteNumbers = { references: [], errors: [] };
+    const definitions = new Map<string, FootnoteElement>();
+    const ambiguous = new Set<string>();
+    for (const definition of root.querySelectorAll('div[data-type="footnote"][id]')) {
+        definition.removeAttribute("data-number");
+        const id = definition.getAttribute("id");
+        if (id === null) continue;
+        if (definitions.has(id)) ambiguous.add(id);
+        definitions.set(id, definition);
+    }
+    const numbers = new Map<FootnoteElement, number>();
+    const counts = new Map<FootnoteElement | null, number>();
+    for (const reference of root.querySelectorAll('a[data-type="footnote"]')) {
+        reference.removeAttribute("data-number");
+        const href = reference.getAttribute("href");
+        const id = href?.startsWith("#") ? href.slice(1) : undefined;
+        const definition = id === undefined ? undefined : definitions.get(id);
+        if (id === undefined || definition === undefined || ambiguous.has(id)) {
+            result.errors.push(`Footnote reference ${href ?? "(without href)"} has no unique definition.`);
+            continue;
+        }
+        let number = numbers.get(definition);
+        const first = number === undefined;
+        if (number === undefined) {
+            const section = reference.closest("section:not([data-type^='sect'])");
+            number = (counts.get(section) ?? 0) + 1;
+            counts.set(section, number);
+            numbers.set(definition, number);
+        }
+        reference.setAttribute("data-number", String(number));
+        definition.setAttribute("data-number", String(number));
+        result.references.push({ reference, definition, number, first });
+    }
+    return result;
+}
+
 export interface MathElement {
     textContent: string | null;
     hasAttribute(name: string): boolean;

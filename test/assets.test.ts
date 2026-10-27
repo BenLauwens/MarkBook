@@ -28,11 +28,152 @@ test("every destination is inside examples/vendor or examples/fonts and listed o
     for (const to of destinations) assert.ok(!to.includes(".."), to);
 });
 
+test("environment content inherits body colour while generated labels retain the accent", () => {
+    const css = read("examples/book.css");
+    const environment =
+        'div[data-type]:not([data-type="equation"]):not([data-type="footnote"]):not([data-type="part"]):not([data-type="abstract"])';
+    assert.ok(css.includes(`${environment} {\n    padding: 0.4em 0.8em;\n    color: inherit;`));
+    assert.ok(css.includes(`${environment}::before {\n    color: var(--admonition-color);`));
+    assert.match(css, /div\[data-type\] > h5\s*\{[^}]*color: var\(--admonition-color, inherit\);/);
+    assert.match(css, /--admonition-left: var\(--admonition-color\);\s*min-width: 0;\s*overflow-wrap: anywhere;/);
+});
+
+test("rendering documentation matches equation numbering, captions and Roman footer rules", () => {
+    const docs = read("docs/rendering.md");
+    const css = read("examples/book.css");
+    const template = read("examples/book.html");
+    assert.match(docs, /browser script assigns `data-number` to equations/);
+    assert.match(template, /element\.setAttribute\("data-number", \+\+numbers\[kind\]\)/);
+    assert.match(css, /figcaption\s*\{\s*font-size: 10pt;/);
+    assert.match(css, /\.pagedjs_margin-content figcaption\s*\{\s*font-size: 9pt;/);
+    assert.match(docs, /Captions in main text.*10pt/);
+    assert.match(docs, /Captions in outer margins.*9pt/);
+    assert.match(docs, /Both Roman and Arabic page numbers are centered on the section's opening page/);
+});
+
+test("Roman page numbers match Arabic placement with centered section openings and outer continuation corners", () => {
+    const css = read("examples/book.css");
+    for (const [name, counter] of [
+        ["roman", "counter(page, lower-roman)"],
+        ["numbered", "counter(page)"],
+    ]) {
+        const pageRule = (pseudo: string): string => {
+            const start = css.indexOf(`@page ${name}:${pseudo} {`);
+            assert.ok(start >= 0);
+            const end = css.indexOf("\n@page ", start + 1);
+            return css.slice(start, end === -1 ? undefined : end);
+        };
+        assert.ok(
+            pageRule("left").includes(
+                `@bottom-left-corner {\n        content: ${counter};\n        text-align: left;\n        vertical-align: bottom;\n        padding: 0 0 0.5cm 0.5cm;`,
+            ),
+        );
+        assert.ok(
+            pageRule("right").includes(
+                `@bottom-right-corner {\n        content: ${counter};\n        text-align: right;\n        vertical-align: bottom;\n        padding: 0 0.5cm 0.5cm 0;`,
+            ),
+        );
+        assert.ok(pageRule("first").includes(`@bottom-center {\n        content: ${counter};`));
+        for (const side of ["left", "right"]) {
+            assert.ok(pageRule("first").includes(`@bottom-${side}-corner {\n        content: none;`));
+            assert.ok(pageRule("blank").includes(`@bottom-${side}-corner {\n        content: none;`));
+        }
+        assert.ok(pageRule("blank").includes("@bottom-center {\n        content: none;"));
+        assert.ok(!pageRule("left").includes("@bottom-center"));
+        assert.ok(!pageRule("right").includes("@bottom-center"));
+    }
+});
+
+test("print cross-references are labeled after numbering and retain a visible fallback", () => {
+    const template = read("examples/book.html");
+    const css = read("examples/book.css");
+    assert.ok(
+        template.indexOf("labelCrossReferences(template.content)") >
+            template.indexOf('element.setAttribute("data-label"'),
+    );
+    assert.match(css, /a\[data-type="xref"\]:not\(\[data-title\]\)::after\s*\{\s*content: attr\(href\);/);
+    assert.ok(template.includes('console.error("Cross-reference:", error)'));
+});
+
+test("template environments use a soft dusty-rose palette", () => {
+    const css = read("examples/book.css");
+    assert.match(
+        css,
+        /:is\(div, aside\)\[data-type="template"\]\s*\{\s*--admonition-background: #f8eef2;\s*--admonition-color: #75445c;\s*--admonition-border: #dfc1ce;\s*--admonition-left: #ab718c;/,
+    );
+});
+
 test("every font file named in book.css is produced by the asset step", () => {
     const css = read("examples/book.css");
     const used = [...css.matchAll(/url\("(fonts\/[^"]+)"\)/g)].map((match) => `examples/${match[1]}`);
     assert.ok(used.length >= 6);
     for (const file of used) assert.ok(destinations.includes(file), `${file} is not in the asset manifest`);
+});
+
+test("printed admonitions have a continuous light header and body-coloured content", () => {
+    const css = read("examples/book.css");
+    const aside =
+        'aside[data-type]:not([data-type="abstract"]):not([data-type="equation"]):not([data-type="footnote"]):not([data-type="part"])';
+    const rule = (selector: string): string => {
+        const start = css.indexOf(`${selector} {`);
+        assert.ok(start >= 0, selector);
+        return css.slice(start, css.indexOf("}", start));
+    };
+    assert.match(rule("html"), /color-scheme: light;/);
+    assert.match(rule(aside), /display: flow-root;/);
+    assert.match(rule(aside), /color: inherit;/);
+    assert.match(rule(aside), /background: none;/);
+    assert.match(rule(aside), /print-color-adjust: exact;/);
+    for (const selector of ["aside > .admonition-heading"]) {
+        assert.match(rule(selector), /color: var\(--admonition-color\);/);
+        assert.match(rule(selector), /background: var\(--admonition-background\);/);
+        assert.match(rule(selector), /min-width: 0;/);
+        assert.match(rule(selector), /overflow-wrap: anywhere;/);
+    }
+    assert.match(rule("aside > .admonition-heading > h5"), /display: inline;/);
+    assert.match(css, /aside > \.admonition-heading\s*\{\s*text-align: justify;/);
+    assert.match(rule("aside > .admonition-heading::before"), /content: attr\(data-label\);/);
+    const hiddenLabel = rule(`${aside}:has(> .admonition-heading)::before`);
+    assert.match(hiddenLabel, /display: none;/);
+    assert.match(hiddenLabel, /content: none;/);
+});
+
+test("proof labels include the dot and titles have normal weight without generated punctuation", () => {
+    const css = read("examples/book.css");
+    const template = read("examples/book.html");
+    assert.match(css, /\[data-type="proof"\]::before\s*\{\s*content: "Proof\.";/);
+    assert.match(
+        css,
+        /:is\(div, aside\)\[data-type\] > h5,\s*aside\[data-type\] > \.admonition-heading > h5\s*\{\s*font-weight: normal;/,
+    );
+    assert.doesNotMatch(css, /\[data-type="proof"\][^{]*h5::after/);
+    assert.ok(template.includes('header.dataset.label = `${type}${number ? ` ${number}` : ""}.`;'));
+});
+
+test("printed template headers show bold Template. before the inline title", () => {
+    const css = read("examples/book.css");
+    assert.match(css, /:is\(div, aside\)\[data-type="template"\]::before\s*\{\s*content: "Template\.";/);
+    assert.match(css, /:is\(div, aside\)\[data-type="template"\]::before\s*\{\s*font-weight: bold;/);
+    assert.match(css, /:is\(div, aside\)\[data-type="template"\] > h5\s*\{\s*display: inline;/);
+});
+
+test("margin clones preserve admonition layout and reveal hidden figures and footnotes", () => {
+    const template = read("examples/book.html");
+    assert.match(template, /clone\.style\.display = clone\.matches\("aside"\) \? "" : "block";/);
+    assert.doesNotMatch(template, /clone\.style\.display = "block";/);
+    assert.match(template, /header\.className = "admonition-heading";/);
+    assert.match(template, /header\.append\(title\);/);
+});
+
+test("inline figures and tables stay in the text, even with wide", () => {
+    const css = read("examples/book.css");
+    const template = read("examples/book.html");
+    assert.match(css, /figure:not\(\.wide\):not\(\.inline\):not\(aside figure\)\s*\{\s*display: none;/);
+    for (const side of ["left", "right"]) {
+        assert.ok(css.includes(`.pagedjs_${side}_page figure.wide:not(.inline) {`));
+    }
+    assert.ok(template.includes(".pagedjs_page_content figure:not(.wide):not(.inline):not(aside figure)"));
+    assert.ok(template.includes('.pagedjs_page_content figure.wide:not(.inline)"'));
 });
 
 test("every local script and stylesheet of book.html is produced by the asset step or the build", () => {

@@ -1,5 +1,6 @@
 import type { DocumentNode } from "../ast/index.js";
-import type { AnyNode } from "../synthesis/shared.js";
+import { walk, type AnyNode } from "../synthesis/shared.js";
+import { RESERVED_KINDS } from "../validate/index.js";
 
 /** HTMLBook serialization of docs/language.md "HTML structure". */
 
@@ -15,6 +16,7 @@ export function escapeAttribute(value: string): string {
 
 /** Set by renderHtml for the duration of one synchronous call (fragments only). */
 let idPrefix = "";
+const footnoteTargets = new Map<string, string>();
 
 const target = (id: string): string => escapeAttribute(idPrefix + id);
 
@@ -26,21 +28,18 @@ function str(value: unknown): string {
     return typeof value === "string" ? value : "";
 }
 
-function attributesOf(
-    node: AnyNode,
-    own: Pair[] = [],
-    baseClasses: string[] = [],
-    idOverride?: string,
-    dropClasses: string[] = [],
-): string {
+function attributesOf(node: AnyNode, own: Pair[] = [], baseClasses: string[] = [], idOverride?: string): string {
     const pairs: Pair[] = [...own];
     const attributes = node.attributes as
         { id?: string; classes?: string[]; named?: Record<string, string> } | undefined;
     const id = idOverride ?? attributes?.id;
     if (id !== undefined) pairs.push(["id", idPrefix + id]);
-    const classes = [...baseClasses, ...(attributes?.classes ?? []).filter((name) => !dropClasses.includes(name))];
+    const classes = [...baseClasses, ...(attributes?.classes ?? [])];
     if (classes.length > 0) pairs.push(["class", classes.join(" ")]);
-    for (const [name, value] of Object.entries(attributes?.named ?? {})) pairs.push([name, value]);
+    for (const [name, value] of Object.entries(attributes?.named ?? {})) {
+        if (name === "data-type" && (node.type === "admonition" || node.type === "environment")) continue;
+        pairs.push([name, value]);
+    }
     return pairs.map(([name, value]) => ` ${name}="${escapeAttribute(value)}"`).join("");
 }
 
@@ -75,7 +74,7 @@ function inlineNode(node: AnyNode): string {
             return `<a href="#${target(key)}" data-type="biblioref">${escapeText(key)}</a>`;
         }
         case "footnoteReference":
-            return `<a href="#${target(str(node.label))}" data-type="footnote"></a>`;
+            return `<a href="#${target(footnoteTargets.get(str(node.label)) ?? str(node.label))}" data-type="footnote"></a>`;
         case "indexTerm": {
             const id = node.id === undefined ? "" : ` id="${target(str(node.id))}"`;
             return `<span data-type="index-term"${id}>${escapeText(str(node.term))}</span>`;
@@ -159,19 +158,13 @@ class Writer {
                 break;
             case "admonition":
             case "environment": {
-                const classes = (node.attributes as { classes?: string[] } | undefined)?.classes;
-                const aside = node.type === "admonition" && classes?.includes("aside");
-                const name = aside ? "aside" : "div";
-                const own: Pair[] = [["data-type", str(node.kind)]];
-                this.container(
-                    depth,
-                    `<${name}${attributesOf(node, own, [], undefined, aside ? ["aside"] : [])}>`,
-                    name,
-                    () => {
-                        if (node.title !== undefined) this.element(depth + 1, "<h5>", "h5", inline(node.title));
-                        this.blocks(node.children, depth + 1);
-                    },
-                );
+                // An admonition is side material (aside); an environment is part of the text flow (div).
+                const name = node.type === "admonition" ? "aside" : "div";
+                const own: Pair[] = RESERVED_KINDS.has(str(node.kind)) ? [] : [["data-type", str(node.kind)]];
+                this.container(depth, `<${name}${attributesOf(node, own)}>`, name, () => {
+                    if (node.title !== undefined) this.element(depth + 1, "<h5>", "h5", inline(node.title));
+                    this.blocks(node.children, depth + 1);
+                });
                 break;
             }
             case "blockquote": {
@@ -342,6 +335,12 @@ export function renderHtml(ast: DocumentNode, prettyPrint = false, prefix = ""):
     const writer = new Writer(prettyPrint);
     idPrefix = prefix;
     try {
+        walk(ast, (node) => {
+            if (node.type !== "footnoteDefinition") return;
+            const label = str(node.label);
+            const explicit = (node.attributes as { id?: string } | undefined)?.id;
+            if (!footnoteTargets.has(label)) footnoteTargets.set(label, explicit ?? label);
+        });
         if (ast.mode === "fragment") {
             for (const child of ast.children) {
                 if (child.type === "section" && child.sectionType === "fragment") writer.blocks(child.children, 0);
@@ -352,6 +351,7 @@ export function renderHtml(ast: DocumentNode, prettyPrint = false, prefix = ""):
         }
     } finally {
         idPrefix = "";
+        footnoteTargets.clear();
     }
     return writer.lines.length === 0 ? "" : writer.lines.join("\n") + "\n";
 }

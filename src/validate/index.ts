@@ -7,6 +7,15 @@ import type { Diagnostic, SourceLocation } from "../types.js";
 export const NAME = /^[\p{L}\p{N}_][\p{L}\p{N}_:.-]*$/u;
 const MAX_LIST_DEPTH = 3;
 
+export const RESERVED_KINDS: ReadonlySet<string> = new Set(
+    (
+        "article book fragment part chapter appendix bibliography glossary preface foreword introduction index toc " +
+        "halftitlepage titlepage copyright-page dedication acknowledgments afterword conclusion colophon " +
+        "sect1 sect2 sect3 sect4 sect5 equation footnote table program-listing tex xref biblioref " +
+        "index-term index-locator epigraph attribution biblioentry bibliodescription glossterm glossdef"
+    ).split(" "),
+);
+
 const BLOCK_TAGS = new Set(
     (
         "address article aside blockquote dd details dialog div dl dt fieldset figcaption figure footer form " +
@@ -119,6 +128,19 @@ function visit(context: Context, node: Node, parent: string | undefined, listDep
     checkContext(context, node, parent);
 
     switch (node.type) {
+        case "admonition":
+        case "environment": {
+            const block = node as Node & { kind: string; location?: SourceLocation };
+            if (RESERVED_KINDS.has(block.kind)) {
+                report(
+                    context,
+                    node.type === "admonition" ? "ADMONITION_RESERVED_KIND" : "ENVIRONMENT_RESERVED_KIND",
+                    `The ${node.type} kind "${block.kind}" is reserved for HTMLBook structure; choose a different kind`,
+                    block.location,
+                );
+            }
+            break;
+        }
         case "section": {
             const section = node as SectionNode;
             const level = section.tocLevel;

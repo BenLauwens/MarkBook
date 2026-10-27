@@ -6,9 +6,184 @@ import {
     paginate,
     renderBook,
     renderMath,
+    numberFootnotes,
+    labelCrossReferences,
+    type ReferenceElement,
+    type FootnoteElement,
     type MathElement,
     type MathRenderer,
 } from "../src/browser/index.js";
+
+class Reference implements ReferenceElement {
+    constructor(
+        readonly attributes: Record<string, string>,
+        readonly tag = "p",
+        readonly textContent = "",
+        readonly children: Record<string, Reference> = {},
+    ) {}
+    getAttribute(name: string): string | null {
+        return this.attributes[name] ?? null;
+    }
+    setAttribute(name: string, value: string): void {
+        this.attributes[name] = value;
+    }
+    matches(selector: string): boolean {
+        return selector.split(", ").includes(this.tag);
+    }
+    querySelector(selector: string): Reference | null {
+        return this.children[selector] ?? null;
+    }
+}
+
+test("cross-references label headings, numbered and unnumbered environments and every other target", () => {
+    const targets = [
+        new Reference({ id: "section" }, "section", "", { ":scope > h1": new Reference({}, "h1", "Section title") }),
+        new Reference({ id: "part", "data-type": "part" }, "div", "", {
+            ":scope > h1": new Reference({}, "h1", "Part I"),
+        }),
+        new Reference({ id: "theorem", "data-type": "theorem", "data-number": "2" }, "div", "", {
+            ":scope > h5, :scope > .admonition-heading > h5": new Reference({}, "h5", "A theorem"),
+        }),
+        new Reference({ id: "template", "data-type": "template" }, "div", "", {
+            ":scope > h5, :scope > .admonition-heading > h5": new Reference({}, "h5", "Reusable"),
+        }),
+        new Reference({ id: "note", "data-type": "note" }, "aside"),
+        new Reference({ id: "figure", "data-label": "Figure 3" }, "figure"),
+        new Reference({ id: "equation", "data-type": "equation", "data-label": "Equation 4" }, "div"),
+        ...["a.b", "a:b", "123", "é"].map((id) => new Reference({ id })),
+    ];
+    const references = targets.map((target) => new Reference({ href: `#${target.attributes.id}` }, "a"));
+    const root = { querySelectorAll: (selector: string) => (selector === "[id]" ? targets : references) };
+    assert.deepEqual(labelCrossReferences(root), { errors: [] });
+    assert.deepEqual(
+        references.map((reference) => reference.attributes["data-title"]),
+        [
+            "Section title",
+            "Part I",
+            "Theorem 2: A theorem",
+            "Template: Reusable",
+            "Note",
+            "Figure 3",
+            "Equation 4",
+            "a.b",
+            "a:b",
+            "123",
+            "é",
+        ],
+    );
+    targets[2]!.attributes["data-number"] = "5";
+    labelCrossReferences(root);
+    assert.equal(references[2]?.attributes["data-title"], "Theorem 5: A theorem");
+});
+
+test("unresolved and ambiguous cross-references retain visible fallback text and report errors", () => {
+    const targets = [new Reference({ id: "duplicate" }), new Reference({ id: "duplicate" })];
+    const references = [
+        new Reference({ href: "#missing", "data-title": "stale" }),
+        new Reference({ href: "#duplicate" }),
+        new Reference({ href: "" }),
+        new Reference({}),
+    ];
+    const result = labelCrossReferences({
+        querySelectorAll: (selector) => (selector === "[id]" ? targets : references),
+    });
+    assert.equal(result.errors.length, 4);
+    assert.deepEqual(
+        references.map((reference) => reference.attributes["data-title"]),
+        ["missing", "duplicate", "?", "?"],
+    );
+});
+
+class Footnote implements FootnoteElement {
+    attributes = new Map<string, string>();
+    constructor(
+        attributes: Record<string, string> = {},
+        private section: FootnoteElement | null = null,
+    ) {
+        for (const [key, value] of Object.entries(attributes)) this.attributes.set(key, value);
+    }
+    getAttribute(name: string): string | null {
+        return this.attributes.get(name) ?? null;
+    }
+    setAttribute(name: string, value: string): void {
+        this.attributes.set(name, value);
+    }
+    removeAttribute(name: string): void {
+        this.attributes.delete(name);
+    }
+    closest(): FootnoteElement | null {
+        return this.section;
+    }
+}
+
+test("footnote identity is independent of selector syntax, definition order and repeated references", () => {
+    const ids = ["a.b", "a:b", "123", "é", "other"];
+    const definitions = ids.map((id) => new Footnote({ id }));
+    const references = ["a:b", "a.b", "a:b", "123", "é", "other"].map((id) => new Footnote({ href: `#${id}` }));
+    const root = {
+        querySelectorAll: (selector: string) => (selector.startsWith("div") ? [...definitions].reverse() : references),
+    };
+    const result = numberFootnotes(root);
+    assert.deepEqual(result.errors, []);
+    assert.deepEqual(
+        result.references.map(({ number, first }) => ({ number, first })),
+        [
+            { number: 1, first: true },
+            { number: 2, first: true },
+            { number: 1, first: false },
+            { number: 3, first: true },
+            { number: 4, first: true },
+            { number: 5, first: true },
+        ],
+    );
+    assert.deepEqual(
+        definitions.map((note) => note.getAttribute("data-number")),
+        ["2", "1", "3", "4", "5"],
+    );
+    assert.deepEqual(numberFootnotes(root), result);
+});
+
+test("footnotes restart per section but repeated references to an earlier definition keep its number", () => {
+    const firstSection = new Footnote();
+    const secondSection = new Footnote();
+    const definitions = ["a", "b", "c"].map((id) => new Footnote({ id }));
+    const references = [
+        new Footnote({ href: "#a" }, firstSection),
+        new Footnote({ href: "#b" }, firstSection),
+        new Footnote({ href: "#c" }, secondSection),
+        new Footnote({ href: "#b" }, secondSection),
+    ];
+    const result = numberFootnotes({
+        querySelectorAll: (selector) => (selector.startsWith("div") ? definitions : references),
+    });
+    assert.deepEqual(result.errors, []);
+    assert.deepEqual(
+        result.references.map(({ number }) => number),
+        [1, 2, 1, 2],
+    );
+});
+
+test("missing or ambiguous footnote targets are reported rather than silently numbered", () => {
+    const definitions = [new Footnote({ id: "duplicate" }), new Footnote({ id: "duplicate" })];
+    const references = [new Footnote({ href: "#missing" }), new Footnote({ href: "#duplicate" }), new Footnote()];
+    const result = numberFootnotes({
+        querySelectorAll: (selector) => (selector.startsWith("div") ? definitions : references),
+    });
+    assert.equal(result.references.length, 0);
+    assert.equal(result.errors.length, 3);
+    assert.ok(references.every((reference) => reference.getAttribute("data-number") === null));
+});
+
+test("renumbering clears stale numbers when a reference no longer resolves", () => {
+    const definition = new Footnote({ id: "a" });
+    const reference = new Footnote({ href: "#a" });
+    const root = { querySelectorAll: (selector: string) => (selector.startsWith("div") ? [definition] : [reference]) };
+    assert.equal(numberFootnotes(root).references.length, 1);
+    reference.setAttribute("href", "#missing");
+    assert.equal(numberFootnotes(root).errors.length, 1);
+    assert.equal(reference.getAttribute("data-number"), null);
+    assert.equal(definition.getAttribute("data-number"), null);
+});
 
 class FakeElement implements MathElement {
     attributes = new Map<string, string>();

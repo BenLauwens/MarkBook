@@ -14,4 +14,4 @@
 | Footnote        | `[^label]`                  |
 | Admonition      | `!!! kind "title"`          |
 | Environment     | `::: kind "title"`          |
-| Margin aside    | `{.aside}`                  |
+| Inline admonition | `{.inline}`             |

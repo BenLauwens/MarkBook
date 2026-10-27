@@ -61,7 +61,7 @@ JavaScript
 {#admonitions}
 ## Admonitions
 
-MarkBook declares no admonition types; the kind is any lowercase word. This book styles the kinds `note`, `info`, `tip`, `question`, `warning`, `danger` and `example`.
+An admonition is side material and becomes an `aside` element. In print it is set in the outer margin; the class `inline` keeps it in the text column. MarkBook declares no admonition types; the kind is any lowercase word. This book styles the kinds `note`, `info`, `tip`, `question`, `warning`, `danger` and `example`.
 
 !!! note "Important"
 
@@ -74,15 +74,14 @@ MarkBook declares no admonition types; the kind is any lowercase word. This book
 
     A warning without a title.
 
-{.aside}
 !!! info "Information"
 
-    An admonition with the class `aside` becomes an `aside` element.
+    Admonitions in the margin are stacked in document order and never overlap.
 
-{.aside}
+{.inline}
 !!! tip "Tip"
 
-    A second aside on the same page is stacked below the first; asides never overlap.
+    This admonition has the class `inline` and stays in the text column in print.
 
 !!! question "Question"
 
@@ -140,7 +139,7 @@ An environment without a title has no heading.
 :::
 
 ::: remark "Remark"
-The kind `remark` has no colours of its own, so it falls back to slate. Only admonitions can become margin asides.
+The kind `remark` has no colours of its own, so it falls back to slate. An environment always stays in the text.
 :::
 
 {#figures}

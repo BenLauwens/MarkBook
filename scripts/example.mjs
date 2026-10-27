@@ -1,19 +1,19 @@
-// Compiles examples/book and writes examples/book.built.html next to its assets.
+// Compiles examples/book into a self-contained examples/book.built.html.
 import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { build } from "esbuild-wasm";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const run = (script) => {
     const result = spawnSync(process.execPath, [join(root, "scripts", script)], { stdio: "inherit" });
     if (result.status !== 0) process.exit(result.status ?? 1);
 };
 
-if (
-    !existsSync(join(root, "examples/vendor/temml/temml.min.js")) ||
-    !existsSync(join(root, "examples/vendor/highlightjs/highlight.js"))
-)
-    run("assets.mjs");
+const manifest = JSON.parse(readFileSync(join(root, "scripts/assets.json"), "utf8"));
+const assets = [...manifest.npm, ...manifest.downloads].flatMap((entry) => entry.files.map((file) => file.to));
+assets.push("examples/vendor/highlightjs/highlight.js", "examples/vendor/highlightjs/LICENSE");
+if (assets.some((file) => !existsSync(join(root, file)))) run("assets.mjs");
 run("build.mjs");
 
 const { compile } = await import(join(root, "dist/index.js"));
@@ -41,5 +41,46 @@ for (const diagnostic of result.diagnostics)
 mkdirSync(join(root, "examples/vendor/markbook"), { recursive: true });
 copyFileSync(join(root, "dist/browser.js"), join(root, "examples/vendor/markbook/browser.js"));
 const template = readFileSync(join(root, "examples/book.html"), "utf8");
-writeFileSync(join(root, "examples/book.built.html"), fillTemplate(template, result.html));
+const examples = join(root, "examples");
+const dataURL = (path, type) => `data:${type};base64,${readFileSync(path).toString("base64")}`;
+let html = fillTemplate(template, result.html)
+    .replace(/<link rel="stylesheet" href="([^"]+)"\s*\/>/g, (_, href) => {
+        const path = join(examples, href);
+        const css = readFileSync(path, "utf8").replace(
+            /url\(["']?([^"')]+\.woff2)["']?\)/g,
+            (_, font) => `url("${dataURL(join(dirname(path), font), "font/woff2")}")`,
+        );
+        return `<style>\n${css}\n</style>`;
+    })
+    .replace(/<script src="([^"]+)"><\/script>/g, (_, src) => {
+        const code = readFileSync(join(examples, src), "utf8").replace(/<\/script/gi, "<\\/script");
+        return `<script>\n${code}\n</script>`;
+    })
+    .replace(/<img\b([^>]*?)\bsrc="([^"]+)"/g, (_, attributes, src) => {
+        if (!src.endsWith(".svg")) throw new Error(`Unsupported example image: ${src}`);
+        return `<img${attributes}src="${dataURL(join(examples, src), "image/svg+xml")}"`;
+    });
+
+for (const match of html.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)) {
+    const bundle = await build({
+        stdin: { contents: match[1], resolveDir: examples, sourcefile: "book.html.js" },
+        bundle: true,
+        format: "iife",
+        platform: "browser",
+        target: "es2022",
+        write: false,
+    });
+    const code = bundle.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
+    html = html.replace(match[0], () => `<script type="module">\n${code}\n</script>`);
+}
+
+const licenses = assets
+    .filter((file) => /\/LICENSE[^/]*$/.test(file))
+    .map((file) => `${file}\n${readFileSync(join(root, file), "utf8")}`)
+    .join("\n\n");
+html = html.replace(
+    "</head>",
+    () => `<!-- Bundled asset licenses\n${licenses.replace(/-->/g, "--&gt;")}\n-->\n</head>`,
+);
+writeFileSync(join(examples, "book.built.html"), html);
 console.log("examples/book.built.html");
