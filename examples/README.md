@@ -17,7 +17,7 @@ The example is self-contained and works offline. The fonts are available locally
 - `STIXTwoMath-Regular.woff2`
 - `JuliaMono-Regular.woff2`
 
-The template loads Temml and Paged.js from `examples/vendor/`. The example asset step copies the vendor files and the fonts from the pinned `temml`, `pagedjs` and `@fontsource/stix-two-*` packages (and the JuliaMono release) into `examples/vendor/` and `examples/fonts/`, and the lockfile records the versions. Run `npm run assets` to fetch them, then `npm run example` to write `book.built.html`; it also copies the `markbook/browser` helpers to `vendor/markbook/browser.js`. The MarkBook library itself never bundles or fetches fonts; for your own books, supply fonts the same way and respect their licenses.
+The template loads Temml and Paged.js from `examples/vendor/`. The example asset step copies the vendor files and the fonts from the pinned `temml`, `pagedjs` and `@fontsource/stix-two-*` packages (and the JuliaMono release) into `examples/vendor/` and `examples/fonts/`. The lockfile records npm versions; `scripts/assets.json` records JuliaMono's version, official release URL and archive SHA-256 checksum. Run `npm run assets` to fetch them, then `npm run example` to write `book.built.html`; it also copies the `markbook/browser` helpers to `vendor/markbook/browser.js`. The MarkBook library itself never bundles or fetches fonts; for your own books, supply fonts the same way and respect their licenses.
 
 ## Notes
 

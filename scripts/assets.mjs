@@ -45,6 +45,9 @@ for (const entry of manifest.npm) {
 }
 
 for (const entry of manifest.downloads) {
+    if (!/^\d+\.\d+\.\d+$/.test(entry.version) || !entry.url.includes(`/releases/download/v${entry.version}/`)) {
+        throw new Error(`${entry.name}: release URL does not match the pinned version ${entry.version}`);
+    }
     if (entry.files.every((file) => existsSync(join(root, file.to)))) {
         console.log(`${entry.name}: present`);
         continue;

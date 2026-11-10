@@ -8,7 +8,7 @@ interface FileEntry {
 }
 interface Manifest {
     npm: { package: string; version: string; files: FileEntry[] }[];
-    downloads: { name: string; url: string; sha256: string; files: FileEntry[] }[];
+    downloads: { name: string; version: string; url: string; sha256: string; files: FileEntry[] }[];
 }
 
 const root = new URL("../../", import.meta.url);
@@ -202,9 +202,24 @@ test("npm assets are pinned to exact versions that match package.json", () => {
 
 test("downloads are pinned by https URL with a version and a SHA-256 checksum", () => {
     for (const entry of manifest.downloads) {
+        assert.match(entry.version, /^\d+\.\d+\.\d+$/);
         assert.match(entry.url, /^https:\/\/github\.com\/.+\/releases\/download\/v\d+\.\d+\.\d+\//);
+        assert.ok(entry.url.includes(`/releases/download/v${entry.version}/`), entry.name);
         assert.match(entry.sha256, /^[0-9a-f]{64}$/);
     }
+});
+
+test("JuliaMono is an explicit font dependency from its official release, including its license", () => {
+    const font = manifest.downloads.find((entry) => entry.name === "JuliaMono");
+    assert.ok(font);
+    assert.equal(
+        font.url,
+        `https://github.com/cormullion/juliamono/releases/download/v${font.version}/JuliaMono-webfonts.tar.gz`,
+    );
+    assert.deepEqual(font.files, [
+        { from: "webfonts/JuliaMono-Regular.woff2", to: "examples/fonts/JuliaMono-Regular.woff2" },
+        { from: "LICENSE", to: "examples/fonts/LICENSE-JuliaMono.txt" },
+    ]);
 });
 
 test("every font has a license file next to it", () => {

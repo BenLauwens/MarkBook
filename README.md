@@ -79,6 +79,7 @@ In the browser, start from `examples/book.html`: it wires the generated HTML, an
 
 - Node.js `>=22.12.0` (ES modules), or a modern browser for the ESM build.
 - Runtime dependency: `chevrotain`. Optional peer dependencies: `temml`, `pagedjs`.
+- Example font dependencies: STIX Two (pinned npm packages) and JuliaMono (official release pinned with a checksum in `scripts/assets.json`). See [rendering](./docs/rendering.md).
 
 ## Fragments
 

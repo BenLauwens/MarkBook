@@ -56,6 +56,7 @@
     "downloads": [
         {
             "name": "JuliaMono",
+            "version": "0.63.2",
             "url": "https://github.com/cormullion/juliamono/releases/download/v0.63.2/JuliaMono-webfonts.tar.gz",
             "sha256": "c6dc933907cc8d3da067b23492864dbf796aa87a312b912034dc24c61746e671",
             "files": [
