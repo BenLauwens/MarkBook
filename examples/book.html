@@ -151,6 +151,7 @@
                 for (let end = count; end > 0; end = origin[end]) lines.unshift([origin[end], end]);
                 if (lines.length < 2) continue;
                 const table = mathElement("mtable");
+                table.setAttribute("columnalign", "left");
                 lines.forEach(([from, to], index) => {
                     const row = mathElement("mtr");
                     const cell = mathElement("mtd");
@@ -167,6 +168,8 @@
                     table.append(row);
                 });
                 math.replaceChildren(table);
+                math.style.display = "block";
+                math.style.textAlign = "left";
                 if (natural() > available) console.warn("Equation still overflows the margin:", math.textContent.slice(0, 60));
             }
         }
