@@ -39,6 +39,7 @@ E = mc^2
 ````
 
 Each source file is one top-level section. One source gives an article (`<body data-type="article">`), several give a book (`<body data-type="book">`).
+Use `instructions` and `meta-data` on a level-one heading for supporting material that should not appear in the generated table of contents.
 
 Highlights (full reference in [docs/language.md](./docs/language.md)):
 

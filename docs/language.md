@@ -35,6 +35,7 @@ The `data-type` value is a lowercase identifier. Without it, the section is a `c
 | ----------- | ---------------------------------------------------------------------------------------------------------- |
 | Frontmatter | `halftitlepage`, `titlepage`, `copyright-page`, `dedication`                                               |
 | Mainmatter  | `chapter`, `appendix`, `bibliography`, `glossary`, `preface`, `foreword`, `introduction`, `index`, `toc`   |
+| Supporting  | `instructions`, `meta-data` (rendered as authored, omitted from the generated table of contents) |
 | Backmatter  | `acknowledgments`, `afterword`, `conclusion`, `colophon`                                                   |
 
 An unknown value produces `SECTION_INVALID_TYPE`. A missing level-1 heading produces `SECTION_MISSING_H1`; a second one in the same source produces `SECTION_MULTIPLE_H1`.

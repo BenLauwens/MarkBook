@@ -5,6 +5,16 @@ import { compile, parse, render } from "../src/index.js";
 const fragment = (content: string, extra: object = {}) =>
     compile({ sources: [{ name: "cell", content }], fragment: true, reportInfo: true, ...extra });
 
+test("supporting sections render in fragments and complete documents", () => {
+    for (const kind of ["instructions", "meta-data"]) {
+        const content = `{data-type="${kind}"}\n# Supporting material\n`;
+        for (const result of [fragment(content), compile({ sources: [{ name: "support", content }] })]) {
+            assert.deepEqual(result.diagnostics, []);
+            assert.match(result.html, new RegExp(`<section data-type="${kind}"`));
+        }
+    }
+});
+
 test("a fragment has no body and no wrapper", () => {
     const result = fragment("Hello *world*.\n\nSecond.\n");
     assert.equal(result.html, "<p>Hello <em>world</em>.</p>\n<p>Second.</p>\n");

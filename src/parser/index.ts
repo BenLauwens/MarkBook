@@ -44,6 +44,8 @@ const topLevelTypes = new Set([
     "copyright-page",
     "dedication",
     "chapter",
+    "instructions",
+    "meta-data",
     "appendix",
     "bibliography",
     "glossary",

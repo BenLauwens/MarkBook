@@ -9,7 +9,7 @@ const MAX_LIST_DEPTH = 3;
 
 export const RESERVED_KINDS: ReadonlySet<string> = new Set(
     (
-        "article book fragment part chapter appendix bibliography glossary preface foreword introduction index toc " +
+        "article book fragment part chapter instructions meta-data appendix bibliography glossary preface foreword introduction index toc " +
         "halftitlepage titlepage copyright-page dedication acknowledgments afterword conclusion colophon " +
         "sect1 sect2 sect3 sect4 sect5 equation footnote table program-listing tex xref biblioref " +
         "index-term index-locator epigraph attribution biblioentry bibliodescription glossterm glossdef"
