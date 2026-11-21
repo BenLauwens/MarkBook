@@ -51,6 +51,38 @@ test("rendering documentation matches equation numbering, captions and Roman foo
     assert.match(docs, /Both Roman and Arabic page numbers are centered on the section's opening page/);
 });
 
+test("nested bibliography headings are excluded from section numbering", () => {
+    const docs = read("docs/rendering.md");
+    const css = read("examples/book.css");
+    const template = read("examples/book.html");
+    assert.match(docs, /A nested bibliography section \(`data-type="bibliography"`\) is not numbered/);
+    assert.match(template, /chapter\.querySelectorAll\(':scope > section\[data-type="sect1"\] > h1'\)/);
+    assert.match(css, /section\[data-type="sect1"\] > h1\[data-number\]::before/);
+    assert.doesNotMatch(css, /section\[data-type="bibliography"\] > h1\[data-number\]::before/);
+});
+
+test("page breaks and page assignment apply only to top-level mainmatter sections", () => {
+    const docs = read("docs/rendering.md");
+    const css = read("examples/book.css");
+    const template = read("examples/book.html");
+    assert.match(docs, /Nested sections stay in the flow/);
+    assert.match(template, /child\.setAttribute\("data-top-level", ""\)/);
+    assert.match(css, /section\[data-top-level\]\[data-type="bibliography"\]/);
+    assert.doesNotMatch(css, /(?:^|,)\s*section\[data-type="bibliography"\]/m);
+    assert.match(css, /section\[data-top-level\]\[data-type="chapter"\]/);
+    assert.match(css, /div\[data-type="part"\] > section\[data-type="chapter"\]/);
+});
+
+test("nested bibliography headings use the level-2 heading size", () => {
+    const docs = read("docs/rendering.md");
+    const css = read("examples/book.css");
+    assert.match(docs, /A level-2 bibliography heading uses the same font size/);
+    assert.match(
+        css,
+        /section\[data-type="sect1"\] > h1,\s*section > section\[data-type="bibliography"\] > h1\s*\{\s*font-size: calc\(1\.3em \+ 0\.3pt\);/,
+    );
+});
+
 test("Roman page numbers match Arabic placement with centered section openings and outer continuation corners", () => {
     const css = read("examples/book.css");
     for (const [name, counter] of [

@@ -6,3 +6,4 @@ node_modules/
 examples/vendor/
 examples/fonts/
 examples/book.built.html
+examples/article.built.html

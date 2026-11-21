@@ -1023,7 +1023,7 @@ function parseSource(source: Source, parseInline: InlineParser, diagnostics: Dia
         const node = make<NestedSectionNode>(
             context,
             "nestedSection",
-            { level: nested, title: item.title, children: [] },
+            { level: nested, sectionType: takeNamed(item.attributes, "data-type"), title: item.title, children: [] },
             item.attributes,
             undefined,
         );
@@ -1102,7 +1102,7 @@ function parseFragment(source: Source, parseInline: InlineParser, diagnostics: D
         const node = make<NestedSectionNode>(
             context,
             "nestedSection",
-            { level: nested, title: item.title, children: [] },
+            { level: nested, sectionType: takeNamed(item.attributes, "data-type"), title: item.title, children: [] },
             item.attributes,
             undefined,
         );

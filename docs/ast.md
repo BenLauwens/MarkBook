@@ -27,7 +27,7 @@ interface Node {
 | `document`        | `mode: "article" \| "book" \| "fragment"`, `children` (parts and sections)                      |
 | `part`            | `title: string`, `children` (top-level sections)                                 |
 | `section`         | `sectionType: string`, `title: Inline`, `tocLevel?: number`, `children`           |
-| `nestedSection`   | `level: 1..5` (sect1 to sect5), `title: Inline`, `children`                       |
+| `nestedSection`   | `level: 1..5` (sect1 to sect5), `sectionType?: string`, `title: Inline`, `children` |
 | `paragraph`       | `children: Inline`                                                               |
 | `figure`          | `src`, `alt`, `caption?: Inline`                                                 |
 | `table`           | `align: ("left" \| "center" \| "right" \| null)[]`, `header: Inline[]`, `rows: Inline[][]`, `caption?: Inline` |

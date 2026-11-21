@@ -176,6 +176,13 @@ test("an attribute block before a heading applies to its section", () => {
     assert.deepEqual(nested.attributes, { id: "sub", classes: ["x"] });
 });
 
+test("data-type overrides the semantic type of a nested section", () => {
+    const section = top('{data-type="bibliography"}\n## References\n');
+    const nested = section.children?.[0] as Node;
+    assert.equal(nested.sectionType, "bibliography");
+    assert.equal(nested.attributes, undefined);
+});
+
 test("a skipped heading level is reported and the section is still created", () => {
     const result = parse("# Introduction\n\n#### Invalid\n\ntext\n\n## Installation\n");
     assert.deepEqual(

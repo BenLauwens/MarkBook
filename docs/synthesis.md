@@ -38,7 +38,7 @@ Structural validation (section hierarchy, attribute placement, content model, du
 
 For a fragment ([api.md](./api.md#fragments)) synthesis is limited to what a single source can resolve:
 
-- **Book assembly, TOC, bibliography, glossary and index generation are skipped.** A top-level section of type `toc`, `bibliography`, `glossary` or `index` is rendered as authored. Definition lists stay definition lists, and `INDEX_EMPTY`, `TOC_EMPTY`, `BIBLIO_EMPTY` and `GLOSSARY_DUPLICATE_TERM` are not reported. Index markers are still rendered as anchors with IDs.
+- **Book assembly, TOC, bibliography, glossary and index generation are skipped.** Sections of type `toc`, `bibliography`, `glossary` or `index` are rendered as authored. Definition lists stay definition lists, and `INDEX_EMPTY`, `TOC_EMPTY`, `BIBLIO_EMPTY` and `GLOSSARY_DUPLICATE_TERM` are not reported. Index markers are still rendered as anchors with IDs.
 - **IDs** are assigned and resolved inside the fragment as in a document. `idPrefix` is applied last, on the rendered output (see api.md).
 - **Cross references and citations** are resolved against the fragment only. A reference to a target outside the fragment is not an error: it is rendered like a resolved one, and the diagnostic (`XREF_NOT_FOUND`, `BIBLIO_REFERENCE_NOT_FOUND`) is reported with severity `info`. A prefix is also applied to these links, so a caller that wants to link across fragments shall not use `idPrefix`.
 - **Footnotes** are local to the fragment: all footnote diagnostics keep their severity. Numbering of footnotes, headings and environments is not done by MarkBook; it is the page's job (see [rendering.md](./rendering.md)).
@@ -61,7 +61,9 @@ Missing target: `XREF_NOT_FOUND`. Ambiguous target: `XREF_DUPLICATE_TARGET`.
 
 ## Bibliography
 
-A bibliography section is declared with `{data-type="bibliography"}`. Entries reuse definition-list syntax with an `@key` term.
+A bibliography section is declared with `{data-type="bibliography"}` before its heading. This works for a top-level
+section and for a nested section, such as a level-2 bibliography within an article. Entries reuse definition-list
+syntax with an `@key` term.
 
 ```markdown
 {data-type="bibliography"}

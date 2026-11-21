@@ -35,52 +35,64 @@ const docs = documents.map((name, index) => {
 const afterBlocks = book.findIndex((source) => source.name >= "20");
 book.splice(afterBlocks, 0, ...docs);
 const result = compile({ sources: book });
-for (const diagnostic of result.diagnostics)
-    console.error(`${diagnostic.severity} ${diagnostic.code}: ${diagnostic.message}`);
+const article = compile({
+    sources: [{ name: "article.md", content: readFileSync(join(root, "examples/article.md"), "utf8") }],
+});
+for (const compilation of [result, article]) {
+    for (const diagnostic of compilation.diagnostics)
+        console.error(`${diagnostic.severity} ${diagnostic.code}: ${diagnostic.message}`);
+}
 
 mkdirSync(join(root, "examples/vendor/markbook"), { recursive: true });
 copyFileSync(join(root, "dist/browser.js"), join(root, "examples/vendor/markbook/browser.js"));
 const template = readFileSync(join(root, "examples/book.html"), "utf8");
 const examples = join(root, "examples");
 const dataURL = (path, type) => `data:${type};base64,${readFileSync(path).toString("base64")}`;
-let html = fillTemplate(template, result.html)
-    .replace(/<link rel="stylesheet" href="([^"]+)"\s*\/>/g, (_, href) => {
-        const path = join(examples, href);
-        const css = readFileSync(path, "utf8").replace(
-            /url\(["']?([^"')]+\.woff2)["']?\)/g,
-            (_, font) => `url("${dataURL(join(dirname(path), font), "font/woff2")}")`,
-        );
-        return `<style>\n${css}\n</style>`;
-    })
-    .replace(/<script src="([^"]+)"><\/script>/g, (_, src) => {
-        const code = readFileSync(join(examples, src), "utf8").replace(/<\/script/gi, "<\\/script");
-        return `<script>\n${code}\n</script>`;
-    })
-    .replace(/<img\b([^>]*?)\bsrc="([^"]+)"/g, (_, attributes, src) => {
-        if (!src.endsWith(".svg")) throw new Error(`Unsupported example image: ${src}`);
-        return `<img${attributes}src="${dataURL(join(examples, src), "image/svg+xml")}"`;
-    });
-
-for (const match of html.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)) {
-    const bundle = await build({
-        stdin: { contents: match[1], resolveDir: examples, sourcefile: "book.html.js" },
-        bundle: true,
-        format: "iife",
-        platform: "browser",
-        target: "es2022",
-        write: false,
-    });
-    const code = bundle.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
-    html = html.replace(match[0], () => `<script type="module">\n${code}\n</script>`);
-}
-
 const licenses = assets
     .filter((file) => /\/LICENSE[^/]*$/.test(file))
     .map((file) => `${file}\n${readFileSync(join(root, file), "utf8")}`)
     .join("\n\n");
-html = html.replace(
-    "</head>",
-    () => `<!-- Bundled asset licenses\n${licenses.replace(/-->/g, "--&gt;")}\n-->\n</head>`,
-);
-writeFileSync(join(examples, "book.built.html"), html);
-console.log("examples/book.built.html");
+
+async function writeStandalone(compilation, output, title) {
+    let html = fillTemplate(template, compilation.html)
+        .replace("<title>The MarkBook Example</title>", `<title>${title}</title>`)
+        .replace(/<link rel="stylesheet" href="([^"]+)"\s*\/>/g, (_, href) => {
+            const path = join(examples, href);
+            const css = readFileSync(path, "utf8").replace(
+                /url\(["']?([^"')]+\.woff2)["']?\)/g,
+                (_, font) => `url("${dataURL(join(dirname(path), font), "font/woff2")}")`,
+            );
+            return `<style>\n${css}\n</style>`;
+        })
+        .replace(/<script src="([^"]+)"><\/script>/g, (_, src) => {
+            const code = readFileSync(join(examples, src), "utf8").replace(/<\/script/gi, "<\\/script");
+            return `<script>\n${code}\n</script>`;
+        })
+        .replace(/<img\b([^>]*?)\bsrc="([^"]+)"/g, (_, attributes, src) => {
+            if (!src.endsWith(".svg")) throw new Error(`Unsupported example image: ${src}`);
+            return `<img${attributes}src="${dataURL(join(examples, src), "image/svg+xml")}"`;
+        });
+
+    for (const match of html.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)) {
+        const bundle = await build({
+            stdin: { contents: match[1], resolveDir: examples, sourcefile: "book.html.js" },
+            bundle: true,
+            format: "iife",
+            platform: "browser",
+            target: "es2022",
+            write: false,
+        });
+        const code = bundle.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
+        html = html.replace(match[0], () => `<script type="module">\n${code}\n</script>`);
+    }
+
+    html = html.replace(
+        "</head>",
+        () => `<!-- Bundled asset licenses\n${licenses.replace(/-->/g, "--&gt;")}\n-->\n</head>`,
+    );
+    writeFileSync(join(examples, output), html);
+    console.log(`examples/${output}`);
+}
+
+await writeStandalone(result, "book.built.html", "The MarkBook Example");
+await writeStandalone(article, "article.built.html", "MarkBook Article Example");

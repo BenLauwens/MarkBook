@@ -53,7 +53,9 @@ export function plainText(inline: readonly { type: string }[]): string {
 export function sectionsOfType(ast: unknown, sectionType: string): AnyNode[] {
     const found: AnyNode[] = [];
     walk(ast, (node) => {
-        if (node.type === "section" && node.sectionType === sectionType) found.push(node);
+        if ((node.type === "section" || node.type === "nestedSection") && node.sectionType === sectionType) {
+            found.push(node);
+        }
     });
     return found;
 }

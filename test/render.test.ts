@@ -315,6 +315,23 @@ test("a generated bibliography", () => {
     );
 });
 
+test("a nested bibliography section uses its semantic data-type", () => {
+    const { html, diagnostics } = compile({
+        sources: [
+            {
+                name: "a.md",
+                content:
+                    '# Article\n\nSee [@knuth84].\n\n{data-type="bibliography"}\n## References\n\n@knuth84\n:   Knuth.\n',
+            },
+        ],
+    });
+    assert.deepEqual(diagnostics, []);
+    assert.ok(html.includes('<section data-type="bibliography" id="references">'), html);
+    assert.ok(html.includes('<dl data-type="bibliography">'), html);
+    assert.ok(html.includes('<a href="#knuth84" data-type="biblioref">knuth84</a>'), html);
+    assert.doesNotMatch(html, /data-type="sect1"[^>]*data-type="bibliography"/);
+});
+
 test("a generated index", () => {
     const { html } = compile({
         sources: [

@@ -46,7 +46,7 @@ Highlights (full reference in [docs/language.md](./docs/language.md)):
 | Feature          | Syntax                                                  |
 | ---------------- | ------------------------------------------------------- |
 | Sections         | `#` top-level section, `##` to `######` nested `sect1`–`sect5` |
-| Section types    | `{data-type="appendix"}` before the heading             |
+| Section types    | `{data-type="appendix"}` before a top-level heading; `{data-type="bibliography"}` before a nested heading |
 | Parts            | `{part="Part I"}` before a chapter                      |
 | Attributes       | `{#id .class name="value"}` on the line before a block  |
 | Admonitions      | `!!! kind "Title"` (any kind; always an `<aside>`, `{.inline}` keeps it in the text in print) |
@@ -74,7 +74,7 @@ const { html, diagnostics } = compile({
 
 `parse`, `validate`, `render` and `compile` are described in [docs/api.md](./docs/api.md). Diagnostic codes are listed in [docs/diagnostics.md](./docs/diagnostics.md).
 
-In the browser, start from `examples/book.html`: it wires the generated HTML, an example stylesheet, your fonts, Temml and Paged.js together. The optional `markbook/browser` helpers (`renderMath`, `paginate`, `renderBook`, `fillTemplate`) wrap Temml and Paged.js without ever corrupting the generated HTML. Run `npm run example` (it prepares missing assets automatically), then open `examples/book.built.html` directly in a browser. The built file is self-contained: no server, neighboring asset files or external library requests are needed. The example page also highlights code listings in the browser with highlight.js before pagination (a dev dependency of the example only; the generated HTML stays free of styling). See [docs/rendering.md](./docs/rendering.md).
+In the browser, start from `examples/book.html`: it wires the generated HTML, an example stylesheet, your fonts, Temml and Paged.js together. The optional `markbook/browser` helpers (`renderMath`, `paginate`, `renderBook`, `fillTemplate`) wrap Temml and Paged.js without ever corrupting the generated HTML. Run `npm run example` (it prepares missing assets automatically), then open `examples/book.built.html` or `examples/article.built.html` directly in a browser. Both built files are self-contained: no server, neighboring asset files or external library requests are needed. [examples/article.md](./examples/article.md) is a single-source article example with an inline bibliography; the book uses every language construct. The example page also highlights code listings in the browser with highlight.js before pagination (a dev dependency of the example only; the generated HTML stays free of styling). See [docs/rendering.md](./docs/rendering.md).
 
 ## Requirements
 

@@ -62,6 +62,10 @@ Headings of level 2 to 6 create `sect1` to `sect5`. Levels shall not be skipped 
 | `#####`  | `<section data-type="sect4">` |
 | `######` | `<section data-type="sect5">` |
 
+A `data-type` attribute on a nested section overrides its default `sectN` type. For example, use
+`{data-type="bibliography"}` immediately before a level-2 References heading to generate a bibliography within an
+article.
+
 ## Parts
 
 A part groups consecutive top-level sections. Declare it with the `part` attribute.

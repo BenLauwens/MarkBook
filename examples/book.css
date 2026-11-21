@@ -173,28 +173,30 @@ aside.inline {
 
 /* Page numbering by matter */
 
-[data-type="halftitlepage"],
-[data-type="titlepage"],
-[data-type="copyright-page"],
-[data-type="dedication"],
-[data-type="acknowledgments"],
-[data-type="afterword"],
-[data-type="conclusion"],
-[data-type="colophon"] {
+[data-top-level][data-type="halftitlepage"],
+[data-top-level][data-type="titlepage"],
+[data-top-level][data-type="copyright-page"],
+[data-top-level][data-type="dedication"],
+[data-top-level][data-type="acknowledgments"],
+[data-top-level][data-type="afterword"],
+[data-top-level][data-type="conclusion"],
+[data-top-level][data-type="colophon"] {
     page: unnumbered;
 }
 /* The page script marks mainmatter that precedes the first chapter or part with data-numbering="roman"
    and the sections that (re)start the page counter with data-numbering-start. */
-section[data-type="chapter"],
-section[data-type="preface"],
-section[data-type="foreword"],
-section[data-type="introduction"],
-section[data-type="toc"],
-section[data-type="appendix"],
-section[data-type="bibliography"],
-section[data-type="glossary"],
-section[data-type="index"],
-div[data-type="part"] {
+section[data-top-level][data-type="chapter"],
+section[data-top-level][data-type="preface"],
+section[data-top-level][data-type="foreword"],
+section[data-top-level][data-type="introduction"],
+section[data-top-level][data-type="toc"],
+section[data-top-level][data-type="appendix"],
+section[data-top-level][data-type="bibliography"],
+section[data-top-level][data-type="glossary"],
+section[data-top-level][data-type="index"],
+div[data-type="part"] > section[data-type="chapter"],
+div[data-type="part"] > section[data-type="appendix"],
+div[data-type="part"][data-top-level] {
     page: numbered;
 }
 section[data-numbering="roman"] {
@@ -208,26 +210,26 @@ section[data-numbering="roman"] {
 }
 
 /* Frontmatter and backmatter start on a new page, mainmatter on a new recto page */
-[data-type="halftitlepage"],
-[data-type="titlepage"],
-[data-type="copyright-page"],
-[data-type="dedication"],
-[data-type="acknowledgments"],
-[data-type="afterword"],
-[data-type="conclusion"],
-[data-type="colophon"] {
+[data-top-level][data-type="halftitlepage"],
+[data-top-level][data-type="titlepage"],
+[data-top-level][data-type="copyright-page"],
+[data-top-level][data-type="dedication"],
+[data-top-level][data-type="acknowledgments"],
+[data-top-level][data-type="afterword"],
+[data-top-level][data-type="conclusion"],
+[data-top-level][data-type="colophon"] {
     break-before: page;
 }
-[data-type="part"],
-section[data-type="chapter"],
-section[data-type="appendix"],
-section[data-type="bibliography"],
-section[data-type="glossary"],
-section[data-type="preface"],
-section[data-type="foreword"],
-section[data-type="introduction"],
-section[data-type="index"],
-section[data-type="toc"],
+[data-top-level][data-type="part"],
+section[data-top-level][data-type="chapter"],
+section[data-top-level][data-type="appendix"],
+section[data-top-level][data-type="bibliography"],
+section[data-top-level][data-type="glossary"],
+section[data-top-level][data-type="preface"],
+section[data-top-level][data-type="foreword"],
+section[data-top-level][data-type="introduction"],
+section[data-top-level][data-type="index"],
+section[data-top-level][data-type="toc"],
 [data-type="part"] > section[data-type="chapter"],
 [data-type="part"] > section[data-type="appendix"] {
     break-before: recto;
@@ -462,7 +464,8 @@ body > section > h1,
     text-align: center;
     margin-top: 30%;
 }
-section[data-type="sect1"] > h1 {
+section[data-type="sect1"] > h1,
+section > section[data-type="bibliography"] > h1 {
     font-size: calc(1.3em + 0.3pt);
 }
 section[data-type="sect2"] > h1 {

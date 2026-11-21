@@ -29,6 +29,7 @@
             let started = false;
             let arabic = false;
             for (const child of body.children) {
+                if (child.matches("section, div[data-type='part']")) child.setAttribute("data-top-level", "");
                 const type = child.getAttribute("data-type");
                 const isRoman = roman.includes(type);
                 const isArabic = type === "chapter" || type === "part";

@@ -113,7 +113,12 @@ class Writer {
         switch (node.type) {
             case "section":
             case "nestedSection": {
-                const type = node.type === "section" ? str(node.sectionType) : `sect${node.level}`;
+                const type =
+                    node.type === "section"
+                        ? str(node.sectionType)
+                        : typeof node.sectionType === "string"
+                          ? node.sectionType
+                          : `sect${node.level}`;
                 this.container(depth, `<section${attributesOf(node, [["data-type", type]])}>`, "section", () => {
                     this.element(depth + 1, "<h1>", "h1", inline(node.title));
                     this.blocks(node.children, depth + 1);

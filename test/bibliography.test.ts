@@ -48,6 +48,17 @@ test("a definition list in a bibliography section becomes a generated bibliograp
     );
 });
 
+test("a nested section marked bibliography generates entries and resolves citations", () => {
+    const article = `# Article\n\nSee [@knuth84].\n\n{data-type="bibliography"}\n## References\n\n@knuth84\n:   Knuth.\n`;
+    const { document, diagnostics } = run(article);
+    const section = children(document)[1];
+    assert.deepEqual(diagnostics, []);
+    assert.equal(section.type, "nestedSection");
+    assert.equal(section.sectionType, "bibliography");
+    assert.equal(section.children[0].type, "bibliography");
+    assert.equal(section.children[0].entries[0].key, "knuth84");
+});
+
 test("entries keep the source order and are not sorted", () => {
     const { document } = run(`${BIB}@lamport94\n:   Lamport.\n\n@knuth84\n:   Knuth.\n`);
     assert.deepEqual(

@@ -53,4 +53,12 @@ test("the built example embeds its libraries, styles, fonts and images", () => {
     ]) {
         assert.ok(html.includes(license), license);
     }
+
+    const article = readFileSync(new URL("examples/article.built.html", root), "utf8");
+    assert.ok(article.includes("<title>MarkBook Article Example</title>"));
+    assert.ok(article.includes('<body data-type="article">'));
+    assert.ok(article.includes('<section data-type="bibliography" id="references">'));
+    assert.ok(article.includes('<dl data-type="bibliography">'));
+    assert.doesNotMatch(article, /<script\b[^>]*\bsrc=/i);
+    assert.doesNotMatch(article, /<link\b[^>]*rel="stylesheet"/i);
 });

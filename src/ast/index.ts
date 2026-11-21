@@ -175,6 +175,7 @@ export type BlockNode =
 export interface NestedSectionNode extends NodeBase {
     type: "nestedSection";
     level: 1 | 2 | 3 | 4 | 5;
+    sectionType?: string;
     title: Inline;
     children: SectionChild[];
 }

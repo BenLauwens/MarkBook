@@ -1,9 +1,12 @@
 # Examples
 
+`article.md` is a single-source article demonstrating common MarkBook features, including a level-2 bibliography that stays inline after the article content.
+
 `book/` is a complete book that uses every construct of the MarkBook language. The sources are ordered by file name; each one is a top-level section. It compiles without diagnostics and is the input of the conformance fixture that covers the whole language.
 
 | Path             | Purpose                                                                          |
 | ---------------- | -------------------------------------------------------------------------------- |
+| `article.md`     | Single-source article with an inline bibliography.                              |
 | `book/*.md`      | Source files: front-, main- and backmatter, two parts, a bibliography, a glossary and an index. |
 | `images/`        | SVG images used by the book.                                                     |
 | `book.css`       | Example Paged.js stylesheet.                                                     |
@@ -17,7 +20,7 @@ The example is self-contained and works offline. The fonts are available locally
 - `STIXTwoMath-Regular.woff2`
 - `JuliaMono-Regular.woff2`
 
-The template loads Temml and Paged.js from `examples/vendor/`. The example asset step copies the vendor files and the fonts from the pinned `temml`, `pagedjs` and `@fontsource/stix-two-*` packages (and the JuliaMono release) into `examples/vendor/` and `examples/fonts/`. The lockfile records npm versions; `scripts/assets.json` records JuliaMono's version, official release URL and archive SHA-256 checksum. Run `npm run assets` to fetch them, then `npm run example` to write `book.built.html`; it also copies the `markbook/browser` helpers to `vendor/markbook/browser.js`. The MarkBook library itself never bundles or fetches fonts; for your own books, supply fonts the same way and respect their licenses.
+The template loads Temml and Paged.js from `examples/vendor/`. The example asset step copies the vendor files and the fonts from the pinned `temml`, `pagedjs` and `@fontsource/stix-two-*` packages (and the JuliaMono release) into `examples/vendor/` and `examples/fonts/`. The lockfile records npm versions; `scripts/assets.json` records JuliaMono's version, official release URL and archive SHA-256 checksum. Run `npm run assets` to fetch them, then `npm run example` to write `book.built.html` and `article.built.html`; it also copies the `markbook/browser` helpers to `vendor/markbook/browser.js`. Both built files are self-contained. The MarkBook library itself never bundles or fetches fonts; for your own books, supply fonts the same way and respect their licenses.
 
 ## Notes
 
