@@ -37,27 +37,27 @@
 
 @page {
     size: A4;
-    margin: 2.5cm 6.5cm 2.5cm 1.5cm;
+    margin: 2.5cm 7.5cm 2.5cm 1.5cm;
     font-family: "STIX Two Text", serif;
-    font-size: 11pt;
+    font-size: 10pt;
     @bottom-left-corner {
-        font-size: 10pt;
+        font-size: 9pt;
     }
     @bottom-right-corner {
-        font-size: 10pt;
+        font-size: 9pt;
     }
     @bottom-left {
-        font-size: 10pt;
+        font-size: 9pt;
     }
     @bottom-center {
-        font-size: 10pt;
+        font-size: 9pt;
     }
     @bottom-right {
-        font-size: 10pt;
+        font-size: 9pt;
     }
 }
 @page :left {
-    margin: 2.5cm 1.5cm 2.5cm 6.5cm;
+    margin: 2.5cm 1.5cm 2.5cm 7.5cm;
 }
 
 /* An aside is moved out of the text into the outer margin, centered on the page */
@@ -66,7 +66,7 @@
         content: element(aside);
         padding: 0 0.5cm 0 0.5cm;
         vertical-align: middle;
-        font-size: 10pt;
+        font-size: 9pt;
     }
 }
 @page :left {
@@ -74,7 +74,7 @@
         content: element(aside);
         padding: 0 0.5cm 0 0.5cm;
         vertical-align: middle;
-        font-size: 10pt;
+        font-size: 9pt;
     }
 }
 aside:not(.inline) {
@@ -308,7 +308,7 @@ section[data-type="toc"],
 html {
     color-scheme: light;
     font-family: "STIX Two Text", serif;
-    font-size: 11pt;
+    font-size: 10pt;
     line-height: 1.35;
     hyphens: auto;
 }
@@ -333,7 +333,8 @@ p + p {
 code,
 pre {
     font-family: "JuliaMono", monospace;
-    font-size: 0.88em;
+    /* The parent is already 1pt smaller; subtract the remainder after scaling. */
+    font-size: calc(0.88em - 0.12pt);
 }
 pre[data-type="program-listing"] {
     margin: 0.8em 0;
@@ -454,7 +455,7 @@ h1 {
 }
 body > section > h1,
 [data-type="part"] > h1 {
-    font-size: 1.8em;
+    font-size: calc(1.8em + 0.8pt);
     margin: 0 0 1em;
 }
 [data-type="part"] > h1 {
@@ -462,10 +463,10 @@ body > section > h1,
     margin-top: 30%;
 }
 section[data-type="sect1"] > h1 {
-    font-size: 1.3em;
+    font-size: calc(1.3em + 0.3pt);
 }
 section[data-type="sect2"] > h1 {
-    font-size: 1.15em;
+    font-size: calc(1.15em + 0.15pt);
 }
 section[data-type="sect3"] > h1,
 section[data-type="sect4"] > h1,
@@ -477,7 +478,7 @@ section[data-type="sect5"] > h1 {
 [data-type="titlepage"] > h1 {
     margin-top: 30%;
     text-align: center;
-    font-size: 2.4em;
+    font-size: calc(2.4em + 1.4pt);
 }
 [data-type="titlepage"] p,
 [data-type="halftitlepage"] p {
@@ -503,9 +504,9 @@ section[data-type="sect1"] > h1 {
 
 :where(div[data-type]:not([data-type="equation"]):not([data-type="footnote"]):not([data-type="part"]):not([data-type="abstract"]), aside[data-type]:not([data-type="equation"]):not([data-type="footnote"]):not([data-type="part"]):not([data-type="abstract"])) {
     --admonition-background: #f1f1f4;
-    --admonition-color: #475569;
-    --admonition-border: var(--admonition-color);
-    --admonition-left: var(--admonition-color);
+    --admonition-color: #586477;
+    --admonition-border: #cbd2db;
+    --admonition-left: #8795a8;
     min-width: 0;
     overflow-wrap: anywhere;
 }
@@ -514,8 +515,8 @@ div[data-type]:not([data-type="equation"]):not([data-type="footnote"]):not([data
     padding: 0.4em 0.8em;
     color: inherit;
     background: var(--admonition-background);
-    border: 1px solid var(--admonition-border, var(--admonition-color));
-    border-left: 4px solid var(--admonition-left, var(--admonition-color));
+    border: 1px solid var(--admonition-border);
+    border-left: 4px solid var(--admonition-left);
     border-radius: 0 8px 8px 0;
     break-inside: avoid;
 }
@@ -527,27 +528,39 @@ div[data-type]:not([data-type="equation"]):not([data-type="footnote"]):not([data
 }
 :is(div, aside)[data-type="note"] {
     --admonition-background: #eef4ff;
-    --admonition-color: #1d4ed8;
+    --admonition-color: #425e98;
+    --admonition-border: #c5d5f1;
+    --admonition-left: #829dcc;
 }
 :is(div, aside)[data-type="info"] {
     --admonition-background: #e6f6fa;
-    --admonition-color: #0e7490;
+    --admonition-color: #346a78;
+    --admonition-border: #bddce4;
+    --admonition-left: #6ea6b5;
 }
 :is(div, aside)[data-type="tip"] {
     --admonition-background: #e8f7ee;
-    --admonition-color: #15803d;
+    --admonition-color: #3e7052;
+    --admonition-border: #bfdcc9;
+    --admonition-left: #79a98b;
 }
 :is(div, aside)[data-type="question"] {
     --admonition-background: #f3edfc;
-    --admonition-color: #6d28d9;
+    --admonition-color: #70568f;
+    --admonition-border: #d7c7ed;
+    --admonition-left: #a68aca;
 }
 :is(div, aside)[data-type="warning"] {
     --admonition-background: #fff6e0;
-    --admonition-color: #a16207;
+    --admonition-color: #83622f;
+    --admonition-border: #e8d5a7;
+    --admonition-left: #bc9a58;
 }
 :is(div, aside)[data-type="danger"] {
     --admonition-background: #fdecec;
-    --admonition-color: #b91c1c;
+    --admonition-color: #934b4b;
+    --admonition-border: #ecc5c5;
+    --admonition-left: #ca8888;
 }
 :is(div, aside)[data-type="exercise"] {
     --admonition-background: #fdf8d6;
@@ -601,8 +614,8 @@ aside[data-type]:not([data-type="abstract"]):not([data-type="equation"]):not([da
     padding: 0;
     color: inherit;
     background: none;
-    border: 1px solid var(--admonition-border, var(--admonition-color));
-    border-left: 4px solid var(--admonition-left, var(--admonition-color));
+    border: 1px solid var(--admonition-border);
+    border-left: 4px solid var(--admonition-left);
     border-radius: 0 8px 8px 0;
     break-inside: avoid;
     -webkit-print-color-adjust: exact;
@@ -714,15 +727,15 @@ aside[data-type]:not([data-type="abstract"]):not([data-type="equation"]):not([da
 }
 aside:not(.inline),
 aside[data-type]:not(.inline) {
-    font-size: 9pt;
+    font-size: 8pt;
 }
 
 /* A wide figure also uses the outer margin, up to 0.5cm from the page edge */
 .pagedjs_right_page figure.wide:not(.inline) {
-    margin-right: -6cm;
+    margin-right: -7cm;
 }
 .pagedjs_left_page figure.wide:not(.inline) {
-    margin-left: -6cm;
+    margin-left: -7cm;
 }
 /* Only figures and tables without wide or inline move from the text into the outer margin. */
 figure:not(.wide):not(.inline):not(aside figure) {
@@ -733,7 +746,7 @@ figure:not(.wide):not(.inline):not(aside figure) {
     text-align: center;
 }
 .pagedjs_margin-content figcaption {
-    font-size: 9pt;
+    font-size: 8pt;
 }
 .pagedjs_margin-content table {
     margin: 0.5em auto;
@@ -748,7 +761,7 @@ figure {
     break-inside: avoid;
 }
 figcaption {
-    font-size: 10pt;
+    font-size: 9pt;
     font-style: italic;
     font-weight: normal;
 }
@@ -832,7 +845,7 @@ a {
 /* A footnote stays hidden in the text; the page script shows a copy in the outer margin, stacked with the asides */
 div[data-type="footnote"] {
     display: none;
-    font-size: 9pt;
+    font-size: 8pt;
     text-align: left;
 }
 div[data-type="footnote"][data-number]::before {
@@ -846,7 +859,7 @@ div[data-type="footnote"] > p:first-child {
     content: attr(data-number);
 }
 .footnote-call {
-    font-size: 0.7em;
+    font-size: calc(0.7em - 0.3pt);
     line-height: 0;
 }
 
@@ -931,7 +944,7 @@ nav[data-type="toc"] a[data-level="2"],
 nav[data-type="toc"] a[data-level="3"],
 nav[data-type="toc"] a[data-level="4"],
 nav[data-type="toc"] a[data-level="5"] {
-    font-size: 0.9em;
+    font-size: calc(0.9em - 0.1pt);
 }
 nav[data-type="toc"] a:not([data-level="1"])::before {
     border-bottom: none;

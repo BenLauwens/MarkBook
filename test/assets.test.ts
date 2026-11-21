@@ -35,7 +35,7 @@ test("environment content inherits body colour while generated labels retain the
     assert.ok(css.includes(`${environment} {\n    padding: 0.4em 0.8em;\n    color: inherit;`));
     assert.ok(css.includes(`${environment}::before {\n    color: var(--admonition-color);`));
     assert.match(css, /div\[data-type\] > h5\s*\{[^}]*color: var\(--admonition-color, inherit\);/);
-    assert.match(css, /--admonition-left: var\(--admonition-color\);\s*min-width: 0;\s*overflow-wrap: anywhere;/);
+    assert.match(css, /--admonition-left: #[0-9a-f]{6};\s*min-width: 0;\s*overflow-wrap: anywhere;/);
 });
 
 test("rendering documentation matches equation numbering, captions and Roman footer rules", () => {
@@ -44,10 +44,10 @@ test("rendering documentation matches equation numbering, captions and Roman foo
     const template = read("examples/book.html");
     assert.match(docs, /browser script assigns `data-number` to equations/);
     assert.match(template, /element\.setAttribute\("data-number", \+\+numbers\[kind\]\)/);
-    assert.match(css, /figcaption\s*\{\s*font-size: 10pt;/);
-    assert.match(css, /\.pagedjs_margin-content figcaption\s*\{\s*font-size: 9pt;/);
-    assert.match(docs, /Captions in main text.*10pt/);
-    assert.match(docs, /Captions in outer margins.*9pt/);
+    assert.match(css, /\nfigcaption\s*\{\s*font-size: 9pt;/);
+    assert.match(css, /\.pagedjs_margin-content figcaption\s*\{\s*font-size: 8pt;/);
+    assert.match(docs, /Captions in main text.*9pt/);
+    assert.match(docs, /Captions in outer margins.*8pt/);
     assert.match(docs, /Both Roman and Arabic page numbers are centered on the section's opening page/);
 });
 

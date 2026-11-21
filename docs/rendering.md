@@ -62,24 +62,24 @@ Replace the placeholders with your own content.
 
 | Use            | Font family              | Size      |
 | -------------- | ------------------------ | --------- |
-| Body           | `"STIX Two Text", serif` | 11pt      |
-| Code, listings | `"JuliaMono", monospace` | 0.88em    |
+| Body           | `"STIX Two Text", serif` | 10pt, with 13.5pt line height |
+| Code, listings | `"JuliaMono", monospace` | 8.68pt in the 10pt body; scales with surrounding text |
 | Mathematics    | `"STIX Two Math"`        | inherited |
-| Captions in main text | body font, italic | 10pt      |
-| Captions in outer margins | body font, italic | 9pt    |
+| Captions in main text | body font, italic | 9pt       |
+| Captions in outer margins | body font, italic | 8pt    |
 
 The example uses font stacks with fallbacks, so output remains readable if a font file is missing.
 
 Printed admonitions have one full-width tinted header inside the border. The kind label and optional title flow inline: the first line starts with the kind followed by the title, and continuation lines start at the header's left text edge, underneath the kind rather than in a separate title column. Long titles and unbroken header text wrap within the box rather than widening or escaping it. The body remains below the header. Abstracts retain their plain-block layout; figures and footnotes are made visible separately without overriding admonition layout.
 
-Type labels and titles use `--admonition-color`, not the decorative `--admonition-left` border accent. Every supplied palette has at least 4.5:1 text contrast against its tinted background; border accents remain unchanged. JSCells uses the same foreground/background pairs in light browser mode and print, with separately contrast-checked dark browser palettes. Browser title grids allow both tracks to shrink, and long unbroken kinds and titles wrap within their box. Print environments also wrap unbroken header text. Browser footnote paragraphs use a positive 0.2em separation, not the negative margin used to compensate for environment flex gaps.
+Type labels and titles use `--admonition-color`, not the decorative `--admonition-left` border accent. Every supplied palette has at least 4.5:1 text contrast against its tinted background, with softer colours for the outline and left accent. JSCells uses the same palette in light browser mode and print, with separately contrast-checked dark browser palettes. Browser title grids allow both tracks to shrink, and long unbroken kinds and titles wrap within their box. Print environments also wrap unbroken header text. Browser footnote paragraphs use a positive 0.2em separation, not the negative margin used to compensate for environment flex gaps.
 
 When the inline header is present, the combined kind-and-title block is justified (the last line stays left-aligned), and the aside's standalone generated kind label is suppressed. Untitled admonitions retain their standalone, left-aligned label.
 
 ### Page layout
 
 - Paper: `A4`.
-- Mirrored margins: top 2.5 cm, bottom 2.5 cm, inside 1.5 cm, outside 6.5 cm.
+- Mirrored margins: top 2.5 cm, bottom 2.5 cm, inside 1.5 cm, outside 7.5 cm. The main text column is 12 cm wide, and the outer margin has 6.5 cm of usable width after padding.
 - Recto/verso layout.
 - Headings are never left alone at the bottom of a page.
 - Compact: little whitespace around headings, compact listings and tables, minimal chapter-opening waste.
