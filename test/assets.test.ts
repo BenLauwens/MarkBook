@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { runInNewContext } from "node:vm";
 
 interface FileEntry {
     from: string;
@@ -127,6 +128,35 @@ test("print cross-references are labeled after numbering and retain a visible fa
     assert.ok(template.includes('console.error("Cross-reference:", error)'));
 });
 
+test("print numbering labels equation references separately from figures and tables", () => {
+    const template = read("examples/book.html");
+    const start = template.indexOf("const labels = { figure:");
+    const end = template.indexOf("for (const error of labelCrossReferences", start);
+    assert.ok(start >= 0 && end > start);
+    const elements = ["equation", "figure", "table", "equation"].map((kind) => {
+        const attributes = new Map<string, string>([["data-type", kind]]);
+        return {
+            attributes,
+            matches: (selector: string) => selector === "figure" && kind !== "equation",
+            getAttribute: (name: string) => attributes.get(name) ?? null,
+            setAttribute: (name: string, value: string) => attributes.set(name, String(value)),
+            querySelector: () => null,
+        };
+    });
+    runInNewContext(template.slice(start, end), {
+        template: { content: { querySelectorAll: () => elements } },
+    });
+    assert.deepEqual(
+        elements.map((element) => [element.attributes.get("data-number"), element.attributes.get("data-label")]),
+        [
+            ["1", "eq. 1"],
+            ["1", "Figure 1"],
+            ["1", "Table 1"],
+            ["2", "eq. 2"],
+        ],
+    );
+});
+
 test("template environments use a soft dusty-rose palette", () => {
     const css = read("examples/book.css");
     assert.match(
@@ -206,6 +236,22 @@ test("inline figures and tables stay in the text, even with wide", () => {
     }
     assert.ok(template.includes(".pagedjs_page_content figure:not(.wide):not(.inline):not(aside figure)"));
     assert.ok(template.includes('.pagedjs_page_content figure.wide:not(.inline)"'));
+});
+
+test("flow tables paginate between rows while their headers and captions stay with following content", () => {
+    const css = read("examples/book.css");
+    const rule = (selector: string): string => {
+        const start = css.indexOf(`\n${selector} {`);
+        assert.ok(start >= 0, selector);
+        return css.slice(start, css.indexOf("}", start));
+    };
+    assert.match(rule('figure[data-type="table"].inline > table'), /break-inside: auto;/);
+    assert.match(rule('figure[data-type="table"].inline thead'), /break-after: avoid;/);
+    assert.match(rule('figure[data-type="table"]:is(.wide, .inline) > table'), /width: 100%;/);
+    assert.doesNotMatch(rule('figure[data-type="table"]:is(.wide, .inline) > table'), /overflow-wrap: anywhere;/);
+    assert.match(rule('figure[data-type="table"].inline td'), /break-inside: avoid;/);
+    assert.match(rule("figure"), /break-inside: avoid;/);
+    assert.match(rule("table"), /break-inside: avoid;/);
 });
 
 test("every local script and stylesheet of book.html is produced by the asset step or the build", () => {

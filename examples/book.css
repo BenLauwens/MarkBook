@@ -780,6 +780,31 @@ table {
     border-collapse: collapse;
     break-inside: avoid;
 }
+figure[data-type="table"].wide,
+figure[data-type="table"].inline,
+figure[data-type="table"].wide > table,
+figure[data-type="table"].inline > table {
+    break-inside: auto;
+}
+figure[data-type="table"].wide > figcaption,
+figure[data-type="table"].inline > figcaption,
+figure[data-type="table"].wide thead,
+figure[data-type="table"].inline thead {
+    break-after: avoid;
+}
+figure[data-type="table"]:is(.wide, .inline) > table {
+    width: 100%;
+}
+figure[data-type="table"].wide thead,
+figure[data-type="table"].inline thead,
+figure[data-type="table"].wide tr,
+figure[data-type="table"].inline tr,
+figure[data-type="table"].wide th,
+figure[data-type="table"].inline th,
+figure[data-type="table"].wide td,
+figure[data-type="table"].inline td {
+    break-inside: avoid;
+}
 th,
 td {
     padding: 5px 7px;

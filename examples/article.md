@@ -17,7 +17,7 @@ Let the observations be ``x_1, x_2, \ldots, x_n``. Their mean is
 \bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i
 ```
 
-Equation [#eq-mean] is meaningful only when the observations and the method are recorded together.
+The result in [#eq-mean] is meaningful only when the observations and the method are recorded together.
 
 ::: theorem "A reproducible result"
 If the input observations and the calculation are fixed, the reported mean is fixed.

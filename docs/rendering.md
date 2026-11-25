@@ -36,7 +36,7 @@ The language only emits escaped text inside `<pre data-type="program-listing" da
 
 `<a data-type="xref">` elements are empty. CSS displays their `data-title`, assigned by the shared `labelCrossReferences` browser helper. The example calls it after numbering and before pagination; JSCells also calls it on sanitized browser markup. Target IDs are compared exactly, without interpolating them into CSS selectors.
 
-An explicit nonempty `data-label` takes precedence (the print template supplies labels such as `Figure 2`, `Table 1` and `Equation 3`). Otherwise a heading supplies its title, including part headings. Environments and admonitions use a capitalized kind, the assigned number if any, and the optional title, for example `Theorem 2: Continuity` or `Template: Reusable pattern`. Any other target, including a paragraph, uses its ID. Missing or ambiguous targets also retain a visible ID fallback and produce an error message; JSCells displays it as a post-processing warning. Before labeling runs, CSS displays the link's `href` instead of leaving it invisible. Documents can customize the labels or CSS without changing semantic link targets.
+An explicit nonempty `data-label` takes precedence (the print template supplies labels such as `Figure 2`, `Table 1` and `eq. 3`). Otherwise a heading supplies its title, including part headings. Environments and admonitions use a capitalized kind, the assigned number if any, and the optional title, for example `Theorem 2: Continuity` or `Template: Reusable pattern`. Any other target, including a paragraph, uses its ID. Missing or ambiguous targets also retain a visible ID fallback and produce an error message; JSCells displays it as a post-processing warning. Before labeling runs, CSS displays the link's `href` instead of leaving it invisible. Documents can customize the labels or CSS without changing semantic link targets.
 
 Structural HTMLBook names cannot be environment or admonition kinds: validation rejects them, and recovery output omits the conflicting `data-type` while preserving content. See [language.md](./language.md#admonitions) for the reserved names. This prevents custom blocks from being hidden as footnotes or paginated as parts.
 
@@ -81,7 +81,7 @@ When the inline header is present, the combined kind-and-title block is justifie
 - Paper: `A4`.
 - Mirrored margins: top 2.5 cm, bottom 2.5 cm, inside 1.5 cm, outside 7.5 cm. The main text column is 12 cm wide, and the outer margin has 6.5 cm of usable width after padding.
 - Recto/verso layout.
-- Headings are never left alone at the bottom of a page.
+- Section and subsection headings stay with at least two lines of following text before a page break. The page handler counts lines across blocks, including when the first paragraph is only one line long.
 - Compact: little whitespace around headings, compact listings and tables, minimal chapter-opening waste.
 
 ### Numbering
@@ -117,6 +117,8 @@ In print every figure and table without the classes `wide` or `inline` is moved 
 Place `{.inline}` before an image or table to keep its figure wrapper and caption only in the main text column, with no outer-margin copy. The `inline` class takes precedence over `wide`: `{.wide .inline}` also stays within the main text column and does not extend into the margin.
 
 A figure with the class `wide` (`{.wide}` before the image) is emitted with `class="wide"`. The example stylesheet extends it from the inner margin into the outer margin, up to 0.5 cm from the page edge, using the page-side classes Paged.js puts on each page.
+
+Tables with `wide` or `inline` can split between rows, using the remaining space on the current page instead of moving the whole table to the next page. Their `<thead>` is repeated on each continuation page before rows are measured, so its height is included in pagination. The caption appears only at the start and stays with the header and first row. Column widths use the browser's automatic table layout and text wraps at normal word boundaries, without forced breaks inside words; `inline` still takes precedence over `wide`. Rows remain together, so an individual row must fit on one page. Images and outer-margin tables keep their existing unsplit layout.
 
 ### Running footers
 

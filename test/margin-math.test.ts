@@ -77,7 +77,7 @@ class MathNode {
 }
 
 const template = readFileSync(new URL("../../examples/book.html", import.meta.url), "utf8");
-const fitting = template.slice(template.indexOf("const mathNamespace ="), template.indexOf("// A running element"));
+const fitting = template.slice(template.indexOf("const mathNamespace ="), template.indexOf("class TableHeaders"));
 assert.ok(fitting.includes("function fitMath(root)"));
 
 function fixture(nodes: MathNode[]) {

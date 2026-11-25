@@ -6,6 +6,122 @@ import { numberFootnotes, type FootnoteElement } from "../src/browser/index.js";
 
 const template = readFileSync(new URL("../../examples/book.html", import.meta.url), "utf8");
 
+test("headings retain two content lines across blocks without counting inline spans as extra lines", () => {
+    const start = template.indexOf("class HeadingLines");
+    const end = template.indexOf("window.Paged.registerHandlers(HeadingLines)", start);
+    assert.ok(start >= 0 && end > start);
+    type TextNode = { textContent: string; top: number; parentElement: { closest(): unknown } };
+    let nodes: TextNode[] = [];
+    const handler = runInNewContext(`new (${template.slice(start, end).trim()})()`, {
+        window: { Paged: { Handler: class {} } },
+        Node: { DOCUMENT_POSITION_FOLLOWING: 4 },
+        NodeFilter: { SHOW_TEXT: 4 },
+        document: {
+            createTreeWalker: () => {
+                let index = 0;
+                return { nextNode: () => nodes[index++] };
+            },
+            createRange: () => {
+                let node: TextNode;
+                return {
+                    selectNodeContents(text: TextNode) {
+                        node = text;
+                    },
+                    getClientRects: () => [{ top: node.top, bottom: node.top + 18, left: 0, width: 50, height: 18 }],
+                };
+            },
+        },
+    }) as { onOverflow(overflow: unknown, rendered: unknown, bounds: unknown): unknown };
+    const heading = { parentElement: {}, compareDocumentPosition: () => 4 };
+    const rendered = { querySelectorAll: () => [heading] };
+    const bounds = { bottom: 100, right: 100 };
+    const text = (top: number, isHeading = false): TextNode => ({
+        textContent: "Text",
+        top,
+        parentElement: { closest: () => (isHeading ? heading : null) },
+    });
+    for (const [content, shouldMove] of [
+        [[text(80), text(81), text(100)], true],
+        [[text(80), text(74), text(100)], true],
+        [[text(60), text(61), text(80)], false],
+        [[text(80), text(60, true)], true],
+    ] as const) {
+        nodes = [...content];
+        let moved = false;
+        const overflow = {
+            comparePoint: () => -1,
+            setStartBefore(target: unknown) {
+                assert.equal(target, heading);
+                moved = true;
+            },
+        };
+        handler.onOverflow(overflow, rendered, bounds);
+        assert.equal(moved, shouldMove);
+    }
+    assert.equal(handler.onOverflow(undefined, rendered, bounds), undefined);
+});
+
+test("split flow tables repeat their header before continuation rows are measured", () => {
+    const start = template.indexOf("class TableHeaders");
+    const end = template.indexOf("window.Paged.registerHandlers(TableHeaders)", start);
+    assert.ok(start >= 0 && end > start);
+    const handler = runInNewContext(`new (${template.slice(start, end).trim()})()`, {
+        window: { Paged: { Handler: class {} } },
+    }) as { renderNode(clone: unknown, node: unknown): void };
+    const identities = [
+        new Map([
+            ["id", "heading"],
+            ["data-ref", "header-ref"],
+        ]),
+        new Map([["id", "cell"]]),
+    ];
+    const header = {
+        removeAttribute(name: string) {
+            identities[0]?.delete(name);
+        },
+        querySelectorAll: () =>
+            identities.slice(1).map((attributes) => ({ removeAttribute: (name: string) => attributes.delete(name) })),
+    };
+    const source = { tHead: { cloneNode: () => header } };
+    const table = {
+        tHead: null as typeof header | null,
+        firstChild: { name: "tbody" },
+        insertBefore(child: typeof header, before: unknown) {
+            assert.equal(before, this.firstChild);
+            this.tHead = child;
+        },
+    };
+    const element = {
+        nodeType: 1,
+        closest: (selector: string) => (selector === "tbody" ? {} : source),
+    };
+    const clone = { nodeType: 1, closest: () => table };
+    handler.renderNode(clone, element);
+    assert.equal(table.tHead, header);
+    assert.ok(identities.every((attributes) => attributes.size === 0));
+    source.tHead.cloneNode = () => assert.fail("An existing header must not be duplicated");
+    handler.renderNode(clone, element);
+    handler.renderNode({ nodeType: 3, parentElement: clone }, { nodeType: 3, parentElement: element });
+});
+
+test("table headers are not inserted into initial shells, headerless tables or margin tables", () => {
+    const start = template.indexOf("class TableHeaders");
+    const end = template.indexOf("window.Paged.registerHandlers(TableHeaders)", start);
+    const handler = runInNewContext(`new (${template.slice(start, end).trim()})()`, {
+        window: { Paged: { Handler: class {} } },
+    }) as { renderNode(clone: unknown, node: unknown): void };
+    const table = {
+        tHead: null,
+        insertBefore: () => assert.fail("This table must not receive a repeated header"),
+    };
+    for (const source of [null, { tHead: null }, { tHead: { cloneNode: () => assert.fail("Initial table shell") } }]) {
+        handler.renderNode(
+            { nodeType: 1, closest: () => table },
+            { nodeType: 1, closest: (selector: string) => (selector === "tbody" ? null : source) },
+        );
+    }
+});
+
 interface MarginPage {
     name?: string;
     blank?: boolean;

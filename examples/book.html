@@ -174,6 +174,50 @@
                 if (natural() > available) console.warn("Equation still overflows the margin:", math.textContent.slice(0, 60));
             }
         }
+        class TableHeaders extends window.Paged.Handler {
+            renderNode(clone, node) {
+                const element = node.nodeType === 1 ? node : node.parentElement;
+                const source = element?.closest('figure[data-type="table"]:is(.wide, .inline) > table');
+                const table = (clone.nodeType === 1 ? clone : clone.parentElement)?.closest("table");
+                // Paged.js rebuilds table ancestors without the header; insert it before measuring the next rows.
+                if (!source?.tHead || !table || table.tHead || !element.closest("tbody")) return;
+                const header = source.tHead.cloneNode(true);
+                for (const child of [header, ...header.querySelectorAll("[id], [data-ref]")]) {
+                    child.removeAttribute("id");
+                    child.removeAttribute("data-ref");
+                }
+                table.insertBefore(header, table.firstChild);
+            }
+        }
+        window.Paged.registerHandlers(TableHeaders);
+        class HeadingLines extends window.Paged.Handler {
+            onOverflow(overflow, rendered, bounds) {
+                if (!overflow) return;
+                for (const heading of [...rendered.querySelectorAll('section[data-type^="sect"] > h1, section[data-type="bibliography"] > h1')].reverse()) {
+                    if (overflow.comparePoint(heading, 0) !== -1) continue;
+                    const walker = document.createTreeWalker(heading.parentElement, NodeFilter.SHOW_TEXT);
+                    const lines = [];
+                    let text;
+                    while ((text = walker.nextNode())) {
+                        if (!text.textContent.trim() || !(heading.compareDocumentPosition(text) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
+                        if (text.parentElement.closest("h1, h2, h3, h4, h5, h6")) continue;
+                        if (overflow.comparePoint(text, 0) !== -1) break;
+                        const range = document.createRange();
+                        range.selectNodeContents(text);
+                        if (text === overflow.startContainer) range.setEnd(text, overflow.startOffset);
+                        for (const rect of range.getClientRects()) {
+                            if (!rect.width || !rect.height || rect.top >= bounds.bottom || rect.left >= bounds.right) continue;
+                            if (!lines.some((line) => rect.top < line.bottom && rect.bottom > line.top)) lines.push({ top: rect.top, bottom: rect.bottom });
+                            if (lines.length >= 2) return;
+                        }
+                    }
+                    // A complete one-line paragraph still needs another content line after the heading.
+                    overflow.setStartBefore(heading);
+                    return overflow;
+                }
+            }
+        }
+        window.Paged.registerHandlers(HeadingLines);
         // A running element holds a single aside and stays in the margin box of every later page. The handler fills the box
         // itself: it stacks the asides and footnotes defined on the page in document order, pushes those that no longer fit to
         // the next page, and moves the stack into the free space beside a wide figure. Figures and tables without wide or inline are shown here too.
@@ -308,7 +352,7 @@
                 header.append(title);
             }
             // Figures, tables and numbered equations are numbered here too, because Paged.js counters restart in split sections.
-            const labels = { figure: "Figure", table: "Table", equation: "Equation" };
+            const labels = { figure: "Figure", table: "Table", equation: "eq." };
             const numbers = { figure: 0, table: 0, equation: 0 };
             for (const element of template.content.querySelectorAll("figure, div[data-type='equation'][id]")) {
                 const kind = element.matches("figure") ? (element.getAttribute("data-type") === "table" ? "table" : "figure") : "equation";
