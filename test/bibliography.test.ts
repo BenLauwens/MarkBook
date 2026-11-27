@@ -7,10 +7,11 @@ import { parseDocument } from "../src/parser/index.js";
 import { collectSources } from "../src/source/index.js";
 import { resolveBibliography } from "../src/synthesis/bibliography.js";
 import { assignIds } from "../src/synthesis/ids.js";
+import { compile } from "../src/index.js";
 
 // Step 8b: bibliography resolution (docs/synthesis.md "Bibliography"). Runs after ID assignment, in place. The
-// direct definition lists of a `bibliography` section become generated `bibliography` nodes whose entries keep the
-// source order; citations are checked against the keys of all bibliography sections.
+// direct definition lists of a `bibliography` section become generated, alphabetized `bibliography` nodes whose first
+// definitions are retained; citations are checked against the unique keys of all bibliography sections.
 
 const BIB = '{data-type="bibliography"}\n# References\n\n';
 
@@ -59,11 +60,13 @@ test("a nested section marked bibliography generates entries and resolves citati
     assert.equal(section.children[0].entries[0].key, "knuth84");
 });
 
-test("entries keep the source order and are not sorted", () => {
-    const { document } = run(`${BIB}@lamport94\n:   Lamport.\n\n@knuth84\n:   Knuth.\n`);
+test("entries are sorted by the first author's family name in either name order", () => {
+    const { document } = run(
+        `${BIB}@z-zebra\n:   Zebra, Alice. A book.\n\n@a-beta\n:   Aaron Beta. A book.\n\n@j-jones\n:   Quinn Jones and Aaron Adams. A book.\n\n@m-adams\n:   Zelda Adams. A book.\n\n@v-van\n:   Donald E. van der Waals. A book.\n\n@i-smith\n:   A. B. Smith. A book.\n`,
+    );
     assert.deepEqual(
         children(document)[0].entries.map((entry: { key: string }) => entry.key),
-        ["lamport94", "knuth84"],
+        ["m-adams", "a-beta", "j-jones", "i-smith", "v-van", "z-zebra"],
     );
 });
 
@@ -117,7 +120,7 @@ test("an entry whose term is not an @key is reported and kept in a definition li
     assert.equal(rest.entries.length, 4);
 });
 
-test("a duplicate key is BIBLIO_DUPLICATE_KEY at the later term, across all bibliography sections", () => {
+test("a duplicate key keeps the first entry and is diagnosed at later terms across bibliography sections", () => {
     const second = '{data-type="bibliography"}\n# More\n\n@a\n:   Second.\n';
     const { document, diagnostics } = run(`${BIB}@a\n:   First.\n\n@b\n:   B.\n\n@a\n:   Again.\n`, second);
     assert.deepEqual(
@@ -132,7 +135,36 @@ test("a duplicate key is BIBLIO_DUPLICATE_KEY at the later term, across all bibl
         ],
     );
     assert.equal(diagnostics[0]?.severity, "error");
-    assert.equal(children(document)[0].entries.length, 3);
+    const entries = children(document)[0].entries;
+    assert.deepEqual(
+        entries.map((entry: { key: string }) => entry.key),
+        ["b", "a"],
+    );
+    assert.equal(entries.find((entry: { key: string }) => entry.key === "a").description[0].value, "First.");
+    assert.deepEqual(children(document, 1), []);
+});
+
+test("citations and cross-references in later chapters link to the first bibliography definition", () => {
+    const result = compile({
+        sources: [
+            { name: "chapter-1.md", content: "# Chapter One\n\nSee [@shared].\n" },
+            { name: "references-1.md", content: `${BIB}@shared\n:   The retained definition.\n` },
+            { name: "chapter-2.md", content: "# Chapter Two\n\nSee [@shared] and [#shared].\n" },
+            {
+                name: "references-2.md",
+                content: '{data-type="bibliography"}\n# More References\n\n@shared\n:   The duplicate definition.\n',
+            },
+        ],
+    });
+    assert.equal((result.html.match(/<dt[^>]*id="shared"/g) ?? []).length, 1);
+    assert.equal((result.html.match(/href="#shared" data-type="biblioref"/g) ?? []).length, 2);
+    assert.equal((result.html.match(/href="#shared" data-type="xref"/g) ?? []).length, 1);
+    assert.match(result.html, /The retained definition\./);
+    assert.doesNotMatch(result.html, /The duplicate definition\./);
+    assert.deepEqual(
+        result.diagnostics.map((diagnostic) => diagnostic.code),
+        ["BIBLIO_DUPLICATE_KEY"],
+    );
 });
 
 test("keys are case-sensitive", () => {

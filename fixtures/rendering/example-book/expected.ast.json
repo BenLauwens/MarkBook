@@ -8737,7 +8737,7 @@
                     },
                     {
                       "type": "text",
-                      "value": ".",
+                      "value": ". MarkBook also moves ",
                       "location": {
                         "source": "12-synthesis.md",
                         "start": {
@@ -8747,8 +8747,42 @@
                         },
                         "end": {
                           "line": 50,
-                          "column": 298,
-                          "offset": 1263
+                          "column": 319,
+                          "offset": 1284
+                        }
+                      }
+                    },
+                    {
+                      "type": "indexTerm",
+                      "term": "Outside sections",
+                      "location": {
+                        "source": "12-synthesis.md",
+                        "start": {
+                          "line": 50,
+                          "column": 319,
+                          "offset": 1284
+                        },
+                        "end": {
+                          "line": 50,
+                          "column": 337,
+                          "offset": 1302
+                        }
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "value": " from this chapter into the corresponding book sections.",
+                      "location": {
+                        "source": "12-synthesis.md",
+                        "start": {
+                          "line": 50,
+                          "column": 337,
+                          "offset": 1302
+                        },
+                        "end": {
+                          "line": 50,
+                          "column": 393,
+                          "offset": 1358
                         }
                       }
                     }
@@ -8762,8 +8796,8 @@
                     },
                     "end": {
                       "line": 50,
-                      "column": 298,
-                      "offset": 1263
+                      "column": 393,
+                      "offset": 1358
                     }
                   }
                 }
@@ -8780,8 +8814,262 @@
                 },
                 "end": {
                   "line": 50,
-                  "column": 298,
-                  "offset": 1263
+                  "column": 393,
+                  "offset": 1358
+                }
+              }
+            },
+            {
+              "type": "nestedSection",
+              "level": 1,
+              "sectionType": "bibliography",
+              "title": [
+                {
+                  "type": "text",
+                  "value": "Chapter Sources",
+                  "location": {
+                    "source": "12-synthesis.md",
+                    "start": {
+                      "line": 53,
+                      "column": 4,
+                      "offset": 1419
+                    },
+                    "end": {
+                      "line": 53,
+                      "column": 19,
+                      "offset": 1434
+                    }
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "type": "definitionList",
+                  "entries": [
+                    {
+                      "terms": [
+                        [
+                          {
+                            "type": "text",
+                            "value": "@markbook-source",
+                            "location": {
+                              "source": "12-synthesis.md",
+                              "start": {
+                                "line": 55,
+                                "column": 1,
+                                "offset": 1436
+                              },
+                              "end": {
+                                "line": 55,
+                                "column": 17,
+                                "offset": 1452
+                              }
+                            }
+                          }
+                        ]
+                      ],
+                      "definition": [
+                        {
+                          "type": "text",
+                          "value": "The MarkBook language and its semantic HTMLBook output.",
+                          "location": {
+                            "source": "12-synthesis.md",
+                            "start": {
+                              "line": 56,
+                              "column": 5,
+                              "offset": 1457
+                            },
+                            "end": {
+                              "line": 56,
+                              "column": 60,
+                              "offset": 1512
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "location": {
+                    "source": "12-synthesis.md",
+                    "start": {
+                      "line": 55,
+                      "column": 1,
+                      "offset": 1436
+                    },
+                    "end": {
+                      "line": 56,
+                      "column": 60,
+                      "offset": 1512
+                    }
+                  }
+                }
+              ],
+              "attributes": {
+                "id": "outside-references",
+                "classes": [
+                  "outside"
+                ]
+              },
+              "location": {
+                "source": "12-synthesis.md",
+                "start": {
+                  "line": 52,
+                  "column": 1,
+                  "offset": 1360
+                },
+                "end": {
+                  "line": 56,
+                  "column": 60,
+                  "offset": 1512
+                }
+              }
+            },
+            {
+              "type": "nestedSection",
+              "level": 1,
+              "sectionType": "glossary",
+              "title": [
+                {
+                  "type": "text",
+                  "value": "Chapter Glossary",
+                  "location": {
+                    "source": "12-synthesis.md",
+                    "start": {
+                      "line": 59,
+                      "column": 4,
+                      "offset": 1567
+                    },
+                    "end": {
+                      "line": 59,
+                      "column": 20,
+                      "offset": 1583
+                    }
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "type": "definitionList",
+                  "entries": [
+                    {
+                      "terms": [
+                        [
+                          {
+                            "type": "text",
+                            "value": "Outside section",
+                            "location": {
+                              "source": "12-synthesis.md",
+                              "start": {
+                                "line": 61,
+                                "column": 1,
+                                "offset": 1585
+                              },
+                              "end": {
+                                "line": 61,
+                                "column": 16,
+                                "offset": 1600
+                              }
+                            }
+                          }
+                        ]
+                      ],
+                      "definition": [
+                        {
+                          "type": "text",
+                          "value": "A level-2 section moved to its matching level-1 book section.",
+                          "location": {
+                            "source": "12-synthesis.md",
+                            "start": {
+                              "line": 62,
+                              "column": 5,
+                              "offset": 1605
+                            },
+                            "end": {
+                              "line": 62,
+                              "column": 66,
+                              "offset": 1666
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "location": {
+                    "source": "12-synthesis.md",
+                    "start": {
+                      "line": 61,
+                      "column": 1,
+                      "offset": 1585
+                    },
+                    "end": {
+                      "line": 62,
+                      "column": 66,
+                      "offset": 1666
+                    }
+                  }
+                }
+              ],
+              "attributes": {
+                "id": "outside-glossary",
+                "classes": [
+                  "outside"
+                ]
+              },
+              "location": {
+                "source": "12-synthesis.md",
+                "start": {
+                  "line": 58,
+                  "column": 1,
+                  "offset": 1514
+                },
+                "end": {
+                  "line": 62,
+                  "column": 66,
+                  "offset": 1666
+                }
+              }
+            },
+            {
+              "type": "nestedSection",
+              "level": 1,
+              "sectionType": "index",
+              "title": [
+                {
+                  "type": "text",
+                  "value": "Chapter Index",
+                  "location": {
+                    "source": "12-synthesis.md",
+                    "start": {
+                      "line": 65,
+                      "column": 4,
+                      "offset": 1715
+                    },
+                    "end": {
+                      "line": 65,
+                      "column": 17,
+                      "offset": 1728
+                    }
+                  }
+                }
+              ],
+              "children": [],
+              "attributes": {
+                "id": "outside-index",
+                "classes": [
+                  "outside"
+                ]
+              },
+              "location": {
+                "source": "12-synthesis.md",
+                "start": {
+                  "line": 64,
+                  "column": 1,
+                  "offset": 1668
+                },
+                "end": {
+                  "line": 65,
+                  "column": 17,
+                  "offset": 1728
                 }
               }
             }
@@ -8797,9 +9085,9 @@
               "offset": 0
             },
             "end": {
-              "line": 50,
-              "column": 298,
-              "offset": 1263
+              "line": 65,
+              "column": 17,
+              "offset": 1728
             }
           }
         }
@@ -8812,9 +9100,9 @@
           "offset": 0
         },
         "end": {
-          "line": 50,
-          "column": 298,
-          "offset": 1263
+          "line": 65,
+          "column": 17,
+          "offset": 1728
         }
       }
     },

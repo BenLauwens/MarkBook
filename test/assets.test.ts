@@ -52,11 +52,11 @@ test("rendering documentation matches equation numbering, captions and Roman foo
     assert.match(docs, /Both Roman and Arabic page numbers are centered on the section's opening page/);
 });
 
-test("nested bibliography headings are excluded from section numbering", () => {
+test("level-2 sections with top-level types are excluded from section numbering", () => {
     const docs = read("docs/rendering.md");
     const css = read("examples/book.css");
     const template = read("examples/book.html");
-    assert.match(docs, /A nested bibliography section \(`data-type="bibliography"`\) is not numbered/);
+    assert.match(docs, /A level-2 section using a top-level `data-type` instead of `sect1` is not numbered/);
     assert.match(template, /chapter\.querySelectorAll\(':scope > section\[data-type="sect1"\] > h1'\)/);
     assert.match(css, /section\[data-type="sect1"\] > h1\[data-number\]::before/);
     assert.doesNotMatch(css, /section\[data-type="bibliography"\] > h1\[data-number\]::before/);
@@ -74,13 +74,22 @@ test("page breaks and page assignment apply only to top-level mainmatter section
     assert.match(css, /div\[data-type="part"\] > section\[data-type="chapter"\]/);
 });
 
-test("nested bibliography headings use the level-2 heading size", () => {
+test("nested sections with top-level types are not treated as book chapters", () => {
+    const template = read("examples/book.html");
+    assert.match(template, /querySelectorAll\("section\[data-top-level\]"\)/);
+    assert.match(
+        template,
+        /for \(let section = target\?\.closest\("section"\); section; section = section\.parentElement\?\.closest\("section"\) \?\? null\)/,
+    );
+});
+
+test("level-2 sections with top-level types use level-2 heading size", () => {
     const docs = read("docs/rendering.md");
     const css = read("examples/book.css");
-    assert.match(docs, /A level-2 bibliography heading uses the same font size/);
+    assert.match(docs, /Level-2 sections with a top-level `data-type` use the same heading style/);
     assert.match(
         css,
-        /section\[data-type="sect1"\] > h1,\s*section > section\[data-type="bibliography"\] > h1\s*\{\s*font-size: calc\(1\.3em \+ 0\.3pt\);/,
+        /section\[data-type="sect1"\] > h1,\s*section > section > h1\s*\{\s*font-size: calc\(1\.3em \+ 0\.3pt\);/,
     );
 });
 

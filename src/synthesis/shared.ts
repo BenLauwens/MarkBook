@@ -60,6 +60,15 @@ export function sectionsOfType(ast: unknown, sectionType: string): AnyNode[] {
     return found;
 }
 
+/** Prefers a level-2 target when present, then falls back to the first top-level target. */
+export function firstSynthesisTarget(ast: unknown, sectionType: string): AnyNode | undefined {
+    const sections = sectionsOfType(ast, sectionType);
+    return (
+        sections.find((section) => section.type === "nestedSection" && section.level === 1) ??
+        sections.find((section) => section.type === "section")
+    );
+}
+
 const KEY = /^[\p{L}\p{N}_][\p{L}\p{N}_:.-]*$/u;
 
 /** The key of a bibliography term (`@key` as a single text node), or undefined when the term is invalid. */
@@ -75,16 +84,20 @@ export function locationOf(term: readonly AnyNode[], fallback?: SourceLocation):
     return (term[0]?.location as SourceLocation | undefined) ?? fallback;
 }
 
-/** All valid bibliography keys (with duplicates) in direct definition lists of bibliography sections. */
+/** Unique valid bibliography keys in first-definition order. */
 export function bibliographyKeys(ast: unknown): { key: string }[] {
     const keys: { key: string }[] = [];
+    const seen = new Set<string>();
     for (const section of sectionsOfType(ast, "bibliography")) {
         for (const child of section.children as AnyNode[]) {
             if (child.type !== "definitionList") continue;
             for (const entry of child.entries as { terms: AnyNode[][] }[]) {
                 for (const term of entry.terms) {
                     const key = bibliographyKey(term);
-                    if (key !== undefined) keys.push({ key });
+                    if (key !== undefined && !seen.has(key)) {
+                        seen.add(key);
+                        keys.push({ key });
+                    }
                 }
             }
         }

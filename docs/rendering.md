@@ -93,7 +93,7 @@ Page numbering:
 - The first `chapter`, or the `part` that contains it, restarts the numbering in Arabic numerals from `1`; all later mainmatter (including `appendix`, `bibliography`, `glossary` and `index`) continues in Arabic numerals.
 - The example page marks these sections before pagination (`data-numbering="roman"` and `data-numbering-start`), because Paged.js cannot select by position and continuation fragments of a split section lose their siblings.
 - Backmatter (`acknowledgments`, `afterword`, `conclusion`, `colophon`) is not numbered.
-- Frontmatter and backmatter top-level sections start on a new page. Every top-level mainmatter section (including parts, and chapters inside parts) starts on a new recto page. Nested sections stay in the flow; an article's nested bibliography follows the preceding content without a page break.
+- Frontmatter and backmatter top-level sections start on a new page. Every top-level mainmatter section (including parts, and chapters inside parts) starts on a new recto page. Nested sections stay in the flow; article and book level-2 sections such as bibliography, glossary and index are unnumbered. An article's nested bibliography follows the preceding content without a page break.
 - Blank pages that result from a recto break have no page number and no running text in any margin box.
 - Index terms in the text (`span[data-type="index-term"]`) are set in italics.
 - The first page of a numbered level-1 section starts on a recto page. Both Roman and Arabic page numbers are centered on the section's opening page and use the outside footer corner on subsequent pages (left on verso, right on recto). Blank pages show no number.
@@ -101,8 +101,8 @@ Page numbering:
 Heading numbering:
 
 - Chapters and parts are not numbered.
-- `sect1` receives a generated number (`1. Installation`), restarting at 1 in each chapter. A nested bibliography section (`data-type="bibliography"`) is not numbered. Numbers are never stored in the MarkBook output. The example page template sets a `data-number` attribute on each `sect1` heading at render time and the CSS prints it, because Paged.js turns `counter-reset` into negative increments that break when a chapter is split across pages. The same script prefixes the numbers in the table of contents and sets a `data-running-title` attribute ("1. Installation") that feeds the running footer.
-- A level-2 bibliography heading uses the same font size as other level-2 headings.
+- `sect1` receives a generated number (`1. Installation`), restarting at 1 in each chapter. A level-2 section using a top-level `data-type` instead of `sect1` is not numbered. Numbers are never stored in the MarkBook output. The example page template sets a `data-number` attribute on each `sect1` heading at render time and the CSS prints it, because Paged.js turns `counter-reset` into negative increments that break when a chapter is split across pages. The same script prefixes the numbers in the table of contents and sets a `data-running-title` attribute ("1. Installation") that feeds the running footer.
+- Level-2 sections with a top-level `data-type` use the same heading style as other level-2 headings. In a book, `.outside` moves only the section's block children directly into the matching top-level section; its heading, attributes and inline title constructs are discarded. If no target exists, the heading's plain-text title names the new top-level section. `.outside` sections cannot contain subsections.
 
 ### Asides
 

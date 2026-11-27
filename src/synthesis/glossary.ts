@@ -1,6 +1,6 @@
 import type { DocumentNode } from "../ast/index.js";
 import type { Diagnostic, SourceLocation } from "../types.js";
-import { compareTerms, locationOf, plainText, report, sectionsOfType, walk } from "./shared.js";
+import { compareTerms, firstSynthesisTarget, locationOf, plainText, report, walk } from "./shared.js";
 import type { AnyNode } from "./shared.js";
 
 type Entry = { term: AnyNode[]; definition: AnyNode[]; text: string };
@@ -11,7 +11,7 @@ type Entry = { term: AnyNode[]; definition: AnyNode[]; text: string };
  */
 export function generateGlossary(ast: DocumentNode): Diagnostic[] {
     const diagnostics: Diagnostic[] = [];
-    const [target] = sectionsOfType(ast, "glossary");
+    const target = firstSynthesisTarget(ast, "glossary");
     if (!target) return diagnostics;
     const seen = new Set<string>();
     const entries: Entry[] = [];

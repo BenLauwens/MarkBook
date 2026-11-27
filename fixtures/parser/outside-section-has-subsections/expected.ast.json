@@ -1,0 +1,138 @@
+{
+  "type": "document",
+  "mode": "article",
+  "children": [
+    {
+      "type": "section",
+      "sectionType": "chapter",
+      "title": [
+        {
+          "type": "text",
+          "value": "Chapter",
+          "location": {
+            "source": "source.md",
+            "start": {
+              "line": 1,
+              "column": 3,
+              "offset": 2
+            },
+            "end": {
+              "line": 1,
+              "column": 10,
+              "offset": 9
+            }
+          }
+        }
+      ],
+      "children": [
+        {
+          "type": "nestedSection",
+          "level": 1,
+          "sectionType": "glossary",
+          "title": [
+            {
+              "type": "text",
+              "value": "Glossary",
+              "location": {
+                "source": "source.md",
+                "start": {
+                  "line": 4,
+                  "column": 4,
+                  "offset": 46
+                },
+                "end": {
+                  "line": 4,
+                  "column": 12,
+                  "offset": 54
+                }
+              }
+            }
+          ],
+          "children": [
+            {
+              "type": "nestedSection",
+              "level": 2,
+              "title": [
+                {
+                  "type": "text",
+                  "value": "Terms",
+                  "location": {
+                    "source": "source.md",
+                    "start": {
+                      "line": 6,
+                      "column": 5,
+                      "offset": 60
+                    },
+                    "end": {
+                      "line": 6,
+                      "column": 10,
+                      "offset": 65
+                    }
+                  }
+                }
+              ],
+              "children": [],
+              "location": {
+                "source": "source.md",
+                "start": {
+                  "line": 6,
+                  "column": 1,
+                  "offset": 56
+                },
+                "end": {
+                  "line": 6,
+                  "column": 10,
+                  "offset": 65
+                }
+              }
+            }
+          ],
+          "attributes": {
+            "classes": [
+              "outside"
+            ]
+          },
+          "location": {
+            "source": "source.md",
+            "start": {
+              "line": 3,
+              "column": 1,
+              "offset": 11
+            },
+            "end": {
+              "line": 6,
+              "column": 10,
+              "offset": 65
+            }
+          }
+        }
+      ],
+      "location": {
+        "source": "source.md",
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 6,
+          "column": 10,
+          "offset": 65
+        }
+      }
+    }
+  ],
+  "location": {
+    "source": "source.md",
+    "start": {
+      "line": 1,
+      "column": 1,
+      "offset": 0
+    },
+    "end": {
+      "line": 7,
+      "column": 1,
+      "offset": 66
+    }
+  }
+}

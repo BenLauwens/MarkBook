@@ -63,6 +63,23 @@ test("the example book contains the generated structures", () => {
     }
 });
 
+test("outside synthesis content is placed directly in matching level-1 sections", () => {
+    for (const [type, id] of [
+        ["bibliography", "outside-references"],
+        ["glossary", "outside-glossary"],
+        ["index", "outside-index"],
+    ]) {
+        assert.doesNotMatch(html, new RegExp(` id="${id}"`), `${type} heading attributes are discarded`);
+    }
+    assert.doesNotMatch(
+        html,
+        /<section data-type="(?:bibliography|glossary|index)"[^>]*>\n<h1>Generated Content<\/h1>/,
+    );
+    assert.ok(html.includes('<dt data-type="biblioentry" id="markbook-source">markbook-source</dt>'));
+    assert.ok(html.includes('<dt data-type="glossterm">Outside section</dt>'));
+    assert.ok(html.includes('<li data-type="index-term">Outside sections'));
+});
+
 test("ids are unique and every internal link resolves", () => {
     const ids = [...html.matchAll(/\sid="([^"]*)"/g)].map((m) => m[1] as string);
     assert.equal(new Set(ids).size, ids.length, "duplicate ids");

@@ -5,6 +5,7 @@ import { checkFootnotes } from "./footnotes.js";
 import { generateGlossary } from "./glossary.js";
 import { assignIds } from "./ids.js";
 import { generateIndex } from "./index-generation.js";
+import { placeOutsideSections } from "./outside.js";
 import { report, walk } from "./shared.js";
 import { generateToc } from "./toc.js";
 import { resolveCrossReferences } from "./xref.js";
@@ -40,7 +41,9 @@ export function synthesize(ast: DocumentNode): SynthesisResult {
     }
     const copy = structuredClone(ast);
     if (copy.mode === "fragment") return { document: copy, diagnostics: synthesizeFragment(copy) };
-    const diagnostics = [
+    const diagnostics = [...assignIds(copy)];
+    placeOutsideSections(copy);
+    diagnostics.push(
         ...assignIds(copy),
         ...resolveCrossReferences(copy),
         ...resolveBibliography(copy),
@@ -48,6 +51,6 @@ export function synthesize(ast: DocumentNode): SynthesisResult {
         ...generateIndex(copy),
         ...checkFootnotes(copy),
         ...generateToc(copy),
-    ];
+    );
     return { document: copy, diagnostics };
 }

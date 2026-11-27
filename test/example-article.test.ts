@@ -11,7 +11,7 @@ test("the article example compiles without diagnostics", () => {
     assert.deepEqual(result.diagnostics, []);
 });
 
-test("the article example demonstrates common constructs and an inline bibliography", () => {
+test("the article example demonstrates unnumbered level-2 synthesis sections", () => {
     assert.ok(html.startsWith('<body data-type="article">\n'));
     for (const marker of [
         '<div data-type="abstract">',
@@ -23,8 +23,14 @@ test("the article example demonstrates common constructs and an inline bibliogra
         '<a href="#knuth84" data-type="biblioref">knuth84</a>',
         '<section data-type="bibliography" id="references">',
         '<dl data-type="bibliography">',
+        '<section data-type="glossary" id="glossary">',
+        '<dl data-type="glossary">',
+        '<section data-type="index" id="index">',
+        "<ol>",
+        '<li data-type="index-term">HTMLBook',
     ]) {
         assert.ok(html.includes(marker), marker);
     }
     assert.ok(html.indexOf("</pre>") < html.indexOf('<section data-type="bibliography"'));
+    assert.ok(html.indexOf('<section data-type="glossary"') < html.indexOf('<section data-type="index"'));
 });

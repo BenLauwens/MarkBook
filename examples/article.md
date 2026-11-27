@@ -6,7 +6,7 @@ bibliography.
 :::
 
 Reproducible computation depends on clear notation and stable references. This short example cites [@knuth84] and
-uses inline mathematics such as ``f(x) = x^2``.
+uses inline mathematics such as ``f(x) = x^2``. MarkBook preserves {Reproducibility} and {HTMLBook} as index terms.
 
 ## A Small Model
 
@@ -51,3 +51,12 @@ The notation and conventions used here follow the wider publishing tradition.[^c
 
 @knuth84
 :   Knuth, Donald E. *The TeXbook*. Addison-Wesley, 1984.
+
+{data-type="glossary"}
+## Glossary
+
+Reproducibility
+:   The ability to obtain consistent results from recorded inputs and methods.
+
+{data-type="index"}
+## Index

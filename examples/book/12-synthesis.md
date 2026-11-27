@@ -47,4 +47,19 @@ A footnote definition may hold several blocks.[^fn-rich]
 {#generated}
 ## Generated Sections
 
-The contents, the bibliography, the glossary and the index at the end of the book are produced by synthesis. The index lists {Paged.js}, {Temml} and {HTMLBook}; the glossary defines the main terms and the bibliography lists [@knuth84] and [@lamport94]. See also [#footnotes] and [#tbl-constructs].
+The contents, the bibliography, the glossary and the index at the end of the book are produced by synthesis. The index lists {Paged.js}, {Temml} and {HTMLBook}; the glossary defines the main terms and the bibliography lists [@knuth84] and [@lamport94]. See also [#footnotes] and [#tbl-constructs]. MarkBook also moves {Outside sections} from this chapter into the corresponding book sections.
+
+{#outside-references .outside data-type="bibliography"}
+## Chapter Sources
+
+@markbook-source
+:   The MarkBook language and its semantic HTMLBook output.
+
+{#outside-glossary .outside data-type="glossary"}
+## Chapter Glossary
+
+Outside section
+:   A level-2 section moved to its matching level-1 book section.
+
+{#outside-index .outside data-type="index"}
+## Chapter Index

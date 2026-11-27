@@ -465,7 +465,7 @@ body > section > h1,
     margin-top: 30%;
 }
 section[data-type="sect1"] > h1,
-section > section[data-type="bibliography"] > h1 {
+section > section > h1 {
     font-size: calc(1.3em + 0.3pt);
 }
 section[data-type="sect2"] > h1 {

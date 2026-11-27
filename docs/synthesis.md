@@ -13,11 +13,13 @@ Source Collection
  ── synthesis ──────────────────────────────
  → Book Assembly
  → ID Assignment
+ → Outside Section Placement
+ → ID Assignment for Created Sections
  → Cross-Reference Resolution
  → Bibliography Resolution
  → Glossary Generation
  → Index Generation
- → Footnote Collection
+ → Footnote Validation
  → TOC Generation
  ───────────────────────────────────────────
  → Typography
@@ -27,8 +29,12 @@ Source Collection
 Why this order:
 
 - Book assembly comes first because parts, matter assignment and source order decide where IDs live.
+- IDs are assigned before outside placement so moved block content keeps its IDs. The moved `.outside` heading and all
+    its attributes, including its ID, are discarded. A new level-1 destination receives its ID before references are
+    resolved.
 - IDs come before cross references so that every target exists when it is looked up.
-- Bibliography, glossary, index and footnote steps produce generated nodes that already have IDs (assigned in the ID step or derived from them).
+- Bibliography, glossary and index generation create generated nodes using IDs assigned earlier or derived from
+    authored content. Footnote validation only reports diagnostics and does not create nodes.
 - The TOC comes last among synthesis steps because it lists final sections and parts.
 - Typography runs after structure is final so that it only touches text nodes.
 
@@ -53,6 +59,15 @@ For a fragment ([api.md](./api.md#fragments)) synthesis is limited to what a sin
 
 See [language.md](./language.md#6-identifiers). Explicit IDs are reserved first, then generated IDs are assigned in document order.
 
+## Outside section placement
+
+In a book, a level-2 section with `.outside` and a top-level section type is moved into the first top-level section with
+the same type. The moved heading, its attributes, and its inline title constructs are discarded; only its block
+children are appended to the destination. If none exists, a top-level destination is created at the end of the book
+using the heading's plain-text title. No heading is generated for the moved section or its source chapter. An
+`.outside` section cannot contain nested headings (`OUTSIDE_SECTION_HAS_SUBSECTIONS`). Articles do not relocate
+`.outside` sections.
+
 ## Cross-reference resolution
 
 Every `[#target]` shall match an element ID in the final book. Valid targets: parts, sections, equations, figures, tables, footnotes, bibliography entries, glossary entries and anything else with an ID.
@@ -62,8 +77,7 @@ Missing target: `XREF_NOT_FOUND`. Ambiguous target: `XREF_DUPLICATE_TARGET`.
 ## Bibliography
 
 A bibliography section is declared with `{data-type="bibliography"}` before its heading. This works for a top-level
-section and for a nested section, such as a level-2 bibliography within an article. Entries reuse definition-list
-syntax with an `@key` term.
+section and for a level-2 section in an article or book. Entries reuse definition-list syntax with an `@key` term.
 
 ```markdown
 {data-type="bibliography"}
@@ -80,12 +94,19 @@ syntax with an `@key` term.
 </dl>
 ```
 
-- Each direct definition list of a bibliography section becomes a generated `bibliography` node with one entry per term, in source order. Terms sharing one definition give one entry each.
+- Each direct definition list of each bibliography section becomes a generated `bibliography` node with one entry
+    per term. Terms sharing one definition give one entry each. Entries are sorted by the first author's family name.
+    MarkBook recognizes `Family, Given` and `Given Family` at the start of a plain-text description; when no author
+    name can be inferred, it sorts by the full description. Sorting uses the locale-independent glossary order: NFC,
+    lowercase, Unicode code points, then original text. Entries with the same family name are ordered by full
+    description, then citation key.
 - A term must be a single `@key` where the key matches `[\p{L}\p{N}_][\p{L}\p{N}_:.-]*`; otherwise `BIBLIO_INVALID_KEY` (error) at the term, and the entry stays in a definition list after the bibliography node.
-- Keys are case-sensitive and unique across all bibliography sections (`BIBLIO_DUPLICATE_KEY`, error, at the later term; both entries are kept).
+- Keys are case-sensitive and unique across all bibliography sections. A duplicate produces `BIBLIO_DUPLICATE_KEY`
+    (error) at the later term and is omitted; the first definition is kept. Citations and cross-references in any
+    chapter target the retained entry.
 - A key is an ID: generated IDs never take it and `[#key]` resolves to it.
 - Citations `[@key]` link to the entry (`BIBLIO_REFERENCE_NOT_FOUND`).
-- An empty bibliography produces `BIBLIO_EMPTY` (warning).
+- A bibliography with no entries and no nested bibliography target produces `BIBLIO_EMPTY` (warning).
 - The parser creates no numbering or reference formatting; CSS owns presentation.
 
 ## Glossary
@@ -100,14 +121,19 @@ A glossary section is declared with `{data-type="glossary"}`. Every definition l
 ```
 
 - Entries are sorted in a locale-independent way: the key is the NFC-normalized term lowercased with `toLowerCase()`, compared by Unicode code point; ties are broken by the original code points.
-- For duplicate terms only the first definition is kept (`GLOSSARY_DUPLICATE_TERM`, warning).
+- Terms are compared across the whole book, including all source files. For duplicates only the first definition is
+    kept (`GLOSSARY_DUPLICATE_TERM`, warning); later definitions are omitted.
 - Terms are compared after NFC normalization and case-sensitively; the sort key uses the plain text of the term. Terms sharing one definition give one entry each.
-- All definition lists, in document order, are replaced by one generated `glossary` node placed in the first glossary section, at the position of its first definition list (at its end when it has none). Further glossary sections receive nothing. Duplicates are checked over the whole document and the later one is reported at its term.
+- All definition lists, in document order, are replaced by one generated `glossary` node placed in the first level-2
+    glossary section, at the position of its first definition list (at its end when it has none). If there is no
+    level-2 glossary section, the first level-1 glossary section is used. Further glossary sections receive nothing.
+    Duplicates are checked over the whole document and the later one is reported at its term.
 - Generation happens only when a glossary section exists.
 
 ## Index
 
-Index terms are collected from inline `{term}` markers across the whole book. They are rendered into the section declared with `{data-type="index"}`.
+Index terms are collected from inline `{term}` markers across the whole document. They are rendered into the first
+level-2 section declared with `{data-type="index"}`, or the first level-1 index section if there is no level-2 target.
 
 ```html
 <ol>
@@ -119,7 +145,7 @@ Index terms are collected from inline `{term}` markers across the whole book. Th
 
 - The ID step gives every `{term}` marker an `idx-N` ID in document order (taken names are skipped, no `AUTO_ID_GENERATED`).
 - One entry per distinct term (NFC-normalized, case-sensitive), with one locator per occurrence, wherever inline content occurs.
-- Every index section receives the complete index as its last child.
+- Only the selected index section receives the complete index as its last child.
 - Entries are sorted with the same locale-independent rule as the glossary.
 - Generation happens only when an index section exists; an index section without terms produces `INDEX_EMPTY` (warning).
 - The parser creates locator links only. Page numbers are added by Paged.js.
@@ -140,6 +166,7 @@ This is a statement.<a data-type="footnote" href="#history"></a>
 - A definition without a reference produces `FOOTNOTE_UNUSED` (warning).
 - Labels are unique across the whole book, because they become IDs in one HTML document.
 - Definitions stay where they were authored; the step only reports and never changes the tree. `FOOTNOTE_MISSING_DEFINITION` is reported at each reference, `FOOTNOTE_DUPLICATE_DEFINITION` at the later definition and `FOOTNOTE_UNUSED` at the definition. Labels are case-sensitive.
+- Print pagination dynamically moves each definition next to its first reference and clones it into the page margin; this is template behavior, not MarkBook synthesis (see [rendering.md](./rendering.md#footnotes)).
 - Diagnostic order: duplicate definitions, missing definitions, unused definitions.
 
 ## Table of contents
@@ -163,10 +190,10 @@ A TOC is generated into the section declared with `{data-type="toc"}`.
 | 5                | 5                  | sect4             |
 | 6                | 6                  | sect5             |
 
-All mainmatter sections take part (preface, foreword, introduction, chapter, appendix, bibliography, glossary, index) except the TOC section itself; frontmatter and backmatter sections are not listed. A part is listed when it contains a listed section. `toc-level` is the deepest level listed; an invalid value counts as 2 here (validation reports `TOC_INVALID_LEVEL`). Every TOC section receives its own `toc` node as last child. A TOC without entries produces `TOC_EMPTY` (warning) and no node. Page references are added by Paged.js.
+All mainmatter sections take part (preface, foreword, introduction, chapter, appendix, bibliography, glossary, index) except the TOC section itself; frontmatter and backmatter sections are not listed. A part is listed when it contains a listed section. `toc-level` is the deepest level listed; an invalid value counts as 2 here (validation reports `TOC_INVALID_LEVEL`). Every TOC section with entries receives its own `toc` node as last child. A TOC without entries produces `TOC_EMPTY` (warning) and no node. Page references are added by Paged.js.
 
 ## Preservation rules
 
-- Synthesis never deletes authored content.
+- Synthesis preserves authored content except that `.outside` relocation discards the moved heading, its attributes, and inline title constructs while appending its block children to the destination.
 - Generated nodes are marked as generated in the AST.
-- Synthesis never reorders authored content, except sorted glossary and index entries.
+- Synthesis does not reorder authored content except for `.outside` relocation and sorted glossary and index entries.

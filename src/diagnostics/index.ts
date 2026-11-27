@@ -12,6 +12,7 @@ export const diagnosticCatalog: Readonly<Record<string, Severity>> = {
     SECTION_MULTIPLE_H1: "error",
     SECTION_LEVEL_SKIP: "error",
     SECTION_INVALID_TYPE: "error",
+    OUTSIDE_SECTION_HAS_SUBSECTIONS: "error",
     ATTRIBUTE_ORPHANED: "error",
     ATTRIBUTE_ON_RAW_HTML: "error",
     ATTRIBUTE_MULTIPLE_BLOCKS: "error",

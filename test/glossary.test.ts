@@ -147,15 +147,32 @@ test("with a glossary section the terms of all sections move into it, sorted", (
     );
 });
 
-test("duplicates across sections keep the first and bibliography lists are not glossary terms", () => {
+test("the first level-2 glossary target takes precedence over top-level targets", () => {
+    const { document, diagnostics } = run(
+        "# Chapter\n\nTerm\n:   Meaning.\n",
+        `{data-type="glossary"}\n# Glossary\n`,
+        '# Another Chapter\n\n{data-type="glossary"}\n## Another Glossary\n',
+    );
+    assert.deepEqual(diagnostics, []);
+    assert.deepEqual(children(document, 0), []);
+    const nested = children(document, 2)[0];
+    assert.equal(nested.type, "nestedSection");
+    assert.deepEqual(
+        nested.children[0].entries.map((entry: { term: never }) => text(entry.term)),
+        ["Term"],
+    );
+    assert.deepEqual(children(document, 1), []);
+});
+
+test("duplicates across files keep the first and bibliography lists are not glossary terms", () => {
     const { document, diagnostics } = run(
         `# Chapter\n\na\n:   first\n`,
         `${GLOSS}a\n:   second\n`,
         '{data-type="bibliography"}\n# Refs\n\n@k\n:   Entry.\n',
     );
     assert.deepEqual(
-        diagnostics.map((d) => d.code),
-        ["GLOSSARY_DUPLICATE_TERM"],
+        diagnostics.map((d) => [d.code, d.location?.source]),
+        [["GLOSSARY_DUPLICATE_TERM", "s2.md"]],
     );
     assert.equal(children(document, 2)[0].type, "definitionList");
     const [entry] = children(document, 1)[0].entries;

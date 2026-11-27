@@ -9,9 +9,8 @@ import { assignIds } from "../src/synthesis/ids.js";
 import { generateIndex } from "../src/synthesis/index-generation.js";
 
 // Step 8b: index generation (docs/synthesis.md "Index"). In place, after glossary generation and after ID
-// assignment (which gave every `{term}` marker its `idx-N` ID). Every section typed `index` receives, as its last
-// child, a generated `index` node: one entry per distinct term (NFC, case-sensitive) with the IDs of its markers in
-// document order as locators, sorted like the glossary. No terms: INDEX_EMPTY (warning) and no node.
+// assignment (which gave every `{term}` marker its `idx-N` ID). The first level-2 index target, or the first
+// top-level target when none exists, receives one generated `index` node with distinct terms and their locators.
 
 const INDEX = '{data-type="index"}\n# Index\n';
 
@@ -117,10 +116,32 @@ test("without an index section nothing is generated and nothing is reported", ()
     );
 });
 
-test("every index section receives the complete index", () => {
+test("the first level-2 index section receives the complete index", () => {
     const { document } = run("# C\n\n{a}\n", INDEX, INDEX);
     assert.deepEqual(entriesOf(document, 1), [{ term: "a", locators: ["idx-1"] }]);
-    assert.deepEqual(entriesOf(document, 2), [{ term: "a", locators: ["idx-1"] }]);
+    assert.deepEqual(
+        children(document, 2).map((node: { type: string }) => node.type),
+        [],
+    );
+});
+
+test("a level-2 index target takes precedence over a top-level index target", () => {
+    const { document } = run(
+        '# Chapter\n\n{data-type="index"}\n## Chapter Index\n',
+        INDEX,
+        '# Another Chapter\n\n{data-type="index"}\n## Another Index\n',
+        "# Terms {a}\n",
+    );
+    const firstTarget = children(document, 0)[0];
+    assert.deepEqual(firstTarget.children.at(-1).entries, [{ term: "a", locators: ["idx-1"] }]);
+    assert.deepEqual(
+        children(document, 1).map((node: { type: string }) => node.type),
+        [],
+    );
+    assert.deepEqual(
+        children(document, 2)[0].children.map((node: { type: string }) => node.type),
+        [],
+    );
 });
 
 test("the markers keep their IDs and the text of the document is not changed", () => {

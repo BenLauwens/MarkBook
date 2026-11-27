@@ -38,7 +38,7 @@ export interface ParseResult {
 /** Containers nest at most this deep; deeper content is kept as a paragraph. */
 const MAX_DEPTH = 64;
 
-const topLevelTypes = new Set([
+export const TOP_LEVEL_SECTION_TYPES: ReadonlySet<string> = new Set([
     "halftitlepage",
     "titlepage",
     "copyright-page",
@@ -59,6 +59,24 @@ const topLevelTypes = new Set([
     "conclusion",
     "colophon",
 ]);
+
+function nestedSectionType(context: Context, item: HeadingItem): string | undefined {
+    const sectionType = takeNamed(item.attributes, "data-type");
+    if (sectionType !== "chapter") return sectionType;
+    const range = item.attributeRange ?? { start: item.start, end: item.end };
+    report(context, "SECTION_INVALID_TYPE", range, 'Section type "chapter" is only valid on a level-1 heading');
+    return undefined;
+}
+
+function reportOutsideSubsection(context: Context, parent: Open, item: HeadingItem): void {
+    if (parent.node.type !== "nestedSection" || !parent.node.attributes?.classes?.includes("outside")) return;
+    report(
+        context,
+        "OUTSIDE_SECTION_HAS_SUBSECTIONS",
+        { start: item.start, end: item.end },
+        "A section with .outside cannot contain subsections",
+    );
+}
 
 export function spanText(span: InlineSpan): string {
     return span.parts.map((part) => span.source.content.slice(part.start, part.end)).join("\n");
@@ -939,7 +957,7 @@ function openTopSection(context: Context, first: HeadingItem): { open: Open; par
     const range = first.attributeRange ?? { start: first.start, end: first.end };
     const rawType = takeNamed(attributes, "data-type");
     const sectionType = rawType ?? "chapter";
-    if (!topLevelTypes.has(sectionType)) {
+    if (!TOP_LEVEL_SECTION_TYPES.has(sectionType)) {
         report(context, "SECTION_INVALID_TYPE", range, `Unknown section type "${sectionType}"`);
     }
     const toc = attributes.named?.["toc-level"];
@@ -1020,14 +1038,15 @@ function parseSource(source: Source, parseInline: InlineParser, diagnostics: Dia
         while (stack.length > 1 && (stack[stack.length - 1] as Open).level >= nested) {
             finish(stack.pop() as Open);
         }
+        const parent = stack[stack.length - 1] as Open;
+        reportOutsideSubsection(context, parent, item);
         const node = make<NestedSectionNode>(
             context,
             "nestedSection",
-            { level: nested, sectionType: takeNamed(item.attributes, "data-type"), title: item.title, children: [] },
+            { level: nested, sectionType: nestedSectionType(context, item), title: item.title, children: [] },
             item.attributes,
             undefined,
         );
-        const parent = stack[stack.length - 1] as Open;
         parent.node.children.push(node);
         const start = item.attributeRange?.start ?? item.start;
         stack.push({ node, level: nested, start, end: item.end });
@@ -1099,14 +1118,16 @@ function parseFragment(source: Source, parseInline: InlineParser, diagnostics: D
         while (stack.length > 1 && (stack[stack.length - 1] as Open).level >= nested) {
             finish(stack.pop() as Open);
         }
+        const parent = stack[stack.length - 1] as Open;
+        reportOutsideSubsection(context, parent, item);
         const node = make<NestedSectionNode>(
             context,
             "nestedSection",
-            { level: nested, sectionType: takeNamed(item.attributes, "data-type"), title: item.title, children: [] },
+            { level: nested, sectionType: nestedSectionType(context, item), title: item.title, children: [] },
             item.attributes,
             undefined,
         );
-        (stack[stack.length - 1] as Open).node.children.push(node);
+        parent.node.children.push(node);
         stack.push({ node, level: nested, start: item.attributeRange?.start ?? item.start, end: item.end });
         touch(item.end);
     }

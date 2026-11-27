@@ -62,9 +62,43 @@ Headings of level 2 to 6 create `sect1` to `sect5`. Levels shall not be skipped 
 | `#####`  | `<section data-type="sect4">` |
 | `######` | `<section data-type="sect5">` |
 
-A `data-type` attribute on a nested section overrides its default `sectN` type. For example, use
-`{data-type="bibliography"}` immediately before a level-2 References heading to generate a bibliography within an
-article.
+A `data-type` attribute on a nested section overrides its default `sectN` type. A level-2 heading may use any
+top-level section type in the table above except `chapter`, which is reserved for level-1 sections. This makes the
+same section types available in articles and within book chapters; these level-2 sections are not numbered.
+Synthesis such as bibliography, glossary and index generation works in the selected level-2 section. For example:
+
+```markdown
+{data-type="bibliography"}
+## References
+
+@knuth84
+:   Knuth, Donald E. The TeXbook. Addison-Wesley, 1984.
+```
+
+In an article, the level-2 section stays in the article. In a book, it stays in its source chapter by default.
+
+### Outside sections in books
+
+Add `.outside` to a level-2 heading to place that section outside its source chapter in a book:
+
+```markdown
+{data-type="glossary" .outside}
+## Glossary
+
+HTMLBook
+:   Semantic HTML vocabulary.
+```
+
+The level-2 section's block children are removed from the source chapter and appended directly to the first level-1
+section with the same `data-type`; no heading is generated for the moved section or its source chapter. The moved
+heading, all of its attributes (including its ID), and its inline title constructs are discarded. If no matching
+level-1 section exists, MarkBook creates one at the end of the book, using the heading's plain-text title. An `.outside`
+section shall not contain nested headings (`OUTSIDE_SECTION_HAS_SUBSECTIONS`). A nested section cannot use
+`data-type="chapter"`. In an article, `.outside` does not move the section.
+
+For glossary and index synthesis, the first level-2 target in document order receives the generated content. If no
+level-2 target exists, the first matching level-1 section is used. Bibliography synthesis continues to process each
+bibliography section independently.
 
 ## Parts
 

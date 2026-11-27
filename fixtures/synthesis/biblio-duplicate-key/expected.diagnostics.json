@@ -2,7 +2,7 @@
   {
     "severity": "error",
     "code": "BIBLIO_DUPLICATE_KEY",
-    "message": "The bibliography key \"a\" is defined more than once",
+    "message": "The bibliography key \"a\" is defined more than once; the first definition is kept",
     "location": {
       "source": "source.md",
       "start": {

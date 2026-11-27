@@ -183,6 +183,24 @@ test("data-type overrides the semantic type of a nested section", () => {
     assert.equal(nested.attributes, undefined);
 });
 
+test("chapter is not a valid data-type on a nested section", () => {
+    const result = parse('# Chapter\n\n{data-type="chapter"}\n## Subsection\n');
+    assert.deepEqual(
+        result.diagnostics.map((diagnostic) => diagnostic.code),
+        ["SECTION_INVALID_TYPE"],
+    );
+    const nested = (result.document.children[0] as unknown as Node).children?.[0] as Node;
+    assert.equal(nested.sectionType, undefined);
+});
+
+test("outside sections cannot contain subsections", () => {
+    const result = parse('# Chapter\n\n{data-type="glossary" .outside}\n## Glossary\n\n### Terms\n');
+    assert.deepEqual(
+        result.diagnostics.map((diagnostic) => [diagnostic.code, diagnostic.location?.start.line]),
+        [["OUTSIDE_SECTION_HAS_SUBSECTIONS", 6]],
+    );
+});
+
 test("a skipped heading level is reported and the section is still created", () => {
     const result = parse("# Introduction\n\n#### Invalid\n\ntext\n\n## Installation\n");
     assert.deepEqual(

@@ -29,6 +29,10 @@ This file is the single catalog. The implementation shall define the codes in on
 | `SECTION_MULTIPLE_H1`  | error    |
 | `SECTION_LEVEL_SKIP`   | error    |
 | `SECTION_INVALID_TYPE` | error    |
+| `OUTSIDE_SECTION_HAS_SUBSECTIONS` | error |
+
+`SECTION_INVALID_TYPE` includes using `data-type="chapter"` on a nested section; `chapter` is reserved for level-1 sections.
+`OUTSIDE_SECTION_HAS_SUBSECTIONS` is reported at a nested heading inside a section marked `.outside`.
 
 ## Attributes and identifiers
 

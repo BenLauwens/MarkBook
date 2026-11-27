@@ -1,12 +1,12 @@
 # Examples
 
-`article.md` is a single-source article demonstrating common MarkBook features, including a level-2 bibliography that stays inline after the article content.
+`article.md` is a single-source article demonstrating common MarkBook features, including unnumbered level-2 bibliography, glossary and index sections.
 
-`book/` is a complete book that uses every construct of the MarkBook language. The sources are ordered by file name; each one is a top-level section. It compiles without diagnostics and is the input of the conformance fixture that covers the whole language.
+`book/` is a complete book that uses every construct of the MarkBook language. The sources are ordered by file name; each one is a top-level section. It demonstrates `.outside` bibliography, glossary and index content moved directly into their matching level-1 sections, without source-chapter headings. It compiles without diagnostics and is the input of the conformance fixture that covers the whole language.
 
 | Path             | Purpose                                                                          |
 | ---------------- | -------------------------------------------------------------------------------- |
-| `article.md`     | Single-source article with an inline bibliography.                              |
+| `article.md`     | Single-source article with level-2 bibliography, glossary and index sections.   |
 | `book/*.md`      | Source files: front-, main- and backmatter, two parts, a bibliography, a glossary and an index. |
 | `images/`        | SVG images used by the book.                                                     |
 | `book.css`       | Example Paged.js stylesheet.                                                     |

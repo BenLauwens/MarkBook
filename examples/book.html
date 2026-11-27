@@ -193,7 +193,7 @@
         class HeadingLines extends window.Paged.Handler {
             onOverflow(overflow, rendered, bounds) {
                 if (!overflow) return;
-                for (const heading of [...rendered.querySelectorAll('section[data-type^="sect"] > h1, section[data-type="bibliography"] > h1')].reverse()) {
+                for (const heading of [...rendered.querySelectorAll('section[data-type^="sect"] > h1, section > section:not([data-type^="sect"]) > h1')].reverse()) {
                     if (overflow.comparePoint(heading, 0) !== -1) continue;
                     const walker = document.createTreeWalker(heading.parentElement, NodeFilter.SHOW_TEXT);
                     const lines = [];
@@ -327,7 +327,7 @@
             highlightListings(template.content);
             placeFootnotes(template.content);
             markNumbering(template.content);
-            for (const chapter of template.content.querySelectorAll("section:not([data-type^='sect'])")) {
+            for (const chapter of template.content.querySelectorAll("section[data-top-level]")) {
                 const title = chapter.querySelector(":scope > h1");
                 if (title) title.setAttribute("data-chapter-title", title.textContent);
                 let n = 0;
@@ -371,7 +371,11 @@
                 const target = template.content.querySelector(`[id="${CSS.escape(a.getAttribute("href").slice(1))}"]`);
                 if (target?.closest('[data-numbering="roman"]')) a.setAttribute("data-roman", "");
                 const type = target?.getAttribute("data-type") ?? "";
-                const level = type === "part" ? 0 : /^sect\d$/.test(type) ? Number(type.slice(4)) + 1 : 1;
+                let level = 0;
+                for (let section = target?.closest("section"); section; section = section.parentElement?.closest("section") ?? null) {
+                    level++;
+                }
+                if (type !== "part" && level === 0) level = 1;
                 a.setAttribute("data-level", String(level));
             }
             const { math, pagination } = await renderBook({
