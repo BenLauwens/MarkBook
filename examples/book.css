@@ -874,7 +874,7 @@ a {
 div[data-type="footnote"] {
     display: none;
     font-size: 8pt;
-    text-align: left;
+    text-align: justify;
 }
 div[data-type="footnote"][data-number]::before {
     content: attr(data-number) ". ";
@@ -895,6 +895,10 @@ div[data-type="footnote"] > p:first-child {
 
 dl[data-type="bibliography"] dt {
     font-weight: 400;
+    break-after: avoid;
+}
+dl[data-type="bibliography"] dd {
+    break-inside: avoid;
 }
 dl[data-type="bibliography"] dt::before {
     content: "[";

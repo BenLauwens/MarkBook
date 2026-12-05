@@ -236,6 +236,18 @@ test("margin clones preserve admonition layout and reveal hidden figures and foo
     assert.match(template, /header\.append\(title\);/);
 });
 
+test("printed footnotes use justified text", () => {
+    const css = read("examples/book.css");
+    assert.match(css, /div\[data-type="footnote"\]\s*\{[^}]*text-align:\s*justify;/);
+});
+
+test("print bibliography entries stay together but the list can break between entries", () => {
+    const css = read("examples/book.css");
+    assert.match(css, /dl\[data-type="bibliography"\] dt\s*\{[^}]*break-after:\s*avoid;/);
+    assert.match(css, /dl\[data-type="bibliography"\] dd\s*\{[^}]*break-inside:\s*avoid;/);
+    assert.doesNotMatch(css, /dl\[data-type="bibliography"\]\s*\{[^}]*break-inside:\s*avoid;/);
+});
+
 test("inline figures and tables stay in the text, even with wide", () => {
     const css = read("examples/book.css");
     const template = read("examples/book.html");

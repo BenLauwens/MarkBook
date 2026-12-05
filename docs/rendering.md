@@ -130,9 +130,13 @@ Tables with `wide` or `inline` can split between rows, using the remaining space
 
 The parser emits links; Paged.js adds the page references (`Introduction ........ 5`, `HTMLBook ........ 12, 24, 37`). The look is defined entirely in CSS. Paged.js does not support `leader()`, so the example draws the dotted leader with a flex layout and a bordered `::before`, and the page number with `target-counter()` in `::after`.
 
+### Bibliography
+
+The print stylesheet keeps each bibliography key with its description and avoids breaking within the description. A bibliography can break between entries; an entry taller than a page cannot be kept together.
+
 ### Footnotes
 
-The example renders footnotes in the outer margin, like asides. Footnote numbers are assigned by definition identity, in first-reference order, restarting per chapter (top-level section). Repeated references reuse the same number, even across sections; the first reference determines the owning section. Definitions may be authored in a different order. IDs are matched as strings, not CSS selectors, so punctuation, Unicode and numeric-leading labels work; explicit definition IDs are respected by reference links.
+The example renders footnotes in the outer margin, like asides, with justified text. Footnote numbers are assigned by definition identity, in first-reference order, restarting per chapter (top-level section). Repeated references reuse the same number, even across sections; the first reference determines the owning section. Definitions may be authored in a different order. IDs are matched as strings, not CSS selectors, so punctuation, Unicode and numeric-leading labels work; explicit definition IDs are respected by reference links.
 
 The page template replaces each footnote link with a superscript call (`.footnote-call`). Only the first call moves the definition next to it, hidden in the text; later calls do not move or duplicate it. After each page is laid out, the definition is cloned into the outer margin as `N. text` and stacked with the page's asides. The body is moved into a `<template>` and `template.content` is the render root; otherwise Paged.js re-parses the HTML and ejects the note from its paragraph. JSCells browser mode uses the same identity-based numbering helper without moving definitions.
 
