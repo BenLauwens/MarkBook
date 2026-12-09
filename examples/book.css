@@ -77,11 +77,11 @@
         font-size: 9pt;
     }
 }
-aside:not(.inline) {
+aside:not(.inline):not(.wide) {
     position: running(aside);
     text-align: left;
 }
-aside.inline {
+aside:is(.inline, .wide) {
     margin: 0.8em 0;
 }
 
@@ -728,16 +728,15 @@ aside[data-type]:not([data-type="abstract"]):not([data-type="equation"]):not([da
 aside[data-type]:not([data-type="abstract"]):not([data-type="equation"]):not([data-type="footnote"]):not([data-type="part"]) > :last-child:not(.admonition-heading) {
     margin-bottom: 0.4em;
 }
-aside:not(.inline),
-aside[data-type]:not(.inline) {
+aside {
     font-size: 8pt;
 }
 
-/* A wide figure also uses the outer margin, up to 0.5cm from the page edge */
-.pagedjs_right_page figure.wide:not(.inline) {
+/* Wide figures and asides also use the outer margin, up to 0.5cm from the page edge */
+.pagedjs_right_page :is(figure, aside).wide:not(.inline) {
     margin-right: -7cm;
 }
-.pagedjs_left_page figure.wide:not(.inline) {
+.pagedjs_left_page :is(figure, aside).wide:not(.inline) {
     margin-left: -7cm;
 }
 /* Only figures and tables without wide or inline move from the text into the outer margin. */

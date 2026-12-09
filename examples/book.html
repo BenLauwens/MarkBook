@@ -220,7 +220,7 @@
         window.Paged.registerHandlers(HeadingLines);
         // A running element holds a single aside and stays in the margin box of every later page. The handler fills the box
         // itself: it stacks the asides and footnotes defined on the page in document order, pushes those that no longer fit to
-        // the next page, and moves the stack into the free space beside a wide figure. Figures and tables without wide or inline are shown here too.
+        // the next page, and moves the stack into the free space beside wide figures and asides. Figures and tables without wide or inline are shown here too.
         class AsidePerPage extends window.Paged.Handler {
             carried = [];
             async afterRendered(pages, chunker) {
@@ -249,7 +249,7 @@
                     for (const box of pageElement.querySelectorAll(".pagedjs_margin-left-middle .pagedjs_margin-content, .pagedjs_margin-right-middle .pagedjs_margin-content")) box.replaceChildren();
                     return;
                 }
-                const items = [...this.carried, ...pageElement.querySelectorAll('.pagedjs_page_content aside:not(.inline), .pagedjs_page_content div[data-type="footnote"], .pagedjs_page_content figure:not(.wide):not(.inline):not(aside figure)')];
+                const items = [...this.carried, ...pageElement.querySelectorAll('.pagedjs_page_content aside:not(.inline):not(.wide), .pagedjs_page_content div[data-type="footnote"], .pagedjs_page_content figure:not(.wide):not(.inline):not(aside figure)')];
                 this.carried = [];
                 const area = pageElement.querySelector(".pagedjs_page_content").getBoundingClientRect();
                 const boxes = [...pageElement.querySelectorAll(".pagedjs_margin-left-middle .pagedjs_margin-content, .pagedjs_margin-right-middle .pagedjs_margin-content")];
@@ -282,8 +282,8 @@
                 // Both outer margin boxes exist on every page, but only the wide one is visible: measure and fill that one.
                 const main = boxes.reduce((best, box) => (!best || box.clientWidth > best.clientWidth ? box : best), null);
                 for (const box of boxes) if (box !== main) box.replaceChildren();
-                // Free vertical space beside the wide figures: the stack must fit in one of these gaps.
-                const wide = [...pageElement.querySelectorAll(".pagedjs_page_content figure.wide:not(.inline)")].map((f) => f.getBoundingClientRect()).sort((p, q) => p.top - q.top);
+                // Free vertical space beside wide figures and asides: the stack must fit in one of these gaps.
+                const wide = [...pageElement.querySelectorAll(".pagedjs_page_content :is(figure, aside).wide:not(.inline)")].map((f) => f.getBoundingClientRect()).sort((p, q) => p.top - q.top);
                 const gaps = [];
                 let cursor = area.top;
                 for (const figure of wide) {
@@ -294,7 +294,7 @@
                 const capacity = Math.max(...gaps.map((gap) => gap.bottom - gap.top), 0);
                 let shown = items;
                 if (main) {
-                    // An item that cannot fit beside a wide figure waits for the next page, along with every later item.
+                    // An item that cannot fit beside a wide block waits for the next page, along with every later item.
                     shown = [];
                     for (const item of items) {
                         fill(main, [...shown, item]);

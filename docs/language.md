@@ -183,7 +183,7 @@ An environment opens with `::: kind "Title"` (the kind is a lowercase identifier
 </aside>
 ```
 
-The kind (`note` above) is a lowercase identifier other than a reserved HTMLBook structural name (below). MarkBook declares no standard admonition types. The kind becomes the `data-type` value, and the quoted title, if present, is rendered as an `<h5>`. An admonition is side material and is always an `<aside>`; an environment is the `<div>` counterpart. A stylesheet decides the placement: the example book sets admonitions in the outer margin in print, and the class `inline` (`{.inline}` before the block, emitted as written) keeps one in the text column. Apart from `wide` on figures and tables, `inline` is the only class with a meaning to the example stylesheet; MarkBook itself never adds classes to admonitions or environments.
+The kind (`note` above) is a lowercase identifier other than a reserved HTMLBook structural name (below). MarkBook declares no standard admonition types. The kind becomes the `data-type` value, and the quoted title, if present, is rendered as an `<h5>`. An admonition is side material and is always an `<aside>`; an environment is the `<div>` counterpart. A stylesheet decides the placement: the example book sets admonitions in the outer margin in print. The class `inline` (`{.inline}` before the block, emitted as written) keeps one in the text column, while `wide` extends it into the outer margin. When both are present, `inline` takes precedence. MarkBook itself never adds classes to admonitions or environments.
 
 Both environments and admonitions reject these reserved kinds:
 

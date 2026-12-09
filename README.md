@@ -49,7 +49,7 @@ Highlights (full reference in [docs/language.md](./docs/language.md)):
 | Section types    | `{data-type="appendix"}` before a top-level heading; top-level types also work on level-2 headings |
 | Parts            | `{part="Part I"}` before a chapter                      |
 | Attributes       | `{#id .class name="value"}` on the line before a block  |
-| Admonitions      | `!!! kind "Title"` (any kind; always an `<aside>`, `{.inline}` keeps it in the text in print) |
+| Admonitions      | `!!! kind "Title"` (any kind; `<aside>`; `{.inline}` or `{.wide}` controls print placement) |
 | Environments     | `::: kind "Title"` … `:::` (unindented; always a `<div>`) |
 | Definition lists | `Term` / `:   Definition` (also used for glossary and bibliography) |
 | Math             | `` ``E = mc^2`` `` inline, ` ```math ` blocks           |

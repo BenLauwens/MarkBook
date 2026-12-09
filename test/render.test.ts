@@ -174,11 +174,15 @@ test("an admonition with and without a title", () => {
     );
 });
 
-test("an admonition is always an aside; the class inline is its only modifier", () => {
+test("an admonition is always an aside and preserves layout classes", () => {
     assert.equal(inner("!!! sidebar\n\n    Side."), '<aside data-type="sidebar">\n<p>Side.</p>\n</aside>\n');
     assert.equal(
         inner('{.inline}\n!!! tip "Hint"\n\n    Text.'),
         '<aside data-type="tip" class="inline">\n<h5>Hint</h5>\n<p>Text.</p>\n</aside>\n',
+    );
+    assert.equal(
+        inner("{.wide .inline}\n!!! note\n\n    Text."),
+        '<aside data-type="note" class="wide inline">\n<p>Text.</p>\n</aside>\n',
     );
 });
 

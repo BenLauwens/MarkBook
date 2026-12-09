@@ -253,10 +253,24 @@ test("inline figures and tables stay in the text, even with wide", () => {
     const template = read("examples/book.html");
     assert.match(css, /figure:not\(\.wide\):not\(\.inline\):not\(aside figure\)\s*\{\s*display: none;/);
     for (const side of ["left", "right"]) {
-        assert.ok(css.includes(`.pagedjs_${side}_page figure.wide:not(.inline) {`));
+        assert.ok(css.includes(`.pagedjs_${side}_page :is(figure, aside).wide:not(.inline) {`));
     }
     assert.ok(template.includes(".pagedjs_page_content figure:not(.wide):not(.inline):not(aside figure)"));
-    assert.ok(template.includes('.pagedjs_page_content figure.wide:not(.inline)"'));
+    assert.ok(template.includes('.pagedjs_page_content :is(figure, aside).wide:not(.inline)"'));
+});
+
+test("wide admonitions stay in flow and reserve outer-margin space; inline takes precedence", () => {
+    const css = read("examples/book.css");
+    const template = read("examples/book.html");
+    assert.match(css, /aside:not\(\.inline\):not\(\.wide\)\s*\{\s*position: running\(aside\);/);
+    assert.match(css, /aside:is\(\.inline, \.wide\)\s*\{\s*margin: 0\.8em 0;/);
+    assert.ok(template.includes(".pagedjs_page_content aside:not(.inline):not(.wide)"));
+    assert.ok(template.includes(".pagedjs_page_content :is(figure, aside).wide:not(.inline)"));
+});
+
+test("admonitions use the same print font size in every placement", () => {
+    const css = read("examples/book.css");
+    assert.match(css, /aside\s*\{\s*font-size: 8pt;\s*\}/);
 });
 
 test("flow tables paginate between rows while their headers and captions stay with following content", () => {
