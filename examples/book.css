@@ -186,6 +186,7 @@ aside:is(.inline, .wide) {
 /* The page script marks mainmatter that precedes the first chapter or part with data-numbering="roman"
    and the sections that (re)start the page counter with data-numbering-start. */
 section[data-top-level][data-type="chapter"],
+section[data-top-level][data-type="slides"],
 section[data-top-level][data-type="preface"],
 section[data-top-level][data-type="foreword"],
 section[data-top-level][data-type="introduction"],
@@ -222,6 +223,7 @@ section[data-numbering="roman"] {
 }
 [data-top-level][data-type="part"],
 section[data-top-level][data-type="chapter"],
+section[data-top-level][data-type="slides"],
 section[data-top-level][data-type="appendix"],
 section[data-top-level][data-type="bibliography"],
 section[data-top-level][data-type="glossary"],
@@ -338,6 +340,9 @@ pre {
     /* The parent is already 1pt smaller; subtract the remainder after scaling. */
     font-size: calc(0.88em - 0.12pt);
 }
+svg [data-print-monospace-family] {
+    font-family: "JuliaMono", monospace !important;
+}
 pre[data-type="program-listing"] {
     margin: 0.8em 0;
     padding: 0.7em 0.9em;
@@ -349,6 +354,9 @@ pre[data-type="program-listing"] {
     line-height: 1.25;
     white-space: pre-wrap;
     break-inside: avoid;
+}
+:is(div, aside)[data-type]:not([data-type="equation"]):not([data-type="footnote"]):not([data-type="part"]):not([data-type="abstract"]) pre[data-type="program-listing"] {
+    border-left-width: 1px;
 }
 .hljs-keyword,
 .hljs-built_in,
@@ -465,10 +473,12 @@ body > section > h1,
     margin-top: 30%;
 }
 section[data-type="sect1"] > h1,
+section[data-type="slide"][data-level="2"] > h1,
 section > section > h1 {
     font-size: calc(1.3em + 0.3pt);
 }
-section[data-type="sect2"] > h1 {
+section[data-type="sect2"] > h1,
+section[data-type="slide"][data-level="3"] > h1 {
     font-size: calc(1.15em + 0.15pt);
 }
 section[data-type="sect3"] > h1,
@@ -490,7 +500,8 @@ section[data-type="sect5"] > h1 {
 
 /* Only sect1 headings are numbered; the script sets data-number because Paged.js counters break across split sections */
 
-section[data-type="sect1"] > h1[data-number]::before {
+section[data-type="sect1"] > h1[data-number]::before,
+section[data-type="slide"][data-level="2"] > h1[data-number]::before {
     content: attr(data-number) ". ";
 }
 
@@ -499,7 +510,8 @@ section[data-type="sect1"] > h1[data-number]::before {
 h1[data-chapter-title] {
     string-set: top-title attr(data-chapter-title);
 }
-section[data-type="sect1"] > h1 {
+section[data-type="sect1"] > h1,
+section[data-type="slide"][data-level="2"] > h1 {
     string-set: sect-title attr(data-running-title);
 }
 
@@ -872,15 +884,21 @@ a {
 /* A footnote stays hidden in the text; the page script shows a copy in the outer margin, stacked with the asides */
 div[data-type="footnote"] {
     display: none;
+    position: relative;
+    padding-left: 1em;
     font-size: 8pt;
     text-align: justify;
 }
 div[data-type="footnote"][data-number]::before {
-    content: attr(data-number) ". ";
-    font-weight: bold;
-}
-div[data-type="footnote"] > p:first-child {
-    display: inline;
+    content: attr(data-number);
+    position: absolute;
+    top: 0.1em;
+    left: 0;
+    width: 1em;
+    font-size: 0.7em;
+    font-weight: normal;
+    line-height: 1;
+    text-align: right;
 }
 .footnote-call::after {
     content: attr(data-number);
@@ -959,9 +977,11 @@ nav[data-type="toc"] a[data-level="0"] {
     margin-top: 0.6em;
 }
 nav[data-type="toc"] a[data-level="1"] {
+    font-size: 1.1em;
     margin-top: 0.3em;
 }
 nav[data-type="toc"] a[data-level="2"] {
+    font-size: 1em;
     margin-left: 1.2em;
 }
 nav[data-type="toc"] a[data-level="3"] {
@@ -971,11 +991,10 @@ nav[data-type="toc"] a[data-level="4"],
 nav[data-type="toc"] a[data-level="5"] {
     margin-left: 3.6em;
 }
-nav[data-type="toc"] a[data-level="2"],
 nav[data-type="toc"] a[data-level="3"],
 nav[data-type="toc"] a[data-level="4"],
 nav[data-type="toc"] a[data-level="5"] {
-    font-size: calc(0.9em - 0.1pt);
+    font-size: 0.9em;
 }
 nav[data-type="toc"] a:not([data-level="1"])::before {
     border-bottom: none;

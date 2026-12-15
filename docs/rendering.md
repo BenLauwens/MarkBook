@@ -72,11 +72,17 @@ The example uses font stacks with fallbacks, so output remains readable if a fon
 
 Printed admonitions use 8pt text in the margin, inline and wide layouts. They have one full-width tinted header inside the border. The kind label and optional title flow inline: the first line starts with the kind followed by the title, and continuation lines start at the header's left text edge, underneath the kind rather than in a separate title column. Long titles and unbroken header text wrap within the box rather than widening or escaping it. The body remains below the header. Abstracts retain their plain-block layout; figures and footnotes are made visible separately without overriding admonition layout.
 
+Code blocks inside admonitions or environments use a 1px left border, matching their right border's width. Standalone code blocks retain their 4px left accent; container borders and code-block colors are unchanged.
+
 Type labels and titles use `--admonition-color`, not the decorative `--admonition-left` border accent. Every supplied palette has at least 4.5:1 text contrast against its tinted background, with softer colours for the outline and left accent. JSCells uses the same palette in light browser mode and print, with separately contrast-checked dark browser palettes. Browser title grids allow both tracks to shrink, and long unbroken kinds and titles wrap within their box. Print environments also wrap unbroken header text. Browser footnote paragraphs use a positive 0.2em separation, not the negative margin used to compensate for environment flex gaps.
 
 When the inline header is present, the combined kind-and-title block is justified (the last line stays left-aligned), and the aside's standalone generated kind label is suppressed. Untitled admonitions retain their standalone, left-aligned label.
 
 ### Page layout
+
+A source headed `{data-type="slides"}` currently uses the ordinary article layout, including Arabic page numbers, rather than a presentation layout. Dedicated slide rendering and printing are deferred.
+
+Level-2 and level-3 headings marked `{data-type="slide"}` retain their ordinary heading sizes and layout. The renderer preserves the marker and emits `data-level="2"` or `data-level="3"`; the template uses this level to keep level-2 section numbering, contents labels and running titles unchanged.
 
 - Paper: `A4`.
 - Mirrored margins: top 2.5 cm, bottom 2.5 cm, inside 1.5 cm, outside 7.5 cm. The main text column is 12 cm wide, and the outer margin has 6.5 cm of usable width after padding.
@@ -112,6 +118,8 @@ Each `<aside>` without `inline` or `wide` is moved to the outside margin, vertic
 
 ### Wide figures
 
+Default-sized monospace labels in inline SVG use the inline-code print sizes: 8.68pt in main content and inline figures, and 6.92pt in the outer margin, an admonition or a wide figure. If a figure has both `wide` and `inline`, inline takes precedence and its labels use 8.68pt. Generic `monospace` and `ui-monospace` labels use the same JuliaMono font as printed code; explicitly named fonts are preserved. The page handler compensates for SVG view-box scaling and figure transforms, including in margin copies. Explicit `font-size` attributes or inline font sizes on a label or its SVG ancestors remain authoritative; proportional fonts are unchanged. This applies to SVG `text` and `tspan` nodes in the print document, not text inside external SVG images.
+
 In print every figure and table without the classes `wide` or `inline` is moved to the outer margin like an aside, stacked with the asides and footnotes of its page. Images are scaled to the width of the margin; other content, such as a table that cannot wrap any further, is scaled down only when it overflows; a caption is never scaled. The browser rendering is unchanged.
 
 Place `{.inline}` before an image or table to keep its figure wrapper and caption only in the main text column, with no outer-margin copy. The `inline` class takes precedence over `wide`: `{.wide .inline}` also stays within the main text column and does not extend into the margin.
@@ -130,6 +138,8 @@ Tables with `wide` or `inline` can split between rows, using the remaining space
 
 The parser emits links; Paged.js adds the page references (`Introduction ........ 5`, `HTMLBook ........ 12, 24, 37`). The look is defined entirely in CSS. Paged.js does not support `leader()`, so the example draws the dotted leader with a flex layout and a bordered `::before`, and the page number with `target-counter()` in `::after`.
 
+TOC level-2 entries use the normal body size (10pt). Level-1 entries are slightly larger (11pt); levels 3, 4 and 5, when included, are slightly smaller (9pt). These sizes apply to the entry text and its page number, without compounding through nested lists. Part entries retain their existing bold styling.
+
 ### Bibliography
 
 The print stylesheet keeps each bibliography key with its description and avoids breaking within the description. A bibliography can break between entries; an entry taller than a page cannot be kept together.
@@ -138,7 +148,7 @@ The print stylesheet keeps each bibliography key with its description and avoids
 
 The example renders footnotes in the outer margin, like asides, with justified text. Footnote numbers are assigned by definition identity, in first-reference order, restarting per chapter (top-level section). Repeated references reuse the same number, even across sections; the first reference determines the owning section. Definitions may be authored in a different order. IDs are matched as strings, not CSS selectors, so punctuation, Unicode and numeric-leading labels work; explicit definition IDs are respected by reference links.
 
-The page template replaces each footnote link with a superscript call (`.footnote-call`). Only the first call moves the definition next to it, hidden in the text; later calls do not move or duplicate it. After each page is laid out, the definition is cloned into the outer margin as `N. text` and stacked with the page's asides. The body is moved into a `<template>` and `template.content` is the render root; otherwise Paged.js re-parses the HTML and ejects the note from its paragraph. JSCells browser mode uses the same identity-based numbering helper without moving definitions.
+The page template replaces each footnote link with a superscript call (`.footnote-call`). Only the first call moves the definition next to it, hidden in the text; later calls do not move or duplicate it. After each page is laid out, the definition is cloned into the outer margin and stacked with the page's asides. Each definition is a block with a normal-weight superscript number, without a period, in a compact fixed-width column. A 1em left inset (relative to the 8pt footnote text) includes the number and a small gap; wrapped lines and subsequent paragraphs align at the same text edge. The body is moved into a `<template>` and `template.content` is the render root; otherwise Paged.js re-parses the HTML and ejects the note from its paragraph. JSCells browser mode uses the same identity-based numbering helper without moving definitions.
 
 When margin items remain after the last content page, the handler appends continuation pages until the queue is empty. They inherit the final page's named layout, alternate recto/verso normally, and contribute to the reported page count. Blank pages neither display nor consume pending margin content. An item that cannot fit beside a wide figure or admonition is deferred. A single item taller than a full page is not split automatically: pagination reports an error asking the author to shorten it or move its content into the main text, rather than silently clipping it. Asides, figures and tables can use `.inline` for this.
 

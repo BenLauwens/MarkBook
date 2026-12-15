@@ -6,6 +6,157 @@ import { numberFootnotes, type FootnoteElement } from "../src/browser/index.js";
 
 const template = readFileSync(new URL("../../examples/book.html", import.meta.url), "utf8");
 
+class SvgLabel {
+    namespaceURI = "http://www.w3.org/2000/svg";
+    family = "JuliaMono, monospace";
+    style = { fontSize: "" };
+    attributes = new Map<string, string>();
+    parentElement: SvgLabel | null = null;
+    matrix = { c: 0, d: 1 };
+    inAside = false;
+    inMargin = false;
+    inWide = false;
+    inline = false;
+    hasAttribute(name: string) {
+        return this.attributes.has(name);
+    }
+    setAttribute(name: string, value: string) {
+        this.attributes.set(name, value);
+    }
+    removeAttribute(name: string) {
+        this.attributes.delete(name);
+    }
+    closest(selector: string) {
+        if (selector.includes("figure:not(.wide)")) return this.inMargin ? {} : null;
+        return this.inAside || (selector.includes("figure.wide") && this.inWide && !this.inline) ? {} : null;
+    }
+    getScreenCTM() {
+        return this.matrix;
+    }
+}
+
+function svgSizing() {
+    const start = template.indexOf("function sizeSvgMonospace(");
+    const end = template.indexOf("// A running element", start);
+    assert.ok(start >= 0 && end > start);
+    return runInNewContext(`(${template.slice(start, end).trim()})`, {
+        getComputedStyle: (node: SvgLabel) => ({ fontFamily: node.family }),
+        console,
+    }) as (root: { querySelectorAll(): SvgLabel[] }, margin?: boolean) => void;
+}
+
+test("default monospace SVG labels retain inline-code point sizes through scaling and rotation", () => {
+    const size = svgSizing();
+    const main = new SvgLabel();
+    main.matrix = { c: -0.5, d: 0 };
+    const span = new SvgLabel();
+    span.parentElement = main;
+    span.matrix = main.matrix;
+    const root = { querySelectorAll: () => [main, span] };
+    for (const margin of [false, true, false]) {
+        size(root, margin);
+        const expected = margin ? 6.92 : 8.68;
+        for (const node of [main, span]) {
+            assert.ok(Math.abs(parseFloat(node.style.fontSize) * 0.5 - expected) < 0.0001);
+            assert.equal(node.family, "JuliaMono, monospace");
+        }
+    }
+    const aside = new SvgLabel();
+    aside.inAside = true;
+    size({ querySelectorAll: () => [aside] });
+    assert.equal(parseFloat(aside.style.fontSize), 6.92);
+});
+
+test("SVG sizing preserves explicit text and ancestor font sizes and leaves proportional fonts alone", () => {
+    const size = svgSizing();
+    const labels: SvgLabel[] = [];
+    for (const inherited of [false, true]) {
+        for (const attribute of [false, true]) {
+            const text = new SvgLabel();
+            const author = inherited ? new SvgLabel() : text;
+            if (inherited) text.parentElement = author;
+            if (attribute) author.attributes.set("font-size", "18");
+            else author.style.fontSize = "18px";
+            labels.push(text);
+        }
+    }
+    const proportional = new SvgLabel();
+    proportional.family = '"STIX Two Text", serif';
+    labels.push(proportional);
+    const fallback = new SvgLabel();
+    fallback.family = "Arial, monospace";
+    labels.push(fallback);
+    const originalSizes = labels.map((text) => text.style.fontSize);
+    size({ querySelectorAll: () => labels }, true);
+    for (const [index, text] of labels.entries()) {
+        assert.equal(text.hasAttribute("data-print-monospace"), false);
+        assert.equal(text.style.fontSize, originalSizes[index]);
+    }
+    const margin = new SvgLabel();
+    margin.inMargin = true;
+    size({ querySelectorAll: () => [margin] });
+    assert.equal(margin.style.fontSize, "");
+    size({ querySelectorAll: () => [margin] }, true);
+    assert.equal(parseFloat(margin.style.fontSize), 6.92);
+});
+
+test("wide SVG labels use margin sizing, while inline takes precedence over wide", () => {
+    const size = svgSizing();
+    const wide = new SvgLabel();
+    wide.inWide = true;
+    wide.matrix = { c: 0, d: 2 };
+    const inline = new SvgLabel();
+    inline.inWide = true;
+    inline.inline = true;
+    inline.matrix = { c: 0, d: 0.5 };
+    size({ querySelectorAll: () => [wide, inline] });
+    assert.equal(parseFloat(wide.style.fontSize) * 2, 6.92);
+    assert.equal(parseFloat(inline.style.fontSize) * 0.5, 8.68);
+});
+
+test("printed generic SVG monospace labels use JuliaMono without changing explicit fonts or sizes", () => {
+    const size = svgSizing();
+    const generic = new SvgLabel();
+    generic.family = "monospace";
+    const ui = new SvgLabel();
+    ui.family = "ui-monospace";
+    ui.attributes.set("font-size", "18");
+    const named = new SvgLabel();
+    named.family = "Consolas, monospace";
+    size({ querySelectorAll: () => [generic, ui, named] }, true);
+    assert.ok(generic.hasAttribute("data-print-monospace-family"));
+    assert.ok(ui.hasAttribute("data-print-monospace-family"));
+    assert.equal(ui.style.fontSize, "");
+    assert.equal(ui.attributes.get("font-size"), "18");
+    assert.ok(!named.hasAttribute("data-print-monospace-family"));
+    generic.family = "Georgia";
+    size({ querySelectorAll: () => [generic] }, true);
+    assert.ok(!generic.hasAttribute("data-print-monospace-family"));
+});
+
+test("slides use ordinary Arabic page numbering until dedicated presentation layout exists", () => {
+    const start = template.indexOf("function markNumbering(");
+    const end = template.indexOf("// The note moves", start);
+    assert.ok(start >= 0 && end > start);
+    const markNumbering = runInNewContext(`(${template.slice(start, end).trim()})`) as (body: unknown) => void;
+    const attributes = new Map([["data-type", "slides"]]);
+    markNumbering({
+        children: [
+            {
+                matches: () => true,
+                getAttribute: (name: string) => attributes.get(name),
+                setAttribute: (name: string, value: string) => attributes.set(name, value),
+            },
+        ],
+    });
+    assert.equal(attributes.get("data-top-level"), "");
+    assert.equal(attributes.get("data-numbering-start"), "");
+    assert.equal(attributes.has("data-numbering"), false);
+    const css = readFileSync(new URL("../../examples/book.css", import.meta.url), "utf8");
+    assert.match(css, /section\[data-top-level\]\[data-type="slides"\],[^{]+\{\s*page: numbered;/);
+    assert.match(css, /section\[data-top-level\]\[data-type="slides"\],[^{]+\{\s*break-before: recto;/);
+});
+
 test("headings retain two content lines across blocks without counting inline spans as extra lines", () => {
     const start = template.indexOf("class HeadingLines");
     const end = template.indexOf("window.Paged.registerHandlers(HeadingLines)", start);

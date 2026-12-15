@@ -2,7 +2,7 @@ import type { DocumentNode } from "./ast/index.js";
 import { diagnosticCatalog } from "./diagnostics/index.js";
 import { parseInline } from "./inline/index.js";
 import { parseDocument } from "./parser/index.js";
-import { renderHtml } from "./render/index.js";
+import { renderHtml, renderInlineHtml } from "./render/index.js";
 import { collectSources } from "./source/index.js";
 import { synthesize } from "./synthesis/index.js";
 import { walk } from "./synthesis/shared.js";
@@ -111,4 +111,29 @@ export function compile(options: CompileOptions): CompileResult {
         html,
         diagnostics: order(document, [parsed, validateDocument(document), synthesized], options.reportInfo === true),
     };
+}
+
+export function compileInline(options: CompileOptions): RenderResult {
+    const sources = collectSources(options);
+    if (sources.length !== 1) throw new RangeError("Inline content requires exactly one source");
+    checkRenderOptions(options);
+    checkPrefix("fragment", options);
+    const source = sources[0]!;
+    const parsed: Diagnostic[] = [];
+    const children = parseInline({ source, parts: [{ start: 0, end: source.content.length }] }, parsed);
+    const ast: DocumentNode = {
+        type: "document",
+        mode: "fragment",
+        children: [
+            {
+                type: "section",
+                sectionType: "fragment",
+                title: [],
+                children: [{ type: "paragraph", children }],
+            },
+        ],
+    };
+    const diagnostics = order(ast, [parsed, validateDocument(ast)], options.reportInfo === true);
+    applyTypography(ast);
+    return { html: renderInlineHtml(children, options.idPrefix), diagnostics };
 }

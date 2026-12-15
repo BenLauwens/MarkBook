@@ -67,6 +67,27 @@ test("attributes are emitted as id, class, then named attributes in source order
     assert.equal(inner('{.a .b z="1" #p y="2"}\nText'), '<p id="p" class="a b" z="1" y="2">Text</p>\n');
 });
 
+test("slide headings preserve their normal section structure and carry their Markdown level", () => {
+    for (const fragment of [false, true]) {
+        for (const top of ["# Lesson", '{data-type="slides"}\n# Lesson']) {
+            const plain = `${top}\n\n## Overview\n\nText.\n\n### Detail\n\nMore text.\n\n## Next\n`;
+            const marked = plain
+                .replace("## Overview", '{data-type="slide"}\n## Overview')
+                .replace("### Detail", '{data-type="slide"}\n### Detail');
+            const result = compile({ sources: [{ name: "lesson", content: marked }], fragment });
+            assert.deepEqual(result.diagnostics, []);
+            assert.match(result.html, /<section data-type="slide" data-level="2" id="overview">/);
+            assert.match(result.html, /<section data-type="slide" data-level="3" id="detail">/);
+            assert.equal(
+                result.html
+                    .replaceAll('data-type="slide" data-level="2"', 'data-type="sect1"')
+                    .replaceAll('data-type="slide" data-level="3"', 'data-type="sect2"'),
+                compile({ sources: [{ name: "lesson", content: plain }], fragment }).html,
+            );
+        }
+    }
+});
+
 test("inline classes are preserved on figure and table wrappers", () => {
     for (const classes of [".inline", ".wide .inline"]) {
         const { html, diagnostics } = compile({

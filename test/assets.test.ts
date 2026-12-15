@@ -39,6 +39,23 @@ test("environment content inherits body colour while generated labels retain the
     assert.match(css, /--admonition-left: #[0-9a-f]{6};\s*min-width: 0;\s*overflow-wrap: anywhere;/);
 });
 
+test("print footnotes reserve a compact hanging column for superscript numbers and keep paragraphs as blocks", () => {
+    const css = read("examples/book.css");
+    const note = css.match(/div\[data-type="footnote"\]\s*\{([^}]+)\}/)?.[1] ?? "";
+    const marker = css.match(/div\[data-type="footnote"\]\[data-number\]::before\s*\{([^}]+)\}/)?.[1] ?? "";
+    assert.match(note, /display: none;/);
+    assert.match(note, /position: relative;/);
+    assert.match(note, /padding-left: 1em;/);
+    assert.match(marker, /content: attr\(data-number\);/);
+    assert.match(marker, /position: absolute;/);
+    assert.match(marker, /top: 0\.1em;/);
+    assert.match(marker, /left: 0;/);
+    assert.match(marker, /width: 1em;/);
+    assert.match(marker, /font-size: 0\.7em;/);
+    assert.match(marker, /font-weight: normal;/);
+    assert.doesNotMatch(css, /div\[data-type="footnote"\] > p:first-child\s*\{[^}]*display: inline;/);
+});
+
 test("rendering documentation matches equation numbering, captions and Roman footer rules", () => {
     const docs = read("docs/rendering.md");
     const css = read("examples/book.css");
@@ -52,12 +69,32 @@ test("rendering documentation matches equation numbering, captions and Roman foo
     assert.match(docs, /Both Roman and Arabic page numbers are centered on the section's opening page/);
 });
 
+test("TOC typography uses body-sized level 2 entries with larger level 1 and smaller deeper entries", () => {
+    const css = read("examples/book.css");
+    for (const [level, size] of [
+        [1, "1.1em"],
+        [2, "1em"],
+        [3, "0.9em"],
+        [4, "0.9em"],
+        [5, "0.9em"],
+    ] as const) {
+        const selector = `nav[data-type="toc"] a[data-level="${level}"]`;
+        const start = css.lastIndexOf(selector);
+        assert.ok(start >= 0);
+        const block = css.slice(css.indexOf("{", start) + 1, css.indexOf("}", start));
+        assert.ok(block.includes(`font-size: ${size};`), `TOC level ${level} must use ${size}`);
+    }
+});
+
 test("level-2 sections with top-level types are excluded from section numbering", () => {
     const docs = read("docs/rendering.md");
     const css = read("examples/book.css");
     const template = read("examples/book.html");
     assert.match(docs, /A level-2 section using a top-level `data-type` instead of `sect1` is not numbered/);
-    assert.match(template, /chapter\.querySelectorAll\(':scope > section\[data-type="sect1"\] > h1'\)/);
+    assert.match(
+        template,
+        /chapter\.querySelectorAll\(':scope > section\[data-type="sect1"\] > h1, :scope > section\[data-type="slide"\]\[data-level="2"\] > h1'\)/,
+    );
     assert.match(css, /section\[data-type="sect1"\] > h1\[data-number\]::before/);
     assert.doesNotMatch(css, /section\[data-type="bibliography"\] > h1\[data-number\]::before/);
 });
@@ -89,7 +126,7 @@ test("level-2 sections with top-level types use level-2 heading size", () => {
     assert.match(docs, /Level-2 sections with a top-level `data-type` use the same heading style/);
     assert.match(
         css,
-        /section\[data-type="sect1"\] > h1,\s*section > section > h1\s*\{\s*font-size: calc\(1\.3em \+ 0\.3pt\);/,
+        /section\[data-type="sect1"\] > h1,\s*section\[data-type="slide"\]\[data-level="2"\] > h1,\s*section > section > h1\s*\{\s*font-size: calc\(1\.3em \+ 0\.3pt\);/,
     );
 });
 
@@ -179,6 +216,15 @@ test("every font file named in book.css is produced by the asset step", () => {
     const used = [...css.matchAll(/url\("(fonts\/[^"]+)"\)/g)].map((match) => `examples/${match[1]}`);
     assert.ok(used.length >= 6);
     for (const file of used) assert.ok(destinations.includes(file), `${file} is not in the asset manifest`);
+});
+
+test("printed code blocks inside admonitions and environments use a thin left border", () => {
+    const css = read("examples/book.css");
+    assert.match(
+        css,
+        /:is\(div, aside\)\[data-type\]:not\(\[data-type="equation"\]\):not\(\[data-type="footnote"\]\):not\(\[data-type="part"\]\):not\(\[data-type="abstract"\]\) pre\[data-type="program-listing"\]\s*\{\s*border-left-width: 1px;\s*\}/,
+    );
+    assert.match(css, /pre\[data-type="program-listing"\]\s*\{[^}]*border-left: 4px solid #315f86;/);
 });
 
 test("printed admonitions have a continuous light header and body-coloured content", () => {

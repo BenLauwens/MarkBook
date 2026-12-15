@@ -35,10 +35,12 @@ The `data-type` value is a lowercase identifier. Without it, the section is a `c
 | ----------- | ---------------------------------------------------------------------------------------------------------- |
 | Frontmatter | `halftitlepage`, `titlepage`, `copyright-page`, `dedication`                                               |
 | Mainmatter  | `chapter`, `appendix`, `bibliography`, `glossary`, `preface`, `foreword`, `introduction`, `index`, `toc`   |
-| Supporting  | `instructions`, `meta-data` (rendered as authored, omitted from the generated table of contents) |
+| Supporting  | `instructions`, `meta-data`, `slides` (rendered as authored, omitted from the generated table of contents) |
 | Backmatter  | `acknowledgments`, `afterword`, `conclusion`, `colophon`                                                   |
 
 An unknown value produces `SECTION_INVALID_TYPE`. A missing level-1 heading produces `SECTION_MISSING_H1`; a second one in the same source produces `SECTION_MULTIPLE_H1`.
+
+The `slides` type identifies presentation material. For now a single slides source compiles as an ordinary article, preserving `data-type="slides"` on its section; it does not introduce slide boundaries or a presentation layout. Consumers such as JSCells may exclude slides sources from combined printing; MarkBook itself preserves all supplied sources.
 
 ## Fragments
 
@@ -76,6 +78,18 @@ Synthesis such as bibliography, glossary and index generation works in the selec
 ```
 
 In an article, the level-2 section stays in the article. In a book, it stays in its source chapter by default.
+
+Level-2 and level-3 headings may also use `data-type="slide"`, in ordinary documents as well as `slides` documents:
+
+```markdown
+{data-type="slide"}
+## Overview
+
+{data-type="slide"}
+### Detail
+```
+
+For now this is a semantic marker only: heading sizes, section numbering, contents entries and layout remain the same as for the unmarked headings. The generated section keeps `data-type="slide"` and adds `data-level="2"` or `data-level="3"` to preserve its Markdown heading level for styling. This does not create slide boundaries or exclude a notebook from Print All; only a top-level `slides` declaration does that in JSCells.
 
 ### Outside sections in books
 
@@ -187,7 +201,7 @@ The kind (`note` above) is a lowercase identifier other than a reserved HTMLBook
 
 Both environments and admonitions reject these reserved kinds:
 
-- Document and section structure: `article`, `book`, `fragment`, `part`, all top-level section types listed above, and `sect1` through `sect5`.
+- Document and section structure: `article`, `book`, `fragment`, `part`, all top-level section types listed above, `slide`, and `sect1` through `sect5`.
 - Blocks and inline semantics: `equation`, `footnote`, `table`, `program-listing`, `tex`, `xref`, `biblioref`, `index-term`, `index-locator`, `epigraph`, `attribution`, `biblioentry`, `bibliodescription`, `glossterm`, `glossdef`.
 
 Validation reports `ENVIRONMENT_RESERVED_KIND` or `ADMONITION_RESERVED_KIND` at the offending block. Recovery HTML retains the block's title and content but omits its reserved `data-type`, so it cannot masquerade as a footnote, part or other structural element. A named `data-type` attribute cannot override an environment/admonition's kind or restore a rejected kind. Other kinds remain valid, including `abstract`, `theorem`, `proof`, `template` and custom names. The example stylesheet gives some of these kinds specialized presentation; `abstract` remains an intentionally supported plain-block kind.
@@ -495,7 +509,7 @@ In the fence mode the lines are `FENCE_LINE` (kept exactly, including indentatio
 
 ## HTML structure
 
-- **Sections:** `<section data-type="chapter" id="inline"><h1>Title</h1> ...</section>`. Nested sections use the same structure with `data-type="sect1"` to `"sect5"`. The heading element is always `<h1>`; the depth is expressed by `data-type`.
+- **Sections:** `<section data-type="chapter" id="inline"><h1>Title</h1> ...</section>`. Nested sections use the same structure with `data-type="sect1"` to `"sect5"`, unless an authored type overrides it. The heading element is always `<h1>`; the depth is normally expressed by `data-type`. Sections marked `slide` additionally carry their Markdown heading level in `data-level`.
 - **Parts:** `<div data-type="part" id="part-i"><h1>Part I</h1> ...sections...</div>`. A generated part ID is the slug of its title (`part-i`).
 - **Body:** `<body data-type="book">` or `<body data-type="article">`. A fragment has no body and no wrapper element.
 - **Attributes:** the attributes of the element itself come first (`data-type`, `href`, `src`, ...), then `id`, `class` and the named attributes of an attribute block in source order. A class list that the element already has (`math-tex` on equations) comes first. Values are HTML-escaped (`&`, `<`, `>`, `"`).

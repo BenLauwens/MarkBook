@@ -6,13 +6,27 @@ const fragment = (content: string, extra: object = {}) =>
     compile({ sources: [{ name: "cell", content }], fragment: true, reportInfo: true, ...extra });
 
 test("supporting sections render in fragments and complete documents", () => {
-    for (const kind of ["instructions", "meta-data"]) {
+    for (const kind of ["instructions", "meta-data", "slides"]) {
         const content = `{data-type="${kind}"}\n# Supporting material\n`;
         for (const result of [fragment(content), compile({ sources: [{ name: "support", content }] })]) {
             assert.deepEqual(result.diagnostics, []);
             assert.match(result.html, new RegExp(`<section data-type="${kind}"`));
         }
     }
+});
+
+test("a slides source is an article without dedicated slide layout", () => {
+    const result = compile({
+        sources: [
+            { name: "slides", content: '{data-type="slides"}\n# A lesson\n\n## Introduction\n\nArticle text.\n' },
+        ],
+    });
+    assert.deepEqual(result.diagnostics, []);
+    assert.equal(result.ast.mode, "article");
+    assert.match(result.html, /<body data-type="article">/);
+    assert.match(result.html, /<section data-type="slides" id="a-lesson">/);
+    assert.match(result.html, /<section data-type="sect1" id="introduction">/);
+    assert.match(result.html, /<p>Article text\.<\/p>/);
 });
 
 test("a fragment has no body and no wrapper", () => {

@@ -46,6 +46,7 @@ export const TOP_LEVEL_SECTION_TYPES: ReadonlySet<string> = new Set([
     "chapter",
     "instructions",
     "meta-data",
+    "slides",
     "appendix",
     "bibliography",
     "glossary",

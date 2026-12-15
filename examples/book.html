@@ -32,7 +32,7 @@
                 if (child.matches("section, div[data-type='part']")) child.setAttribute("data-top-level", "");
                 const type = child.getAttribute("data-type");
                 const isRoman = roman.includes(type);
-                const isArabic = type === "chapter" || type === "part";
+                const isArabic = type === "chapter" || type === "part" || type === "slides";
                 if (arabic || !(isRoman || isArabic)) continue;
                 if (isRoman) child.setAttribute("data-numbering", "roman");
                 if (isArabic) arabic = true;
@@ -218,6 +218,34 @@
             }
         }
         window.Paged.registerHandlers(HeadingLines);
+        function sizeSvgMonospace(root, margin = false) {
+            for (const text of root.querySelectorAll("svg text, svg tspan")) {
+                if (!margin && text.closest('aside:not(.inline):not(.wide), div[data-type="footnote"], figure:not(.wide):not(.inline):not(aside figure)')) continue;
+                text.removeAttribute("data-print-monospace-family");
+                const family = getComputedStyle(text).fontFamily.split(",")[0].replace(/["']/g, "").trim();
+                if (/^(?:monospace|ui-monospace)$/i.test(family)) text.setAttribute("data-print-monospace-family", "");
+                if (!/^(?:monospace|ui-monospace|JuliaMono|Cascadia Code|Consolas|Courier(?: New)?|Menlo|Monaco)$/i.test(family)) continue;
+                let explicit = false;
+                for (let element = text; element?.namespaceURI === "http://www.w3.org/2000/svg"; element = element.parentElement) {
+                    if (element.hasAttribute("font-size") || (element.style.fontSize && !element.hasAttribute("data-print-monospace"))) {
+                        explicit = true;
+                        break;
+                    }
+                }
+                if (explicit) continue;
+                const matrix = text.getScreenCTM();
+                if (!matrix) continue;
+                const scale = Math.hypot(matrix.c, matrix.d);
+                if (!(scale > 0) || !Number.isFinite(scale)) {
+                    console.warn("Cannot size monospace SVG text with a degenerate transform:", text.textContent);
+                    continue;
+                }
+                const size = margin || text.closest('aside, div[data-type="footnote"], figure.wide:not(.inline)') ? 6.92 : 8.68;
+                // SVG view boxes and figure transforms also scale text; retain the printed point size.
+                text.setAttribute("data-print-monospace", "");
+                text.style.fontSize = `${size / scale}pt`;
+            }
+        }
         // A running element holds a single aside and stays in the margin box of every later page. The handler fills the box
         // itself: it stacks the asides and footnotes defined on the page in document order, pushes those that no longer fit to
         // the next page, and moves the stack into the free space beside wide figures and asides. Figures and tables without wide or inline are shown here too.
@@ -249,6 +277,7 @@
                     for (const box of pageElement.querySelectorAll(".pagedjs_margin-left-middle .pagedjs_margin-content, .pagedjs_margin-right-middle .pagedjs_margin-content")) box.replaceChildren();
                     return;
                 }
+                sizeSvgMonospace(pageElement.querySelector(".pagedjs_page_content"));
                 const items = [...this.carried, ...pageElement.querySelectorAll('.pagedjs_page_content aside:not(.inline):not(.wide), .pagedjs_page_content div[data-type="footnote"], .pagedjs_page_content figure:not(.wide):not(.inline):not(aside figure)')];
                 this.carried = [];
                 const area = pageElement.querySelector(".pagedjs_page_content").getBoundingClientRect();
@@ -278,6 +307,7 @@
                             content.style.marginBottom = `${content.offsetHeight * (scale - 1)}px`;
                         }
                     }
+                    sizeSvgMonospace(box, true);
                 };
                 // Both outer margin boxes exist on every page, but only the wide one is visible: measure and fill that one.
                 const main = boxes.reduce((best, box) => (!best || box.clientWidth > best.clientWidth ? box : best), null);
@@ -331,7 +361,7 @@
                 const title = chapter.querySelector(":scope > h1");
                 if (title) title.setAttribute("data-chapter-title", title.textContent);
                 let n = 0;
-                for (const h of chapter.querySelectorAll(':scope > section[data-type="sect1"] > h1')) { h.setAttribute("data-number", ++n); h.setAttribute("data-running-title", `${n}. ${h.textContent}`); }
+                for (const h of chapter.querySelectorAll(':scope > section[data-type="sect1"] > h1, :scope > section[data-type="slide"][data-level="2"] > h1')) { h.setAttribute("data-number", ++n); h.setAttribute("data-running-title", `${n}. ${h.textContent}`); }
             }
             // Definitions and axioms count separately; theorems, lemmas, corollaries and propositions share one sequence.
             const sequences = { definition: "definition", axiom: "axiom", theorem: "theorem", lemma: "theorem", corollary: "theorem", proposition: "theorem" };
@@ -363,7 +393,7 @@
             for (const error of labelCrossReferences(template.content).errors) console.error("Cross-reference:", error);
             // The TOC and the running footer show the number before the title.
             for (const a of template.content.querySelectorAll('nav[data-type="toc"] a[href^="#"]')) {
-                const h = template.content.querySelector(`section[data-type="sect1"][id="${CSS.escape(a.getAttribute("href").slice(1))}"] > h1[data-number]`);
+                const h = template.content.querySelector(`section:is([data-type="sect1"], [data-type="slide"][data-level="2"])[id="${CSS.escape(a.getAttribute("href").slice(1))}"] > h1[data-number]`);
                 if (h) a.prepend(`${h.dataset.number}. `);
             }
             // Roman-numbered entries show roman page numbers; the TOC entries get a level (part 0, chapter-like 1, sect1 2, ...).

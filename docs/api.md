@@ -3,7 +3,7 @@
 The package `markbook` is an ESM TypeScript library. It exposes an AST-first API, reports authoring errors as diagnostics and does not touch the DOM, the file system or the network.
 
 ```ts
-import { parse, validate, render, compile } from "markbook";
+import { parse, validate, render, compile, compileInline } from "markbook";
 ```
 
 ## Functions
@@ -13,6 +13,7 @@ function parse(options: ParseOptions): ParseResult;
 function validate(ast: DocumentNode): Diagnostic[];
 function render(ast: DocumentNode, options?: RenderOptions): RenderResult;
 function compile(options: CompileOptions): CompileResult;
+function compileInline(options: CompileOptions): RenderResult;
 ```
 
 | Function   | Phases                                                                                  |
@@ -21,6 +22,7 @@ function compile(options: CompileOptions): CompileResult;
 | `validate` | structural validation only; pure, never modifies the AST                                |
 | `render`   | synthesis, reference diagnostics, typography and HTML rendering; does not modify its input |
 | `compile`  | `parse`, `validate`, `render`; diagnostics merged                                       |
+| `compileInline` | inline parsing, validation, typography and inline HTML rendering for one source |
 
 `render` works on a copy of the AST so that the input stays immutable. Synthesis steps are internal modules, but they are exported from `markbook/internal` for tests only (not covered by semantic versioning).
 
@@ -108,6 +110,10 @@ const { html } = compile({ sources: [{ name: "cell-3", content }], fragment: tru
 - `html` contains only the rendered blocks: no `<body>`, no wrapper element, no generated table of contents, bibliography, glossary or index. The rules are in [language.md](./language.md#fragments) and [synthesis.md](./synthesis.md#fragments).
 - `idPrefix` is only allowed for fragments (`RangeError` otherwise) and shall be a valid name as defined for explicit IDs. It is prepended to every ID in the HTML and to every internal `href="#..."` produced by links and references, so that several fragments can live in one page. The AST and the diagnostics never contain the prefix. Print and book output do not use it.
 - A fragment is rendered independently: no state is shared between calls, so a caller re-renders only the fragments whose source changed.
+
+## Inline content
+
+`compileInline({ sources: [{ name: "caption", content }] })` renders the same inline language as figure/table captions: emphasis, strong emphasis, code, double-backtick math, links and other inline constructs. It requires exactly one source and returns HTML without a paragraph, section or body wrapper, plus authoring diagnostics. Headings, lists and other block constructs are not parsed. Typography is applied and `idPrefix` is supported as for fragments. The output is not sanitized; consumers must sanitize it before DOM insertion. Document-level synthesis and reference resolution are not performed.
 ## Environments
 
 - Node.js `>=22.12.0`.

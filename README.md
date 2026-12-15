@@ -40,6 +40,8 @@ E = mc^2
 
 Each source file is one top-level section. One source gives an article (`<body data-type="article">`), several give a book (`<body data-type="book">`).
 Use `instructions` and `meta-data` on a level-one heading for supporting material that should not appear in the generated table of contents.
+Use `{data-type="slides"}` before a level-one heading to identify presentation material; for now it prints with the ordinary article layout, without slide boundaries.
+Level-two and level-three headings may use `{data-type="slide"}` without changing their current appearance or numbering.
 
 Highlights (full reference in [docs/language.md](./docs/language.md)):
 
@@ -85,6 +87,8 @@ In the browser, start from `examples/book.html`: it wires the generated HTML, an
 ## Fragments
 
 `compile({ sources: [cell], fragment: true, idPrefix: "c1-" })` renders one self-contained source as plain blocks, without `<body>` or generated TOC, index, glossary and bibliography. The optional `idPrefix` keeps IDs and internal links unique when several fragments share a page. Assembling sources into an article or a book stays the caller's job. See [docs/api.md](./docs/api.md#fragments).
+
+For captions and other inline-only strings, use `compileInline({ sources: [{ name: "caption", content }] })`. It returns inline HTML and diagnostics without block wrappers, using MarkBook's inline parser and typography. Consumers must sanitize the HTML before inserting it into a page.
 
 ## Security
 

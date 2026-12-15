@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { parseInline } from "../src/inline/index.js";
 import { parseDocument } from "../src/parser/index.js";
 import { collectSources } from "../src/source/index.js";
+import { compileInline } from "../src/index.js";
 import type { Diagnostic } from "../src/types.js";
 
 // Step 6: the inline parser (docs/language.md, "Inline parsing"). It turns the lines of one block into inline
@@ -47,6 +48,33 @@ const t = (value: string) => ({ type: "text", value });
 const em = (...children: unknown[]) => ({ type: "emphasis", children });
 const strong = (...children: unknown[]) => ({ type: "strong", children });
 const range = (node: Node | undefined) => [node?.location?.start.offset, node?.location?.end.offset];
+
+test("inline compilation renders caption styling and math without block wrappers", () => {
+    const { html, diagnostics } = compileInline({
+        sources: [
+            { name: "caption", content: "*Emphasis*, **bold**, `code`, ``x^2`` and [a link](https://example.org)." },
+        ],
+    });
+    assert.deepEqual(diagnostics, []);
+    assert.match(html, /<em>Emphasis<\/em>, <strong>bold<\/strong>, <code>code<\/code>/);
+    assert.match(html, /<span class="math-tex" data-type="tex">\\\(x\^2\\\)<\/span>/);
+    assert.match(html, /<a href="https:\/\/example\.org">a link<\/a>/);
+    assert.doesNotMatch(html, /<p>|<body>|<section>/);
+    const literal = compileInline({ sources: [{ name: "caption", content: "# Heading\n\n- item" }] });
+    assert.equal(literal.html, "# Heading\n\n- item");
+});
+
+test("inline compilation preserves diagnostics and isolates prefixed links between calls", () => {
+    const source = { name: "caption", content: "[target](#item) ![inline image](image.svg)" };
+    const first = compileInline({ sources: [source], idPrefix: "caption-" });
+    assert.match(first.html, /href="#caption-item"/);
+    assert.ok(first.diagnostics.some((diagnostic) => diagnostic.severity === "error"));
+    const second = compileInline({ sources: [{ name: "caption", content: "[target](#item)" }] });
+    assert.equal(second.html, '<a href="#item">target</a>');
+    assert.deepEqual(second.diagnostics, []);
+    assert.equal(compileInline({ sources: [{ name: "caption", content: "" }] }).html, "");
+    assert.throws(() => compileInline({ sources: [source, { ...source, name: "other" }] }), RangeError);
+});
 
 test("plain text is one text node and empty input gives nothing", () => {
     assert.deepEqual(inline("hello world"), [t("hello world")]);

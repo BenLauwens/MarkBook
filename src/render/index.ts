@@ -1,4 +1,4 @@
-import type { DocumentNode } from "../ast/index.js";
+import type { DocumentNode, Inline } from "../ast/index.js";
 import { walk, type AnyNode } from "../synthesis/shared.js";
 import { RESERVED_KINDS } from "../validate/index.js";
 
@@ -38,6 +38,7 @@ function attributesOf(node: AnyNode, own: Pair[] = [], baseClasses: string[] = [
     if (classes.length > 0) pairs.push(["class", classes.join(" ")]);
     for (const [name, value] of Object.entries(attributes?.named ?? {})) {
         if (name === "data-type" && (node.type === "admonition" || node.type === "environment")) continue;
+        if (name === "data-level" && node.type === "nestedSection" && node.sectionType === "slide") continue;
         pairs.push([name, value]);
     }
     return pairs.map(([name, value]) => ` ${name}="${escapeAttribute(value)}"`).join("");
@@ -119,7 +120,11 @@ class Writer {
                         : typeof node.sectionType === "string"
                           ? node.sectionType
                           : `sect${node.level}`;
-                this.container(depth, `<section${attributesOf(node, [["data-type", type]])}>`, "section", () => {
+                const own: Pair[] = [["data-type", type]];
+                if (node.type === "nestedSection" && type === "slide") {
+                    own.push(["data-level", String(Number(node.level) + 1)]);
+                }
+                this.container(depth, `<section${attributesOf(node, own)}>`, "section", () => {
                     this.element(depth + 1, "<h1>", "h1", inline(node.title));
                     this.blocks(node.children, depth + 1);
                 });
@@ -332,6 +337,16 @@ class Writer {
             });
         };
         emit(root, depth);
+    }
+}
+
+/** Serializes inline content; typography must already be applied. */
+export function renderInlineHtml(items: Inline, prefix = ""): string {
+    idPrefix = prefix;
+    try {
+        return inline(items);
+    } finally {
+        idPrefix = "";
     }
 }
 
