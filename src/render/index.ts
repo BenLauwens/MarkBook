@@ -141,10 +141,14 @@ class Writer {
                 break;
             case "figure":
                 this.container(depth, `<figure${attributesOf(node)}>`, "figure", () => {
-                    this.line(
-                        depth + 1,
-                        `<img src="${escapeAttribute(str(node.src))}" alt="${escapeAttribute(str(node.alt))}" />`,
-                    );
+                    if (typeof node.mermaid === "string") {
+                        this.element(depth + 1, '<pre data-type="mermaid">', "pre", escapeText(node.mermaid));
+                    } else {
+                        this.line(
+                            depth + 1,
+                            `<img src="${escapeAttribute(str(node.src))}" alt="${escapeAttribute(str(node.alt))}" />`,
+                        );
+                    }
                     if (node.caption !== undefined) {
                         this.element(depth + 1, "<figcaption>", "figcaption", inline(node.caption));
                     }

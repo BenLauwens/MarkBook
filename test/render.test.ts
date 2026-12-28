@@ -281,6 +281,32 @@ test("figures with and without a caption", () => {
     assert.equal(inner("![Alt](a.svg)"), '<figure>\n<img src="a.svg" alt="Alt" />\n</figure>\n');
 });
 
+test("Mermaid fences produce figures with literal source and inline captions", () => {
+    assert.equal(
+        inner('{#flow .inline title="A **flow**"}\n```mermaid\nflowchart LR\nA --> B\n```'),
+        '<figure id="flow" class="inline">\n<pre data-type="mermaid">flowchart LR\nA --&gt; B</pre>\n<figcaption>A <strong>flow</strong></figcaption>\n</figure>\n',
+    );
+    assert.equal(inner("```mermaid\nA < B\n```"), '<figure>\n<pre data-type="mermaid">A &lt; B</pre>\n</figure>\n');
+    const fragment = compile({
+        sources: [{ name: "cell", content: '{title="My chart"}\n```mermaid\npie\n```\n\n[#my-chart]' }],
+        fragment: true,
+        idPrefix: "cell-",
+    });
+    assert.match(fragment.html, /<figure id="cell-my-chart">/);
+    assert.match(fragment.html, /href="#cell-my-chart"/);
+    const incomplete = compile({
+        sources: [{ name: "cell", content: "```mermaid\nflowchart LR\nA --> B" }],
+        fragment: true,
+    });
+    assert.ok(incomplete.diagnostics.some((diagnostic) => diagnostic.code === "PARSE_UNTERMINATED_FENCE"));
+    assert.match(incomplete.html, /A --&gt; B/);
+    const nested = compile({
+        sources: [{ name: "cell", content: "::: note\n```mermaid\nflowchart LR\nA --> B\n```\n:::" }],
+        fragment: true,
+    });
+    assert.ok(nested.diagnostics.some((diagnostic) => diagnostic.code === "ENVIRONMENT_INVALID_CHILD"));
+});
+
 test("a table is always rendered inside a figure", () => {
     assert.equal(
         inner("| A | B | C | D |\n|:--|:-:|--:|---|\n| 1 | 2 | 3 | 4 |"),

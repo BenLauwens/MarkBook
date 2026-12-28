@@ -695,8 +695,9 @@ function fenceNode(
     context: Context,
     lines: Line[],
     i: number,
-    attributes: Attributes | undefined,
+    block: AttributeBlock | undefined,
 ): { node: BlockNode; next: number } {
+    const attributes = block?.attributes;
     const open = lines[i] as Line;
     let k = i + 1;
     const body: Line[] = [];
@@ -714,16 +715,29 @@ function fenceNode(
     const info = open.text.trim().replace(/^`+/, "").trim();
     const last = closed ?? body[body.length - 1] ?? open;
     const range = { start: trimmed(open).start, end: trimmed(last).end };
+    const title = info === "mermaid" ? takeNamed(attributes, "title") : undefined;
+    const titleRange = block?.values.title;
     const node =
         info === "math"
             ? make<BlockNode>(context, "equation", { tex: text }, attributes, range)
-            : make<BlockNode>(
-                  context,
-                  "programListing",
-                  { language: info === "" ? undefined : info, text },
-                  attributes,
-                  range,
-              );
+            : info === "mermaid"
+              ? make<BlockNode>(
+                    context,
+                    "figure",
+                    {
+                        mermaid: text,
+                        caption: title && titleRange ? inline(context, [titleRange]) : undefined,
+                    },
+                    attributes,
+                    range,
+                )
+              : make<BlockNode>(
+                    context,
+                    "programListing",
+                    { language: info === "" ? undefined : info, text },
+                    attributes,
+                    range,
+                );
     return { node, next: k };
 }
 
@@ -791,7 +805,7 @@ function parseBlocks(context: Context, lines: Line[], headings: boolean, depth: 
                 continue;
             }
             case "FENCE_OPEN": {
-                const result = fenceNode(context, lines, i, take()?.attributes);
+                const result = fenceNode(context, lines, i, take());
                 out.push(result.node);
                 i = result.next;
                 continue;

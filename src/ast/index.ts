@@ -87,12 +87,18 @@ export interface ParagraphNode extends NodeBase {
     type: "paragraph";
     children: Inline;
 }
-export interface FigureNode extends NodeBase {
+export interface ImageFigureNode extends NodeBase {
     type: "figure";
     src: string;
     alt: string;
     caption?: Inline;
 }
+export interface MermaidFigureNode extends NodeBase {
+    type: "figure";
+    mermaid: string;
+    caption?: Inline;
+}
+export type FigureNode = ImageFigureNode | MermaidFigureNode;
 export type Alignment = "left" | "center" | "right" | null;
 export interface TableNode extends NodeBase {
     type: "table";

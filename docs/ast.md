@@ -29,7 +29,7 @@ interface Node {
 | `section`         | `sectionType: string`, `title: Inline`, `tocLevel?: number`, `children`           |
 | `nestedSection`   | `level: 1..5` (sect1 to sect5), `sectionType?: string`, `title: Inline`, `children` |
 | `paragraph`       | `children: Inline`                                                               |
-| `figure`          | `src`, `alt`, `caption?: Inline`                                                 |
+| `figure`          | `src`, `alt`, `caption?: Inline` for images; `mermaid` (exact), `caption?: Inline` for Mermaid |
 | `table`           | `align: ("left" \| "center" \| "right" \| null)[]`, `header: Inline[]`, `rows: Inline[][]`, `caption?: Inline` |
 | `programListing`  | `language?`, `text` (exact)                                                      |
 | `equation`        | `tex` (exact)                                                                    |
@@ -68,6 +68,6 @@ Notes:
 ## Rules
 
 - Every node produced by the parser carries a `location`.
-- Literal nodes (`inlineCode`, `inlineMath`, `programListing`, `equation`, `rawHtml`, `inlineHtml`) store their content verbatim.
+- Literal nodes (`inlineCode`, `inlineMath`, `programListing`, `equation`, `rawHtml`, `inlineHtml`) and `figure.mermaid` store their content verbatim.
 - Generated nodes (TOC, index and glossary entries, generated IDs) have `generated: true` and no `location`.
 - The mdast, hast and CommonMark ASTs are never used as the primary representation.

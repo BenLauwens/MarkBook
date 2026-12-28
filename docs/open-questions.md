@@ -11,7 +11,7 @@ None.
 - Index terms `{term}` shall not start with `#` or `.` and shall not contain `=`; this removes the clash with attribute blocks.
 - Escapes: `\\ \* \_ \[ \] \{ \|`, an escaped backtick and a leading `\#`; typography is suppressed by escaping its first character. Backticks inside code spans are escaped with a backslash.
 - Tables use Julia Markdown pipe-table syntax.
-- Figures come from standard Markdown image links: the link text is the alt text, the title is the figcaption.
+- Figures come from standard Markdown image links or `mermaid` fences; the `title` attribute is the figcaption.
 - No standard admonition types; an unknown kind is just a `data-type` value; the title is an `<h5>`.
 - Frontmatter is unnumbered; `preface`, `foreword`, `introduction` and `toc` are mainmatter. Mainmatter starts in Roman numerals and the first chapter restarts in Arabic at 1. Backmatter is unnumbered.
 - Sorting is locale-independent (NFC, `toLowerCase()`, code point order).

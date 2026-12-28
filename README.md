@@ -56,7 +56,7 @@ Highlights (full reference in [docs/language.md](./docs/language.md)):
 | Definition lists | `Term` / `:   Definition` (also used for glossary and bibliography) |
 | Math             | `` ``E = mc^2`` `` inline, ` ```math ` blocks           |
 | Tables           | Julia Markdown pipe tables                              |
-| Figures          | standard image link alone in a paragraph                |
+| Figures          | standard image link alone in a paragraph, or a `mermaid` fenced block (rendered by the consumer) |
 | References       | `[#id]` cross reference, `[@key]` citation, `[^label]` footnote |
 | Index            | inline `{term}`, generated into `{data-type="index"}`   |
 | TOC              | `{data-type="toc" toc-level="3"}`                       |

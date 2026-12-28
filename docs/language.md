@@ -332,6 +332,20 @@ The content is emitted exactly (HTML-escaped, nothing else). An unterminated fen
 
 A listing that itself contains three-backtick fences, for example MarkBook source, is opened and closed with four backticks instead. Lines of three backticks inside it are content; only a line of exactly four backticks ends it. The info string, the equation form (`math`) and the output are the same.
 
+### Mermaid figures
+
+A fenced block with the language `mermaid` is a figure. Its source is literal text, not Markdown, and is emitted as escaped text in a `<pre data-type="mermaid">` placeholder inside the figure. MarkBook does not render or validate Mermaid syntax; consumers may render the placeholder with a Mermaid implementation.
+
+````markdown
+{#workflow .inline title="A **workflow**"}
+```mermaid
+flowchart LR
+  A --> B
+```
+````
+
+The preceding attribute block applies to the figure, as for images. Its optional `title` becomes an inline-Markdown `<figcaption>` after the placeholder; IDs, references, generated caption IDs, placement classes and content-model restrictions are the same as for image figures. An unterminated fence reports `PARSE_UNTERMINATED_FENCE` and retains its source.
+
 ### Equations
 
 A fenced block with the language `math`.

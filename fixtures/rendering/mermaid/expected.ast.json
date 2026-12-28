@@ -1,0 +1,220 @@
+{
+  "type": "document",
+  "mode": "article",
+  "children": [
+    {
+      "type": "section",
+      "sectionType": "chapter",
+      "title": [
+        {
+          "type": "text",
+          "value": "Diagrams",
+          "location": {
+            "source": "source.md",
+            "start": {
+              "line": 1,
+              "column": 3,
+              "offset": 2
+            },
+            "end": {
+              "line": 1,
+              "column": 11,
+              "offset": 10
+            }
+          }
+        }
+      ],
+      "children": [
+        {
+          "type": "figure",
+          "mermaid": "flowchart LR\n  A --> B",
+          "caption": [
+            {
+              "type": "text",
+              "value": "A ",
+              "location": {
+                "source": "source.md",
+                "start": {
+                  "line": 3,
+                  "column": 27,
+                  "offset": 38
+                },
+                "end": {
+                  "line": 3,
+                  "column": 29,
+                  "offset": 40
+                }
+              }
+            },
+            {
+              "type": "strong",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "workflow",
+                  "location": {
+                    "source": "source.md",
+                    "start": {
+                      "line": 3,
+                      "column": 31,
+                      "offset": 42
+                    },
+                    "end": {
+                      "line": 3,
+                      "column": 39,
+                      "offset": 50
+                    }
+                  }
+                }
+              ],
+              "location": {
+                "source": "source.md",
+                "start": {
+                  "line": 3,
+                  "column": 29,
+                  "offset": 40
+                },
+                "end": {
+                  "line": 3,
+                  "column": 41,
+                  "offset": 52
+                }
+              }
+            }
+          ],
+          "attributes": {
+            "id": "workflow",
+            "classes": [
+              "inline"
+            ]
+          },
+          "location": {
+            "source": "source.md",
+            "start": {
+              "line": 4,
+              "column": 1,
+              "offset": 55
+            },
+            "end": {
+              "line": 7,
+              "column": 4,
+              "offset": 92
+            }
+          }
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "value": "See ",
+              "location": {
+                "source": "source.md",
+                "start": {
+                  "line": 9,
+                  "column": 1,
+                  "offset": 94
+                },
+                "end": {
+                  "line": 9,
+                  "column": 5,
+                  "offset": 98
+                }
+              }
+            },
+            {
+              "type": "crossReference",
+              "target": "workflow",
+              "location": {
+                "source": "source.md",
+                "start": {
+                  "line": 9,
+                  "column": 5,
+                  "offset": 98
+                },
+                "end": {
+                  "line": 9,
+                  "column": 16,
+                  "offset": 109
+                }
+              }
+            },
+            {
+              "type": "text",
+              "value": ".",
+              "location": {
+                "source": "source.md",
+                "start": {
+                  "line": 9,
+                  "column": 16,
+                  "offset": 109
+                },
+                "end": {
+                  "line": 9,
+                  "column": 17,
+                  "offset": 110
+                }
+              }
+            }
+          ],
+          "location": {
+            "source": "source.md",
+            "start": {
+              "line": 9,
+              "column": 1,
+              "offset": 94
+            },
+            "end": {
+              "line": 9,
+              "column": 17,
+              "offset": 110
+            }
+          }
+        },
+        {
+          "type": "figure",
+          "mermaid": "pie\n  \"A\" : 1",
+          "location": {
+            "source": "source.md",
+            "start": {
+              "line": 11,
+              "column": 1,
+              "offset": 112
+            },
+            "end": {
+              "line": 14,
+              "column": 4,
+              "offset": 140
+            }
+          }
+        }
+      ],
+      "location": {
+        "source": "source.md",
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 14,
+          "column": 4,
+          "offset": 140
+        }
+      }
+    }
+  ],
+  "location": {
+    "source": "source.md",
+    "start": {
+      "line": 1,
+      "column": 1,
+      "offset": 0
+    },
+    "end": {
+      "line": 15,
+      "column": 1,
+      "offset": 141
+    }
+  }
+}
