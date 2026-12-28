@@ -212,6 +212,95 @@ test("headings retain two content lines across blocks without counting inline sp
     assert.equal(handler.onOverflow(undefined, rendered, bounds), undefined);
 });
 
+test("overflowing listings move only when fewer than eight rendered lines fit", () => {
+    const start = template.indexOf("class ListingLines");
+    const end = template.indexOf("window.Paged.registerHandlers(ListingLines)", start);
+    assert.ok(start >= 0 && end > start);
+    const handler = runInNewContext(`new (${template.slice(start, end).trim()})()`, {
+        window: { Paged: { Handler: class {} } },
+        getComputedStyle: () => ({ lineHeight: "10px", borderTopWidth: "1px", paddingTop: "2px" }),
+    }) as { onOverflow(overflow: unknown, rendered: unknown, bounds: unknown, layout?: unknown): unknown };
+    let first = { top: 18, left: 0 };
+    const listing = {
+        getClientRects: () => [first, { top: 0, left: 200 }],
+        getBoundingClientRect: () => assert.fail("Measure the first fragment, not the combined columns"),
+        style: { paddingBottom: "", borderBottomWidth: "" },
+    };
+    const span = { closest: () => listing };
+    const rendered = { contains: (element: unknown) => element === listing };
+    const bounds = { bottom: 100, height: 100, right: 100 };
+    const moved: unknown[] = [];
+    const overflow = {
+        startContainer: { nodeType: 3, parentElement: span },
+        setStartBefore: (element: unknown) => moved.push(element),
+    };
+    const updated = {};
+    const layout = { findOverflow: () => updated };
+
+    assert.equal(handler.onOverflow(overflow, rendered, bounds, layout), overflow);
+    assert.deepEqual(moved, [listing]);
+    first = { top: 17, left: 0 };
+    assert.equal(handler.onOverflow(overflow, rendered, bounds, layout), updated);
+    assert.equal(listing.style.paddingBottom, "0");
+    assert.equal(listing.style.borderBottomWidth, "0");
+    assert.equal(moved.length, 1);
+    first = { top: 18, left: 100 };
+    assert.equal(handler.onOverflow(overflow, rendered, bounds), undefined);
+    first = { top: 18, left: 0 };
+    assert.equal(handler.onOverflow(overflow, rendered, { ...bounds, height: 82 }), undefined);
+    assert.equal(handler.onOverflow(undefined, rendered, bounds), undefined);
+    assert.equal(
+        handler.onOverflow({ startContainer: { nodeType: 1, closest: () => null } }, rendered, bounds),
+        undefined,
+    );
+    assert.equal(moved.length, 1);
+});
+
+test("listing pagination preserves blank and repeated lines and continuation offsets", () => {
+    const start = template.indexOf("class ListingLines");
+    const end = template.indexOf("window.Paged.registerHandlers(ListingLines)", start);
+    assert.ok(start >= 0 && end > start);
+    const parts: string[][] = [];
+    const nodes = ["same\n\nsame\n", "highlighted"].map((data) => ({
+        data,
+        replaceWith(fragment: { children: { textContent: string }[] }) {
+            parts.push(fragment.children.map((child) => child.textContent));
+        },
+    }));
+    const handler = runInNewContext(`new (${template.slice(start, end).trim()})()`, {
+        window: { Paged: { Handler: class {} } },
+        NodeFilter: { SHOW_TEXT: 4 },
+        document: {
+            createTreeWalker: () => {
+                let index = 0;
+                return { nextNode: () => nodes[index++] };
+            },
+            createDocumentFragment: () => ({
+                children: [] as { textContent: string }[],
+                append(child: { textContent: string }) {
+                    this.children.push(child);
+                },
+            }),
+            createElement: () => ({ textContent: "" }),
+        },
+    }) as {
+        beforeParsed(root: unknown): void;
+        onPageLayout(wrapper: unknown, token: unknown): void;
+        onBreakToken(token: unknown, overflow?: unknown): unknown;
+    };
+    handler.beforeParsed({ querySelectorAll: () => [{}] });
+    assert.deepEqual(parts, [["same\n", "\n", "same\n"], ["highlighted"]]);
+
+    const source = {};
+    const token = { node: source, offset: 2 };
+    const text = { nodeType: 3, parentElement: { closest: () => ({}) } };
+    handler.onPageLayout({}, { node: source, offset: 100 });
+    assert.equal(handler.onBreakToken(token, { startContainer: text, startOffset: 12 }), token);
+    assert.equal(token.offset, 112);
+    assert.equal(handler.onBreakToken({ node: {}, offset: 2 }, { startContainer: text, startOffset: 12 }), undefined);
+    assert.equal(handler.onBreakToken(token), undefined);
+});
+
 test("split flow tables repeat their header before continuation rows are measured", () => {
     const start = template.indexOf("class TableHeaders");
     const end = template.indexOf("window.Paged.registerHandlers(TableHeaders)", start);

@@ -294,6 +294,61 @@
             }
         }
         window.Paged.registerHandlers(TableHeaders);
+        class ListingLines extends window.Paged.Handler {
+            beforeParsed(root) {
+                for (const listing of root.querySelectorAll('pre[data-type="program-listing"]')) {
+                    const walker = document.createTreeWalker(listing, NodeFilter.SHOW_TEXT);
+                    const nodes = [];
+                    let node;
+                    while ((node = walker.nextNode())) nodes.push(node);
+                    for (const text of nodes) {
+                        const fragment = document.createDocumentFragment();
+                        // Paged.js needs distinct elements to find blank lines and distinguish repeated text.
+                        for (const part of text.data.match(/[^\n]*\n|[^\n]+$/g) ?? []) {
+                            const span = document.createElement("span");
+                            span.textContent = part;
+                            fragment.append(span);
+                        }
+                        text.replaceWith(fragment);
+                    }
+                }
+            }
+            onPageLayout(wrapper, token) {
+                this.start = token;
+            }
+            onBreakToken(token, overflow) {
+                const text = overflow?.startContainer;
+                if (!token || token.node !== this.start?.node || !this.start?.offset || text?.nodeType !== 3 || !text.parentElement?.closest('pre[data-type="program-listing"]')) return;
+                // A repeated substring can make Paged.js resolve a continuation to an earlier offset.
+                token.offset = this.start.offset + overflow.startOffset;
+                return token;
+            }
+            onOverflow(overflow, rendered, bounds, layout) {
+                if (!overflow) return;
+                const container = overflow.startContainer;
+                const element = container.nodeType === 1 ? container : container.parentElement;
+                const listing = element?.closest('pre[data-type="program-listing"]');
+                if (!listing || !rendered.contains(listing)) return;
+                const first = listing.getClientRects()[0];
+                if (!first || first.left >= bounds.right) return;
+                const style = getComputedStyle(listing);
+                const lineHeight = parseFloat(style.lineHeight);
+                const inset = parseFloat(style.borderTopWidth) + parseFloat(style.paddingTop);
+                const available = bounds.bottom - first.top - inset;
+                // Do not move an unavoidably short fragment on a page that cannot hold eight lines.
+                if (lineHeight > 0 && bounds.height >= inset + 8 * lineHeight && available < 8 * lineHeight) {
+                    overflow.setStartBefore(listing);
+                    return overflow;
+                }
+                if (lineHeight > 0 && available >= 8 * lineHeight) {
+                    // Measure a split fragment without end decorations so they cannot displace a fitting line.
+                    listing.style.paddingBottom = "0";
+                    listing.style.borderBottomWidth = "0";
+                    return layout.findOverflow(rendered, bounds) ?? null;
+                }
+            }
+        }
+        window.Paged.registerHandlers(ListingLines);
         class HeadingLines extends window.Paged.Handler {
             onOverflow(overflow, rendered, bounds) {
                 if (!overflow) return;

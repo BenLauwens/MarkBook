@@ -98,6 +98,7 @@ Level-2 and level-3 headings marked `{data-type="slide"}` retain their ordinary 
 - Mirrored margins: top 2.5 cm, bottom 2.5 cm, inside 1.5 cm, outside 7.5 cm. The main text column is 12 cm wide, and the outer margin has 6.5 cm of usable width after padding.
 - Recto/verso layout.
 - Section and subsection headings stay with at least two lines of following text before a page break. The page handler counts lines across blocks, including when the first paragraph is only one line long.
+- A program listing that does not fit moves to the next page if fewer than eight rendered lines fit in the remaining space; otherwise it splits across pages. Wrapped and blank lines count as rendered lines. Listings inside environments and inline or wide admonitions can split too; outer-margin items retain their existing height limit.
 - Compact: little whitespace around headings, compact listings and tables, minimal chapter-opening waste.
 
 ### Numbering

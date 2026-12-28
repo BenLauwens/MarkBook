@@ -353,7 +353,9 @@ pre[data-type="program-listing"] {
     border-radius: 0 8px 8px 0;
     line-height: 1.25;
     white-space: pre-wrap;
-    break-inside: avoid;
+    break-inside: auto;
+    orphans: 1;
+    widows: 1;
 }
 :is(div, aside)[data-type]:not([data-type="equation"]):not([data-type="footnote"]):not([data-type="part"]):not([data-type="abstract"]) pre[data-type="program-listing"] {
     border-left-width: 1px;
@@ -713,6 +715,9 @@ aside[data-type]:not([data-type="abstract"]):not([data-type="equation"]):not([da
     break-inside: avoid;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+}
+:is(div[data-type]:not([data-type="equation"]):not([data-type="footnote"]):not([data-type="part"]):not([data-type="abstract"]), aside[data-type]:not([data-type="abstract"]):not([data-type="equation"]):not([data-type="footnote"]):not([data-type="part"]):is(.inline, .wide)):has(pre[data-type="program-listing"]) {
+    break-inside: auto;
 }
 aside[data-type]:not([data-type="abstract"]):not([data-type="equation"]):not([data-type="footnote"]):not([data-type="part"])::before,
 aside > .admonition-heading {
