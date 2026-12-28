@@ -73,6 +73,10 @@ async function writeStandalone(compilation, output, title) {
             return `<img${attributes}src="${dataURL(join(examples, src), "image/svg+xml")}"`;
         });
 
+    html = html.replace(
+        'const defaultBadgeSvg = "";',
+        `const defaultBadgeSvg = ${JSON.stringify(readFileSync(join(examples, "images/erm-badge.svg"), "utf8"))};`,
+    );
     for (const match of html.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)) {
         const bundle = await build({
             stdin: { contents: match[1], resolveDir: examples, sourcefile: "book.html.js" },

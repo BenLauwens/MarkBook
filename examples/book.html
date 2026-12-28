@@ -40,6 +40,110 @@
                 started = true;
             }
         }
+        const defaultBadgeUrl = "images/erm-badge.svg";
+        const defaultBadgeSvg = "";
+        function titlepageDiagonals(header) {
+            const namespace = "http://www.w3.org/2000/svg";
+            const width = 160;
+            const height = header ? 61 : 25;
+            const svg = document.createElementNS(namespace, "svg");
+            svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+            svg.setAttribute("preserveAspectRatio", "none");
+            svg.setAttribute("class", "titlepage-diagonals");
+            svg.setAttribute("aria-hidden", "true");
+            svg.setAttribute("stroke", "#000");
+            svg.setAttribute("stroke-width", "0.11");
+            const line = (offset, left) => {
+                const top = Math.max(0, left - offset);
+                const bottom = Math.min(height, width - offset);
+                if (bottom <= top) return;
+                const element = document.createElementNS(namespace, "line");
+                element.setAttribute("x1", String(offset + top));
+                element.setAttribute("y1", String(top));
+                element.setAttribute("x2", String(offset + bottom));
+                element.setAttribute("y2", String(bottom));
+                svg.append(element);
+            };
+            if (header) {
+                // Continue the upper-right bevel of the default badge.
+                for (let offset = 40.5; offset > 21.5 - height; offset -= 3) line(offset, 21.5);
+                for (let offset = width - height; offset < width; offset += 3) line(offset, 0);
+            } else {
+                for (let offset = -24; offset < width; offset += 3) line(offset, 0);
+            }
+            return svg;
+        }
+        async function prepareTitlePages(root) {
+            const fields = ["university", "author", "rank", "rank-2", "year", "course", "badge-url"];
+            const images = [];
+            let badgeNumber = 0;
+            for (const section of root.children) {
+                if (!section.matches('section[data-type="titlepage"]') ||
+                    !fields.some((field) => section.hasAttribute(`data-${field}`))) continue;
+                const heading = section.querySelector(":scope > h1");
+                if (!heading) continue;
+                const badgeUrl = section.getAttribute("data-badge-url")?.trim();
+                if (badgeUrl && (/[\x00-\x20\\]/.test(badgeUrl) || badgeUrl.startsWith("//") ||
+                    (/^[a-z][a-z0-9+.-]*:/i.test(badgeUrl) && !/^https:\/\//i.test(badgeUrl)))) {
+                    throw new Error("Title page badge URL must be HTTPS or a relative path.");
+                }
+                const header = document.createElement("div");
+                header.className = "titlepage-header";
+                let badge;
+                if (!badgeUrl && defaultBadgeSvg) {
+                    const parsed = new DOMParser().parseFromString(defaultBadgeSvg, "image/svg+xml");
+                    if (parsed.querySelector("parsererror")) throw new Error("The default title page badge is invalid.");
+                    badge = document.importNode(parsed.documentElement, true);
+                    const prefix = `titlepage-badge-${++badgeNumber}-`;
+                    for (const element of [badge, ...badge.querySelectorAll("[id]")]) {
+                        if (element.id) element.id = prefix + element.id;
+                    }
+                    for (const element of badge.querySelectorAll("[clip-path]")) {
+                        const clip = element.getAttribute("clip-path");
+                        if (clip?.startsWith("url(#")) element.setAttribute("clip-path", `url(#${prefix}${clip.slice(5)}`);
+                    }
+                    badge.setAttribute("role", "img");
+                    badge.setAttribute("aria-label", "Academy badge");
+                    badge.setAttribute("preserveAspectRatio", "none");
+                } else {
+                    badge = document.createElement("img");
+                    badge.alt = "Academy badge";
+                    badge.src = badgeUrl
+                        ? new URL(badgeUrl, window.opener?.document.baseURI ?? document.baseURI).href
+                        : defaultBadgeUrl;
+                    const loader = new Image();
+                    loader.src = badge.src;
+                    images.push(loader.decode());
+                }
+                badge.setAttribute("class", "titlepage-badge");
+                const university = document.createElement("div");
+                university.className = "titlepage-university";
+                university.textContent = section.getAttribute("data-university") ?? "Royal Military Academy";
+                header.append(titlepageDiagonals(true), badge, university);
+                const author = document.createElement("div");
+                author.className = "titlepage-author";
+                for (const field of ["author", "rank", "rank-2"]) {
+                    const value = section.getAttribute(`data-${field}`);
+                    if (value) {
+                        const line = document.createElement("div");
+                        if (field === "author") line.className = "titlepage-author-name";
+                        line.textContent = value;
+                        author.append(line);
+                    }
+                }
+                const year = document.createElement("div");
+                year.className = "titlepage-year";
+                year.textContent = section.getAttribute("data-year") ?? "";
+                year.append(titlepageDiagonals(false));
+                const course = document.createElement("div");
+                course.className = "titlepage-course";
+                course.textContent = section.getAttribute("data-course") ?? "";
+                section.setAttribute("data-cover", "");
+                heading.before(header);
+                heading.after(author, year, course);
+            }
+            await Promise.all(images);
+        }
         // The note moves to its reference, where a numbered call replaces the link. The note itself is hidden in the text;
         // the page handler below shows it in the outer margin.
         function placeFootnotes(root) {
@@ -357,6 +461,7 @@
             highlightListings(template.content);
             placeFootnotes(template.content);
             markNumbering(template.content);
+            await prepareTitlePages(template.content);
             for (const chapter of template.content.querySelectorAll("section[data-top-level]")) {
                 const title = chapter.querySelector(":scope > h1");
                 if (title) title.setAttribute("data-chapter-title", title.textContent);

@@ -498,6 +498,84 @@ section[data-type="sect5"] > h1 {
     text-align: center;
 }
 
+section[data-top-level][data-type="titlepage"][data-cover] {
+    --titlepage-title-color: #315f86;
+    display: grid;
+    grid-template-rows: 6.1cm 6cm 7.7cm 2.5cm auto;
+    min-height: 24.7cm;
+    break-inside: avoid;
+    font-family: "STIX Two Text", serif;
+    color: #000;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+section[data-top-level][data-type="titlepage"][data-cover] > h1 {
+    align-self: center;
+    margin: 0;
+    color: var(--titlepage-title-color);
+    font-size: 24pt;
+    font-weight: normal;
+    line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+.titlepage-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1cm;
+    isolation: isolate;
+}
+.titlepage-diagonals {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.titlepage-badge {
+    width: 4.3cm;
+    height: 6.1cm;
+    object-fit: contain;
+    flex: none;
+}
+.titlepage-university {
+    flex: 1;
+    max-width: 8cm;
+    font-size: 21pt;
+    line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+.titlepage-author {
+    align-self: center;
+    font-size: 13pt;
+    line-height: 1.5;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+.titlepage-author-name {
+    margin-bottom: 0.35em;
+    color: var(--titlepage-title-color);
+    font-size: 16pt;
+}
+.titlepage-year {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30pt;
+}
+.titlepage-course {
+    padding-top: 0.35cm;
+    font-size: 13pt;
+    overflow-wrap: anywhere;
+}
+
 /* Only sect1 headings are numbered; the script sets data-number because Paged.js counters break across split sections */
 
 section[data-type="sect1"] > h1[data-number]::before,

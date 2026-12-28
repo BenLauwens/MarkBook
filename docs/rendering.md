@@ -80,6 +80,16 @@ When the inline header is present, the combined kind-and-title block is justifie
 
 ### Page layout
 
+The example template can turn a top-level `titlepage` section into an academy-style cover. Add any of `data-university`, `data-author`, `data-rank`, `data-rank-2`, `data-year`, `data-course` or `data-badge-url` to its attribute block:
+
+```markdown
+{data-type="titlepage" data-university="Royal Military Academy" data-author="Ben Lauwens, Dr. ir" data-rank="Colonel IMM" data-rank-2="Professor" data-year="2026" data-course="ES123"}
+# Computer Algorithms and Programming Project
+```
+
+The heading is the title. Fields are plain text; the optional second rank is a separate line. The university defaults to Royal Military Academy and the badge defaults to the bundled academy badge. An optional badge URL must be HTTPS or a relative path; a custom image must be available when paginating. The standalone example embeds the default badge and works offline. A titlepage without these attributes retains the existing template layout. The compiler preserves these ordinary attributes and does not itself generate a cover; the example template creates it before pagination. Extra section content remains in the document after the cover.
+The author's name is larger than the rank lines, smaller than the university name and shares the title colour. The header and year decorations use matching vector hairlines, with the left header lines extending behind the badge.
+
 A source headed `{data-type="slides"}` currently uses the ordinary article layout, including Arabic page numbers, rather than a presentation layout. Dedicated slide rendering and printing are deferred.
 
 Level-2 and level-3 headings marked `{data-type="slide"}` retain their ordinary heading sizes and layout. The renderer preserves the marker and emits `data-level="2"` or `data-level="3"`; the template uses this level to keep level-2 section numbering, contents labels and running titles unchanged.

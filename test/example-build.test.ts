@@ -44,6 +44,8 @@ test("the built example embeds its libraries, styles, fonts and images", () => {
         assert.match(url ?? "", /^data:image\/svg\+xml;base64,[A-Za-z0-9+/]+=*$/);
     }
     assert.ok(html.includes("Bundled asset licenses"));
+    assert.ok(html.includes('id="svg174"'));
+    assert.doesNotMatch(html, /const defaultBadgeSvg = ""/);
     for (const license of [
         "LICENSE-STIXTwo",
         "LICENSE-JuliaMono",

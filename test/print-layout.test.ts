@@ -136,7 +136,7 @@ test("printed generic SVG monospace labels use JuliaMono without changing explic
 
 test("slides use ordinary Arabic page numbering until dedicated presentation layout exists", () => {
     const start = template.indexOf("function markNumbering(");
-    const end = template.indexOf("// The note moves", start);
+    const end = template.indexOf("const defaultBadgeUrl", start);
     assert.ok(start >= 0 && end > start);
     const markNumbering = runInNewContext(`(${template.slice(start, end).trim()})`) as (body: unknown) => void;
     const attributes = new Map([["data-type", "slides"]]);
