@@ -1,6 +1,6 @@
 {
     "name": "markbook",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Converts a Markdown-inspired publishing language to semantic HTMLBook.",
     "license": "MIT",
     "type": "module",

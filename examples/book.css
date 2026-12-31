@@ -1062,6 +1062,7 @@ nav[data-type="toc"] a[data-roman]::after {
     content: target-counter(attr(href), page, lower-roman);
 }
 nav[data-type="toc"] a[data-level="0"] {
+    font-size: 1.1em;
     font-weight: bold;
     margin-top: 0.6em;
 }
