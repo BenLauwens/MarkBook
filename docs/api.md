@@ -55,6 +55,7 @@ interface RenderOptions {
     prettyPrint?: boolean; // default false
     reportInfo?: boolean; // emit "info" diagnostics, default false
     idPrefix?: string; // fragments only, see "Fragments"
+    print?: boolean; // omit .hidden sections before print synthesis; default false
 }
 
 interface CompileOptions extends ParseOptions, RenderOptions {}
@@ -97,6 +98,9 @@ interface Diagnostic {
 - All results are plain data (JSON-serializable AST) and are not shared between calls; the library keeps no global state.
 - `compile` with one source produces an article, with several a book. With `fragment: true` it produces a fragment (see below).
 - **The output is not sanitized.** Raw HTML, link and image URLs and the attributes of attribute blocks are passed through. MarkBook has no secure or insecure mode; consumers that render untrusted sources shall sanitize the generated HTML themselves before it is inserted into a page.
+- `print: true` omits `.hidden` sections and their descendants from the rendered document and print synthesis.
+    References from visible content to targets found only in omitted sections become text indicating the omission.
+    Use this option for print previews and printable HTML; the default keeps hidden sections on screen.
 
 ## Fragments
 

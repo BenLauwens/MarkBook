@@ -108,6 +108,10 @@ npm run build           # dist/index.js, index.d.ts, default.css; examples/
 
 Run typecheck, tests, lint and format check before finishing a change; run the build when the public API, CSS or packaging changes. CI runs the same on Node.js 22.12.0 and 24.x; keep `.github/workflows/ci.yml` aligned with the scripts and the `engines` range.
 
+## Git and releases
+
+After each successful modification, run the relevant validation, commit the changes, and push the commit to GitHub. Small modifications receive a minor release. For a larger change that warrants a major release, ask the user for confirmation before creating it. Tag and publish approved releases on GitHub; the initial release is `0.1.0`.
+
 ## Conventions
 
 - Small, focused modules; explicit types on public functions; no `any` in the public API.

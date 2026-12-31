@@ -34,9 +34,10 @@ const docs = documents.map((name, index) => {
 });
 const afterBlocks = book.findIndex((source) => source.name >= "20");
 book.splice(afterBlocks, 0, ...docs);
-const result = compile({ sources: book });
+const result = compile({ sources: book, print: true });
 const article = compile({
     sources: [{ name: "article.md", content: readFileSync(join(root, "examples/article.md"), "utf8") }],
+    print: true,
 });
 for (const compilation of [result, article]) {
     for (const diagnostic of compilation.diagnostics)

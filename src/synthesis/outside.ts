@@ -24,6 +24,7 @@ export function placeOutsideSections(ast: DocumentNode): void {
     const created = new Map<string, SectionNode>();
     const moved = new Map<SectionNode, SectionChild[]>();
     for (const source of sections) {
+        if (source.attributes?.classes?.includes("hidden")) continue;
         const kept = [];
         for (const child of source.children) {
             const classes = child.attributes?.classes ?? [];
@@ -31,6 +32,7 @@ export function placeOutsideSections(ast: DocumentNode): void {
             if (
                 child.type !== "nestedSection" ||
                 child.level !== 1 ||
+                classes.includes("hidden") ||
                 !classes.includes("outside") ||
                 sectionType === undefined ||
                 !TOP_LEVEL_SECTION_TYPES.has(sectionType)
@@ -40,7 +42,10 @@ export function placeOutsideSections(ast: DocumentNode): void {
             }
 
             let destination =
-                sections.find((section) => section.sectionType === sectionType) ?? created.get(sectionType);
+                sections.find(
+                    (section) =>
+                        section.sectionType === sectionType && !section.attributes?.classes?.includes("hidden"),
+                ) ?? created.get(sectionType);
             if (!destination) {
                 destination = {
                     type: "section",

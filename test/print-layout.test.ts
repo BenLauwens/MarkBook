@@ -384,6 +384,7 @@ function marginHandler(): MarginHandler {
     assert.ok(start >= 0 && end > start);
     return runInNewContext(`new (${template.slice(start, end).trim()})()`, {
         window: { Paged: { Handler: class {} } },
+        notebookContext: () => "",
         document: {
             createDocumentFragment: () => {
                 const children: unknown[] = [];

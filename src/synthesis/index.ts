@@ -3,6 +3,7 @@ import type { Diagnostic, SourceLocation } from "../types.js";
 import { resolveBibliography } from "./bibliography.js";
 import { checkFootnotes } from "./footnotes.js";
 import { generateGlossary } from "./glossary.js";
+import { omitHiddenSections } from "./hidden.js";
 import { assignIds } from "./ids.js";
 import { generateIndex } from "./index-generation.js";
 import { placeOutsideSections } from "./outside.js";
@@ -35,13 +36,20 @@ function synthesizeFragment(document: DocumentNode): Diagnostic[] {
 }
 
 /** Runs the synthesis steps of docs/synthesis.md on a copy of the AST. */
-export function synthesize(ast: DocumentNode): SynthesisResult {
+export function synthesize(ast: DocumentNode, options: { print?: boolean } = {}): SynthesisResult {
     if (typeof ast !== "object" || ast === null || ast.type !== "document") {
         throw new TypeError("ast must be a document node");
     }
     const copy = structuredClone(ast);
-    if (copy.mode === "fragment") return { document: copy, diagnostics: synthesizeFragment(copy) };
+    if (copy.mode === "fragment") {
+        if (options.print) {
+            assignIds(copy);
+            omitHiddenSections(copy);
+        }
+        return { document: copy, diagnostics: synthesizeFragment(copy) };
+    }
     const diagnostics = [...assignIds(copy)];
+    if (options.print) omitHiddenSections(copy);
     placeOutsideSections(copy);
     diagnostics.push(
         ...assignIds(copy),

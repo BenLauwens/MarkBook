@@ -1,6 +1,6 @@
 import type { DocumentNode } from "../ast/index.js";
 import type { Diagnostic, SourceLocation } from "../types.js";
-import { compareTerms, firstSynthesisTarget, locationOf, plainText, report, walk } from "./shared.js";
+import { compareTerms, firstSynthesisTarget, locationOf, plainText, report, walkVisible } from "./shared.js";
 import type { AnyNode } from "./shared.js";
 
 type Entry = { term: AnyNode[]; definition: AnyNode[]; text: string };
@@ -16,7 +16,7 @@ export function generateGlossary(ast: DocumentNode): Diagnostic[] {
     const seen = new Set<string>();
     const entries: Entry[] = [];
     let slot: number | undefined;
-    walk(ast, (section) => {
+    walkVisible(ast, (section) => {
         if (section.type !== "section" && section.type !== "nestedSection") return;
         if (section.sectionType === "bibliography") return;
         const kept: AnyNode[] = [];

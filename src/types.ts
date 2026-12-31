@@ -26,6 +26,7 @@ export interface RenderOptions {
     prettyPrint?: boolean;
     reportInfo?: boolean;
     idPrefix?: string;
+    print?: boolean;
 }
 
 export interface CompileOptions extends ParseOptions, RenderOptions {}

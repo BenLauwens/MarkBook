@@ -1,6 +1,6 @@
 import type { DocumentNode } from "../ast/index.js";
 import type { Diagnostic, SourceLocation } from "../types.js";
-import { compareTerms, firstSynthesisTarget, report, walk } from "./shared.js";
+import { compareTerms, firstSynthesisTarget, report, walkVisible } from "./shared.js";
 import type { AnyNode } from "./shared.js";
 
 /** Index generation of docs/synthesis.md. Works in place; index terms must already have their IDs. */
@@ -9,7 +9,7 @@ export function generateIndex(ast: DocumentNode): Diagnostic[] {
     if (!section) return [];
 
     const locators = new Map<string, string[]>();
-    walk(ast, (node) => {
+    walkVisible(ast, (node) => {
         if (node.type !== "indexTerm") return;
         const term = (node.term as string).normalize("NFC");
         const list = locators.get(term) ?? [];

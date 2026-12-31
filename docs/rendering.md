@@ -30,6 +30,11 @@ The resulting `examples/book.built.html` contains everything needed to display t
 
 ### Listings and syntax highlighting
 
+For print preview, PDF and printable HTML, compile with `print: true` so `.hidden` sections are omitted before
+pagination and document synthesis. The example build does this. Screen compilation keeps them visible; the example
+stylesheet also hides `section.hidden` under `@media print` as a fallback. Use print compilation rather than CSS alone
+when references may target hidden content.
+
 The language only emits escaped text inside `<pre data-type="program-listing" data-code-language="...">`. The generated HTMLBook carries no styling, only semantic markup (table column alignment is the class `left`, `center` or `right`). The example highlights listings in the browser, in the page template, before Paged.js starts: highlight.js (a pinned devDependency; `npm run assets` wraps it and the `javascript`, `typescript`, `markdown` and `xml` languages into `examples/vendor/highlightjs/`) is run over listings tagged `js`, `javascript`, `ts`, `typescript`, `markdown` or `html`, which adds `<span class="hljs-...">` markup to the page DOM. Other listings stay plain. The `.hljs-*` colours are ordinary rules in `examples/book.css`. The core library does not depend on highlight.js.
 
 ### Cross-reference text

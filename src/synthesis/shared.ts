@@ -16,6 +16,24 @@ export function walk(root: unknown, visit: (node: AnyNode) => void): void {
     }
 }
 
+/** Visits nodes outside sections marked as hidden from print. */
+export function walkVisible(root: unknown, visit: (node: AnyNode) => void): void {
+    if (Array.isArray(root)) {
+        for (const item of root) walkVisible(item, visit);
+    } else if (typeof root === "object" && root !== null) {
+        const node = root as AnyNode;
+        if (
+            (node.type === "section" || node.type === "nestedSection") &&
+            (node.attributes as { classes?: string[] } | undefined)?.classes?.includes("hidden")
+        )
+            return;
+        if (typeof node.type === "string") visit(node);
+        for (const [key, value] of Object.entries(node)) {
+            if (key !== "location" && key !== "attributes") walkVisible(value, visit);
+        }
+    }
+}
+
 export function idOf(node: AnyNode): string | undefined {
     return (node.attributes as { id?: string } | undefined)?.id;
 }
@@ -62,7 +80,11 @@ export function sectionsOfType(ast: unknown, sectionType: string): AnyNode[] {
 
 /** Prefers a level-2 target when present, then falls back to the first top-level target. */
 export function firstSynthesisTarget(ast: unknown, sectionType: string): AnyNode | undefined {
-    const sections = sectionsOfType(ast, sectionType);
+    const sections: AnyNode[] = [];
+    walkVisible(ast, (node) => {
+        if ((node.type === "section" || node.type === "nestedSection") && node.sectionType === sectionType)
+            sections.push(node);
+    });
     return (
         sections.find((section) => section.type === "nestedSection" && section.level === 1) ??
         sections.find((section) => section.type === "section")

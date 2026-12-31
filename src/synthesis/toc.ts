@@ -24,6 +24,7 @@ interface Entry {
 function nested(children: AnyNode[], depth: number, entries: Entry[]): void {
     for (const child of children) {
         if (child.type !== "nestedSection") continue;
+        if ((child.attributes as { classes?: string[] } | undefined)?.classes?.includes("hidden")) continue;
         const level = (child.level as number) + 1;
         if (level <= depth) entries.push({ target: idOf(child) as string, level, title: child.title as AnyNode[] });
         nested(child.children as AnyNode[], depth, entries);
@@ -31,6 +32,7 @@ function nested(children: AnyNode[], depth: number, entries: Entry[]): void {
 }
 
 function listed(section: AnyNode, depth: number, entries: Entry[]): void {
+    if ((section.attributes as { classes?: string[] } | undefined)?.classes?.includes("hidden")) return;
     if (!LISTED.has(section.sectionType as string)) return;
     entries.push({ target: idOf(section) as string, level: 1, title: section.title as AnyNode[] });
     nested(section.children as AnyNode[], depth, entries);

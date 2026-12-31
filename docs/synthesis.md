@@ -13,6 +13,7 @@ Source Collection
  ── synthesis ──────────────────────────────
  → Book Assembly
  → ID Assignment
+ → Print-only Hidden Section Omission (when requested)
  → Outside Section Placement
  → ID Assignment for Created Sections
  → Cross-Reference Resolution
@@ -32,6 +33,11 @@ Why this order:
 - IDs are assigned before outside placement so moved block content keeps its IDs. The moved `.outside` heading and all
     its attributes, including its ID, are discarded. A new level-1 destination receives its ID before references are
     resolved.
+- Print-only omission runs after initial ID assignment and before relocation and generated contents. Hidden sections,
+    including all descendants, do not contribute glossary entries, index locators or TOC entries. References from visible
+    content to targets found only in omitted sections are rendered as text identifying the omitted target, not as links.
+- In ordinary output, hidden sections remain visible, but generated TOCs, glossaries and indexes still ignore them;
+    their definition lists stay in place. Hidden `.outside` sections are not relocated.
 - IDs come before cross references so that every target exists when it is looked up.
 - Bibliography, glossary and index generation create generated nodes using IDs assigned earlier or derived from
     authored content. Footnote validation only reports diagnostics and does not create nodes.

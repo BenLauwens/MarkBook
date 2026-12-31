@@ -29,7 +29,7 @@ function checkDocument(ast: unknown): void {
 function checkRenderOptions(options: unknown): void {
     if (options === undefined) return;
     if (typeof options !== "object" || options === null) throw new TypeError("options must be an object");
-    for (const key of ["prettyPrint", "reportInfo"] as const) {
+    for (const key of ["prettyPrint", "reportInfo", "print"] as const) {
         const value = (options as Record<string, unknown>)[key];
         if (value !== undefined && typeof value !== "boolean") throw new TypeError(`options.${key} must be a boolean`);
     }
@@ -73,7 +73,7 @@ function renderPhase(
     options: RenderOptions | undefined,
 ): { html: string; diagnostics: Diagnostic[] } {
     checkPrefix(ast.mode, options);
-    const { document, diagnostics } = synthesize(ast);
+    const { document, diagnostics } = synthesize(ast, { print: options?.print === true });
     applyTypography(document);
     return { html: renderHtml(document, options?.prettyPrint === true, options?.idPrefix ?? ""), diagnostics };
 }

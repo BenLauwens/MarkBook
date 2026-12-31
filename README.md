@@ -42,6 +42,7 @@ Each source file is one top-level section. One source gives an article (`<body d
 Use `instructions` and `meta-data` on a level-one heading for supporting material that should not appear in the generated table of contents.
 Use `{data-type="slides"}` before a level-one heading to identify presentation material; for now it prints with the ordinary article layout, without slide boundaries.
 Level-two and level-three headings may use `{data-type="slide"}` without changing their current appearance or numbering.
+Use `{.hidden}` immediately before a heading, or `## Heading {.hidden}`, to omit that section from printable output while retaining it on screen. Compile with `print: true` for print previews and PDFs.
 The example print template supports an optional academy-style title page; see [browser rendering](./docs/rendering.md#page-layout).
 
 Highlights (full reference in [docs/language.md](./docs/language.md)):

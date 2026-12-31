@@ -79,6 +79,31 @@ Synthesis such as bibliography, glossary and index generation works in the selec
 
 In an article, the level-2 section stays in the article. In a book, it stays in its source chapter by default.
 
+### Sections omitted from print
+
+Give a heading the `.hidden` class to keep the section on screen but omit it from print. Use the usual attribute
+block immediately before the heading, or write `{.hidden}` at the end of the heading:
+
+```markdown
+{.hidden}
+## Definitions from earlier lectures
+
+### A subsection
+
+This entire section is omitted when printing.
+
+## Next section
+```
+
+The class applies to that heading and everything up to the next heading at the same or a higher level, including
+subsections. It works at every heading level. A `.hidden` class on a non-heading block has no special meaning.
+Compile or render with `print: true` for print previews and printable HTML: hidden sections are removed before
+document synthesis, so they cannot create printed contents entries, glossary definitions or index locators. A term
+occurring only in hidden sections has no printed index entry. A visible cross-reference, citation or footnote
+reference whose only target was hidden becomes explicit text identifying the omitted target instead of a broken link.
+Ordinary screen output retains the section and its references. Generated tables of contents, indexes and glossaries
+exclude hidden sections even in ordinary output; their definition lists remain visible in place on screen.
+
 Level-2 and level-3 headings may also use `data-type="slide"`, in ordinary documents as well as `slides` documents:
 
 ```markdown

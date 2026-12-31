@@ -73,6 +73,11 @@
             }
             return svg;
         }
+        function notebookContext(element) {
+            const section = element.closest?.("section[data-jscells-notebook]");
+            const notebook = section?.getAttribute("data-jscells-notebook");
+            return notebook ? `Notebook ${notebook}: ` : "";
+        }
         async function prepareTitlePages(root) {
             const fields = ["university", "author", "rank", "rank-2", "year", "course", "badge-url"];
             const images = [];
@@ -85,14 +90,15 @@
                 const badgeUrl = section.getAttribute("data-badge-url")?.trim();
                 if (badgeUrl && (/[\x00-\x20\\]/.test(badgeUrl) || badgeUrl.startsWith("//") ||
                     (/^[a-z][a-z0-9+.-]*:/i.test(badgeUrl) && !/^https:\/\//i.test(badgeUrl)))) {
-                    throw new Error("Title page badge URL must be HTTPS or a relative path.");
+                    throw new Error(`${notebookContext(section)}Title page badge URL must be HTTPS or a relative path.`);
                 }
                 const header = document.createElement("div");
                 header.className = "titlepage-header";
                 let badge;
                 if (!badgeUrl && defaultBadgeSvg) {
                     const parsed = new DOMParser().parseFromString(defaultBadgeSvg, "image/svg+xml");
-                    if (parsed.querySelector("parsererror")) throw new Error("The default title page badge is invalid.");
+                    if (parsed.querySelector("parsererror"))
+                        throw new Error(`${notebookContext(section)}The default title page badge is invalid.`);
                     badge = document.importNode(parsed.documentElement, true);
                     const prefix = `titlepage-badge-${++badgeNumber}-`;
                     for (const element of [badge, ...badge.querySelectorAll("[id]")]) {
@@ -113,7 +119,11 @@
                         : defaultBadgeUrl;
                     const loader = new Image();
                     loader.src = badge.src;
-                    images.push(loader.decode());
+                    images.push(
+                        loader.decode().catch((error) => {
+                            throw new Error(`${notebookContext(section)}Could not load title page badge: ${error.message}`);
+                        }),
+                    );
                 }
                 badge.setAttribute("class", "titlepage-badge");
                 const university = document.createElement("div");
@@ -427,7 +437,10 @@
                     await chunker.hooks.afterPageLayout.trigger(page.element, page, undefined, chunker);
                     await chunker.hooks.finalizePage.trigger(page.element, page, undefined, chunker);
                     chunker.emit("renderedPage", page);
-                    if (this.carried.length >= pending) throw new Error("Margin continuation made no progress.");
+                    if (this.carried.length >= pending)
+                        throw new Error(
+                            `${notebookContext(this.carried[0])}Margin continuation made no progress.`,
+                        );
                 }
                 chunker.pagesArea.style.setProperty("--pagedjs-page-count", chunker.total);
             }
@@ -489,7 +502,7 @@
                         fill(main, [...shown, item]);
                         const height = main.lastElementChild.getBoundingClientRect().bottom - main.firstElementChild.getBoundingClientRect().top;
                         if (!shown.length && height > area.height + 1) {
-                            throw new Error("A margin item is taller than a page. Shorten it or move its content into the main text.");
+                            throw new Error(`${notebookContext(item)}A margin item is taller than a page. Shorten it or move its content into the main text.`);
                         }
                         if (this.carried.length || height > capacity + 1) this.carried.push(item);
                         else shown.push(item);
@@ -503,7 +516,8 @@
                         const shifts = (candidates.length ? candidates : gaps).map((gap) => Math.min(Math.max(top, gap.top), Math.max(gap.top, gap.bottom - height)) - top);
                         if (shifts.length) main.style.transform = `translateY(${shifts.reduce((best, shift) => (Math.abs(shift) < Math.abs(best) ? shift : best))}px)`;
                     }
-                } else if (items.length) throw new Error("No outer margin box is available for margin content.");
+                } else if (items.length)
+                    throw new Error(`${notebookContext(items[0])}No outer margin box is available for margin content.`);
             }
         }
         window.Paged.registerHandlers(AsidePerPage);

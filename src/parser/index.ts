@@ -789,14 +789,24 @@ function parseBlocks(context: Context, lines: Line[], headings: boolean, depth: 
                     indices: [number, number][];
                 };
                 const titleRange = match.indices[2] as [number, number];
+                const hidden = /(?:^|[ \t]+)\{\.hidden\}$/.exec(match[2] as string);
                 const range = trimmed(line);
                 const attributeRange = pending ? { start: pending.start, end: pending.end } : undefined;
                 const block = take();
+                const attributes = block?.attributes;
+                const headingAttributes = hidden
+                    ? { ...attributes, classes: [...(attributes?.classes ?? []), "hidden"] }
+                    : attributes;
                 out.push({
                     type: "heading",
                     level: (match[1] as string).length,
-                    title: inline(context, [{ start: line.start + titleRange[0], end: line.start + titleRange[1] }]),
-                    attributes: block?.attributes,
+                    title: inline(context, [
+                        {
+                            start: line.start + titleRange[0],
+                            end: line.start + titleRange[0] + (hidden?.index ?? titleRange[1] - titleRange[0]),
+                        },
+                    ]),
+                    attributes: headingAttributes,
                     attributeRange,
                     start: range.start,
                     end: range.end,

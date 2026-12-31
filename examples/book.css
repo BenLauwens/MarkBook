@@ -500,6 +500,12 @@ section[data-type="sect5"] > h1 {
     text-align: center;
 }
 
+@media print {
+    section.hidden {
+        display: none !important;
+    }
+}
+
 section[data-top-level][data-type="titlepage"][data-cover] {
     --titlepage-title-color: #315f86;
     display: grid;
