@@ -42,6 +42,17 @@
         }
         const defaultBadgeUrl = "images/erm-badge.svg";
         const defaultBadgeSvg = "";
+        function numberSectionHeadings(root) {
+            for (const chapter of root.querySelectorAll("section[data-top-level], div[data-type='part'] > section")) {
+                const title = chapter.querySelector(":scope > h1");
+                if (title) title.setAttribute("data-chapter-title", title.textContent);
+                let n = 0;
+                for (const heading of chapter.querySelectorAll(':scope > section[data-type="sect1"] > h1, :scope > section[data-type="slide"][data-level="2"] > h1')) {
+                    heading.setAttribute("data-number", ++n);
+                    heading.setAttribute("data-running-title", `${n}. ${heading.textContent}`);
+                }
+            }
+        }
         function titlepageDiagonals(header) {
             const namespace = "http://www.w3.org/2000/svg";
             const width = 160;
@@ -531,12 +542,7 @@
             placeFootnotes(template.content);
             markNumbering(template.content);
             await prepareTitlePages(template.content);
-            for (const chapter of template.content.querySelectorAll("section[data-top-level]")) {
-                const title = chapter.querySelector(":scope > h1");
-                if (title) title.setAttribute("data-chapter-title", title.textContent);
-                let n = 0;
-                for (const h of chapter.querySelectorAll(':scope > section[data-type="sect1"] > h1, :scope > section[data-type="slide"][data-level="2"] > h1')) { h.setAttribute("data-number", ++n); h.setAttribute("data-running-title", `${n}. ${h.textContent}`); }
-            }
+            numberSectionHeadings(template.content);
             // Definitions and axioms count separately; theorems, lemmas, corollaries and propositions share one sequence.
             const sequences = { definition: "definition", axiom: "axiom", theorem: "theorem", lemma: "theorem", corollary: "theorem", proposition: "theorem" };
             const counts = {};

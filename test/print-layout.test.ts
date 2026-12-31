@@ -157,6 +157,58 @@ test("slides use ordinary Arabic page numbering until dedicated presentation lay
     assert.match(css, /section\[data-top-level\]\[data-type="slides"\],[^{]+\{\s*break-before: recto;/);
 });
 
+test("level-2 headings in part chapters retain their printed numbers", () => {
+    const start = template.indexOf("function numberSectionHeadings(");
+    const end = template.indexOf("function titlepageDiagonals(", start);
+    assert.ok(start >= 0 && end > start);
+    const numberHeadings = runInNewContext(`(${template.slice(start, end).trim()})`) as (root: unknown) => void;
+    const makeHeading = (textContent: string) => {
+        const attributes = new Map<string, string>();
+        return {
+            textContent,
+            attributes,
+            setAttribute: (name: string, value: unknown) => attributes.set(name, String(value)),
+        };
+    };
+    const makeChapter = (headings: ReturnType<typeof makeHeading>[]) => {
+        const title = makeHeading("Chapter");
+        return {
+            querySelector: (selector: string) => {
+                assert.equal(selector, ":scope > h1");
+                return title;
+            },
+            querySelectorAll: (selector: string) => {
+                assert.match(selector, /section\[data-type="sect1"\]/);
+                return headings;
+            },
+            title,
+        };
+    };
+    const directHeadings: [ReturnType<typeof makeHeading>, ReturnType<typeof makeHeading>] = [
+        makeHeading("Direct one"),
+        makeHeading("Direct two"),
+    ];
+    const partHeadings: [ReturnType<typeof makeHeading>, ReturnType<typeof makeHeading>] = [
+        makeHeading("Part one"),
+        makeHeading("Part two"),
+    ];
+    const chapters: [ReturnType<typeof makeChapter>, ReturnType<typeof makeChapter>] = [
+        makeChapter(directHeadings),
+        makeChapter(partHeadings),
+    ];
+    numberHeadings({
+        querySelectorAll: (selector: string) => {
+            assert.equal(selector, "section[data-top-level], div[data-type='part'] > section");
+            return chapters;
+        },
+    });
+    assert.equal(chapters[0].title.attributes.get("data-chapter-title"), "Chapter");
+    assert.equal(directHeadings[1].attributes.get("data-number"), "2");
+    assert.equal(partHeadings[0].attributes.get("data-number"), "1");
+    assert.equal(partHeadings[1].attributes.get("data-number"), "2");
+    assert.equal(partHeadings[1].attributes.get("data-running-title"), "2. Part two");
+});
+
 test("headings retain two content lines across blocks without counting inline spans as extra lines", () => {
     const start = template.indexOf("class HeadingLines");
     const end = template.indexOf("window.Paged.registerHandlers(HeadingLines)", start);

@@ -113,7 +113,7 @@ test("page breaks and page assignment apply only to top-level mainmatter section
 
 test("nested sections with top-level types are not treated as book chapters", () => {
     const template = read("examples/book.html");
-    assert.match(template, /querySelectorAll\("section\[data-top-level\]"\)/);
+    assert.match(template, /querySelectorAll\("section\[data-top-level\], div\[data-type='part'\] > section"\)/);
     assert.match(
         template,
         /for \(let section = target\?\.closest\("section"\); section; section = section\.parentElement\?\.closest\("section"\) \?\? null\)/,
