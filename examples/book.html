@@ -533,6 +533,31 @@
             }
         }
         window.Paged.registerHandlers(AsidePerPage);
+        function restorePageAnchors(source, pagesArea) {
+            const originals = new Map();
+            for (const element of source.querySelectorAll("[id][data-ref]")) {
+                const id = element.getAttribute("id");
+                const ref = element.getAttribute("data-ref");
+                if (!id || !ref) continue;
+                originals.set(id, originals.has(id) ? null : ref);
+            }
+            const existing = new Set([...pagesArea.querySelectorAll("[id]")].map((element) => element.getAttribute("id")));
+            const rendered = new Map();
+            for (const element of pagesArea.querySelectorAll("[data-ref]")) {
+                const ref = element.getAttribute("data-ref");
+                if (ref && !rendered.has(ref)) rendered.set(ref, element);
+            }
+            for (const [id, ref] of originals) {
+                const element = ref && rendered.get(ref);
+                if (!existing.has(id) && element && !element.hasAttribute("id")) {
+                    element.setAttribute("id", id);
+                    existing.add(id);
+                }
+            }
+        }
+        window.Paged.registerHandlers(class extends window.Paged.Handler {
+            afterRendered(pages, chunker) { restorePageAnchors(chunker.source, chunker.pagesArea); }
+        });
         window.Paged.registerHandlers(class extends window.Paged.Handler {
             async beforeParsed(root) { await fitExampleMermaid(root); }
         });

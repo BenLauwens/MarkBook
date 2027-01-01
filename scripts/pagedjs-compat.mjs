@@ -109,6 +109,16 @@ export function jscellsPaginationError(error, node, includePaginationText = true
     });
 }
 
+export function jscellsPageTarget(pagesArea, source, value, escapeSelector) {
+    if (typeof value !== "string" || !value.startsWith("#") || value.length === 1)
+        return pagesArea.querySelector(escapeSelector(value));
+    const selector = `#${globalThis.CSS.escape(value.slice(1))}`;
+    const existing = pagesArea.querySelector(selector);
+    if (existing) return existing;
+    const ref = source.querySelector(selector)?.getAttribute("data-ref");
+    return ref ? pagesArea.querySelector(`[data-ref="${globalThis.CSS.escape(ref)}"]`) : null;
+}
+
 export function patchPagedJS(source, { includePaginationText = false } = {}) {
     // SVG width is a getter-only SVGAnimatedLength, unlike HTML table-cell width.
     source = replaceOnce(
@@ -165,6 +175,18 @@ export function patchPagedJS(source, { includePaginationText = false } = {}) {
         "node.previousSibling.dataset.ref",
         'node.previousSibling.getAttribute("data-ref")',
         "previous element text anchor",
+    );
+    source = replaceOnce(
+        source,
+        "\tclass TargetCounters extends Handler {",
+        `\t${jscellsPageTarget.toString()}\n\tclass TargetCounters extends Handler {`,
+        "page target helper",
+    );
+    source = replaceOnce(
+        source,
+        "let element = chunker.pagesArea.querySelector(querySelectorEscape(val));",
+        "let element = jscellsPageTarget(chunker.pagesArea, chunker.source, val, querySelectorEscape);",
+        "split page target lookup",
     );
     // A layout hook can clear overflow after resizing content.
     source = replaceOnce(

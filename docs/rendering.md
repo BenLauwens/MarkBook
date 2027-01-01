@@ -159,7 +159,7 @@ Tables with `wide` or `inline` can split between rows, using the remaining space
 
 ### TOC and index
 
-The parser emits links; Paged.js adds the page references (`Introduction ........ 5`, `HTMLBook ........ 12, 24, 37`). The look is defined entirely in CSS. Paged.js does not support `leader()`, so the example draws the dotted leader with a flex layout and a bordered `::before`, and the page number with `target-counter()` in `::after`.
+The parser emits links; Paged.js adds the page references (`Introduction ........ 5`, `HTMLBook ........ 12, 24, 37`). When pagination removes an ID from a split element, the shared Paged.js compatibility layer finds its rendered fragment via its source reference, and the template restores missing unique anchors after pagination. This keeps both page references and links usable without creating duplicate IDs. The look is defined entirely in CSS. Paged.js does not support `leader()`, so the example draws the dotted leader with a flex layout and a bordered `::before`, and the page number with `target-counter()` in `::after`.
 
 TOC level-2 entries use the normal body size (10pt). Level-1 entries and part entries are slightly larger (11pt); levels 3, 4 and 5, when included, are slightly smaller (9pt). These sizes apply to the entry text and its page number, without compounding through nested lists. Part entries are bold.
 

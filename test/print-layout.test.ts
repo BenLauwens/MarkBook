@@ -6,6 +6,56 @@ import { numberFootnotes, type FootnoteElement } from "../src/browser/index.js";
 
 const template = readFileSync(new URL("../../examples/book.html", import.meta.url), "utf8");
 
+test("pagination restores missing unique source anchors without inventing or duplicating IDs", () => {
+    const start = template.indexOf("function restorePageAnchors(");
+    const end = template.indexOf("window.Paged.registerHandlers(class", start);
+    assert.ok(start >= 0 && end > start);
+    const restore = runInNewContext(`(${template.slice(start, end).trim()})`) as (
+        source: { querySelectorAll(selector: string): TestAnchor[] },
+        pagesArea: { querySelectorAll(selector: string): TestAnchor[] },
+    ) => void;
+    class TestAnchor {
+        attributes = new Map<string, string>();
+        constructor(id: string | null, ref: string) {
+            if (id !== null) this.attributes.set("id", id);
+            this.attributes.set("data-ref", ref);
+        }
+        getAttribute(name: string) {
+            return this.attributes.get(name) ?? null;
+        }
+        hasAttribute(name: string) {
+            return this.attributes.has(name);
+        }
+        setAttribute(name: string, value: string) {
+            this.attributes.set(name, value);
+        }
+    }
+    const originals = [
+        new TestAnchor("first", "r1"),
+        new TestAnchor("existing", "r2"),
+        new TestAnchor("ambiguous", "r3"),
+        new TestAnchor("ambiguous", "r4"),
+    ];
+    const first = new TestAnchor(null, "r1");
+    const continuation = new TestAnchor(null, "r1");
+    const existing = new TestAnchor("existing", "r2");
+    const ambiguous = new TestAnchor(null, "r3");
+    const unrelated = new TestAnchor(null, "unrelated");
+    const rendered = [first, continuation, existing, ambiguous, unrelated];
+    restore(
+        { querySelectorAll: () => originals },
+        {
+            querySelectorAll: (selector) =>
+                selector === "[id]" ? rendered.filter((e) => e.hasAttribute("id")) : rendered,
+        },
+    );
+    assert.equal(first.getAttribute("id"), "first");
+    assert.equal(continuation.hasAttribute("id"), false);
+    assert.equal(existing.getAttribute("id"), "existing");
+    assert.equal(ambiguous.hasAttribute("id"), false);
+    assert.equal(unrelated.hasAttribute("id"), false);
+});
+
 class SvgLabel {
     namespaceURI = "http://www.w3.org/2000/svg";
     family = "JuliaMono, monospace";
