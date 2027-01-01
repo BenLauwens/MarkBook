@@ -1054,6 +1054,13 @@ nav[data-type="toc"] a::before {
     margin: 0 0.3em;
     border-bottom: 1pt dotted #000;
 }
+/* Paged.js suppresses ::before on continuation fragments, including TOC spacers. */
+.pagedjs_pages > .pagedjs_page > .pagedjs_sheet > .pagedjs_pagebox > .pagedjs_area > div nav[data-type="toc"] a[data-split-from]:not([data-split-to])::before {
+    content: "";
+}
+nav[data-type="toc"] a[data-split-to]::before {
+    content: none;
+}
 nav[data-type="toc"] a::after {
     content: target-counter(attr(href), page);
     order: 2;

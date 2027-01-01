@@ -86,6 +86,15 @@ test("TOC typography uses body-sized level 2 entries with larger level 1 and sma
     }
 });
 
+test("TOC continuation links keep their page-number spacer only on the final fragment", () => {
+    const css = read("examples/book.css");
+    assert.match(
+        css,
+        /\.pagedjs_pages > \.pagedjs_page > \.pagedjs_sheet > \.pagedjs_pagebox > \.pagedjs_area > div nav\[data-type="toc"\] a\[data-split-from\]:not\(\[data-split-to\]\)::before\s*\{\s*content: "";/,
+    );
+    assert.match(css, /nav\[data-type="toc"\] a\[data-split-to\]::before\s*\{\s*content: none;/);
+});
+
 test("level-2 sections with top-level types are excluded from section numbering", () => {
     const docs = read("docs/rendering.md");
     const css = read("examples/book.css");
