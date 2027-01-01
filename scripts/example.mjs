@@ -1,6 +1,6 @@
 // Compiles examples/book into a self-contained examples/book.built.html.
 import { spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild-wasm";
@@ -13,7 +13,7 @@ const run = (script) => {
 const manifest = JSON.parse(readFileSync(join(root, "scripts/assets.json"), "utf8"));
 const assets = [...manifest.npm, ...manifest.downloads].flatMap((entry) => entry.files.map((file) => file.to));
 assets.push("examples/vendor/highlightjs/highlight.js", "examples/vendor/highlightjs/LICENSE");
-if (assets.some((file) => !existsSync(join(root, file)))) run("assets.mjs");
+run("assets.mjs");
 run("build.mjs");
 
 const { compile } = await import(join(root, "dist/index.js"));
@@ -49,8 +49,21 @@ copyFileSync(join(root, "dist/browser.js"), join(root, "examples/vendor/markbook
 const template = readFileSync(join(root, "examples/book.html"), "utf8");
 const examples = join(root, "examples");
 const dataURL = (path, type) => `data:${type};base64,${readFileSync(path).toString("base64")}`;
+const mermaidFrame = await build({
+    entryPoints: [join(root, "scripts/example-mermaid-frame.mjs")],
+    bundle: true,
+    format: "iife",
+    platform: "browser",
+    target: "es2022",
+    write: false,
+});
+const mermaidRuntime = Buffer.concat([
+    readFileSync(join(examples, "vendor/mermaid/mermaid.tiny.js")),
+    Buffer.from(`;\n${mermaidFrame.outputFiles[0].text}`),
+]).toString("base64");
+const mermaidFont = readFileSync(join(examples, "fonts/JuliaMono-Regular.woff2")).toString("base64");
 const licenses = assets
-    .filter((file) => /\/LICENSE[^/]*$/.test(file))
+    .filter((file) => /\/(?:LICENSE[^/]*|THIRD_PARTY_NOTICES)$/.test(file))
     .map((file) => `${file}\n${readFileSync(join(root, file), "utf8")}`)
     .join("\n\n");
 
@@ -78,6 +91,11 @@ async function writeStandalone(compilation, output, title) {
         'const defaultBadgeSvg = "";',
         `const defaultBadgeSvg = ${JSON.stringify(readFileSync(join(examples, "images/erm-badge.svg"), "utf8"))};`,
     );
+    html = html.replace(
+        "</head>",
+        `<script id="markbook-mermaid-runtime" type="application/octet-stream">${mermaidRuntime}</script>\n` +
+            `<script id="markbook-mermaid-font" type="application/octet-stream">${mermaidFont}</script>\n</head>`,
+    );
     for (const match of html.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)) {
         const bundle = await build({
             stdin: { contents: match[1], resolveDir: examples, sourcefile: "book.html.js" },
@@ -92,8 +110,8 @@ async function writeStandalone(compilation, output, title) {
     }
 
     html = html.replace(
-        "</head>",
-        () => `<!-- Bundled asset licenses\n${licenses.replace(/-->/g, "--&gt;")}\n-->\n</head>`,
+        /\n<\/head>\n(?=<body\b)/,
+        () => `\n<!-- Bundled asset licenses\n${licenses.replace(/-->/g, "--&gt;")}\n-->\n</head>\n`,
     );
     writeFileSync(join(examples, output), html);
     console.log(`examples/${output}`);

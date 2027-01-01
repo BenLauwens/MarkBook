@@ -63,6 +63,15 @@ test("the example book contains the generated structures", () => {
     }
 });
 
+test("the reference book demonstrates the cover, highlighted languages and Mermaid figures", () => {
+    assert.match(html, /data-type="titlepage"[^>]*data-course="ES123"/);
+    for (const language of ["c", "julia", "matlab", "python"]) {
+        assert.ok(html.includes(`data-code-language="${language}"`), language);
+    }
+    assert.match(html, /<figure id="fig-flow" class="inline">\s*<pre data-type="mermaid">/);
+    assert.match(html, /<aside data-type="example" class="wide">[\s\S]*?data-code-language="python"/);
+});
+
 test("outside synthesis content is placed directly in matching level-1 sections", () => {
     for (const [type, id] of [
         ["bibliography", "outside-references"],

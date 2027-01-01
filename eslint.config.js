@@ -17,6 +17,10 @@ export default tseslint.config(
         languageOptions: { globals: globals.node },
     },
     {
+        files: ["scripts/example-mermaid*.mjs"],
+        languageOptions: { globals: globals.browser },
+    },
+    {
         rules: {
             "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
         },

@@ -12,7 +12,7 @@ function testFiles(directory) {
     return readdirSync(directory).flatMap((name) => {
         const path = join(directory, name);
         if (statSync(path).isDirectory()) return testFiles(path);
-        return path.endsWith(".test.js") ? [path] : [];
+        return path.endsWith(".test.js") || path.endsWith(".test.mjs") ? [path] : [];
     });
 }
 
@@ -21,7 +21,7 @@ const tsc = spawnSync(process.execPath, [join(root, "node_modules/typescript/bin
 });
 if (tsc.status !== 0) process.exit(tsc.status ?? 1);
 
-const files = testFiles(join(root, "build", "test")).sort();
+const files = [...testFiles(join(root, "build", "test")), ...testFiles(join(root, "scripts"))].sort();
 const coverage = process.argv.includes("--coverage")
     ? [
           "--experimental-test-coverage",

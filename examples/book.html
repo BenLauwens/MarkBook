@@ -14,12 +14,13 @@
     <script type="module">
         import { renderBook, numberFootnotes, labelCrossReferences } from "./vendor/markbook/browser.js";
         import hljs from "./vendor/highlightjs/highlight.js";
+        import { jscellsRemeasureListingOverflow } from "../scripts/pagedjs-compat.mjs";
+        import { renderExampleMermaid, fitExampleMermaid } from "../scripts/example-mermaid.mjs";
         // The language emits escaped text only; the listings are highlighted here, before Paged.js starts.
-        const languages = { js: "javascript", javascript: "javascript", ts: "typescript", typescript: "typescript", markdown: "markdown", html: "xml" };
         function highlightListings(root) {
             for (const listing of root.querySelectorAll('pre[data-type="program-listing"][data-code-language]')) {
-                const language = languages[listing.getAttribute("data-code-language")];
-                if (language) listing.innerHTML = hljs.highlight(listing.textContent, { language }).value;
+                const language = listing.getAttribute("data-code-language");
+                if (language && hljs.getLanguage(language)) listing.innerHTML = hljs.highlight(listing.textContent, { language, ignoreIllegals: true }).value;
             }
         }
         // Mainmatter before the first chapter or part is numbered in Roman numerals; the first
@@ -365,7 +366,7 @@
                     // Measure a split fragment without end decorations so they cannot displace a fitting line.
                     listing.style.paddingBottom = "0";
                     listing.style.borderBottomWidth = "0";
-                    return layout.findOverflow(rendered, bounds) ?? null;
+                    return jscellsRemeasureListingOverflow(layout, rendered, bounds);
                 }
             }
         }
@@ -532,12 +533,16 @@
             }
         }
         window.Paged.registerHandlers(AsidePerPage);
+        window.Paged.registerHandlers(class extends window.Paged.Handler {
+            async beforeParsed(root) { await fitExampleMermaid(root); }
+        });
         window.addEventListener("DOMContentLoaded", async () => {
             // Paged.js reuses this template; building it by DOM moves avoids re-parsing the edited markup.
             const template = document.createElement("template");
             template.dataset.ref = "pagedjs-content";
             template.content.append(...document.body.childNodes);
             document.body.append(template);
+            await renderExampleMermaid(template.content);
             highlightListings(template.content);
             placeFootnotes(template.content);
             markNumbering(template.content);

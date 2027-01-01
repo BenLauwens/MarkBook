@@ -1,6 +1,22 @@
 {
     "npm": [
         {
+            "package": "@mermaid-js/tiny",
+            "version": "12.4.1",
+            "files": [
+                { "from": "dist/mermaid.tiny.js", "to": "examples/vendor/mermaid/mermaid.tiny.js" },
+                { "from": "LICENSE", "to": "examples/vendor/mermaid/LICENSE" },
+                { "from": "THIRD_PARTY_NOTICES", "to": "examples/vendor/mermaid/THIRD_PARTY_NOTICES" }
+            ]
+        },
+        {
+            "package": "dompurify",
+            "version": "3.5.2",
+            "files": [
+                { "from": "LICENSE", "to": "examples/vendor/dompurify/LICENSE" }
+            ]
+        },
+        {
             "package": "temml",
             "version": "0.14.1",
             "files": [
@@ -52,7 +68,7 @@
             ]
         }
     ],
-    "highlight": { "version": "11.13.0", "languages": ["javascript", "typescript", "markdown", "xml"] },
+    "highlight": { "version": "11.13.0", "languages": ["javascript", "typescript", "json", "markdown", "xml", "css", "bash", "c", "julia", "matlab", "python"] },
     "downloads": [
         {
             "name": "JuliaMono",

@@ -5,6 +5,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync,
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { patchPagedJS } from "./pagedjs-compat.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const manifest = JSON.parse(readFileSync(join(root, "scripts/assets.json"), "utf8"));
@@ -22,7 +23,14 @@ for (const entry of manifest.npm) {
     if (installed !== entry.version) {
         throw new Error(`${entry.package} ${installed} is installed, the manifest pins ${entry.version}`);
     }
-    for (const file of entry.files) copy(join(directory, file.from), file.to);
+    for (const file of entry.files) {
+        if (entry.package === "pagedjs" && file.from === "dist/paged.polyfill.js") {
+            const target = join(root, file.to);
+            mkdirSync(dirname(target), { recursive: true });
+            writeFileSync(target, patchPagedJS(readFileSync(join(directory, file.from), "utf8")));
+            console.log(`  ${file.to}`);
+        } else copy(join(directory, file.from), file.to);
+    }
 }
 
 // highlight.js ships CommonJS; wrap the core and the example languages into one browser ES module.

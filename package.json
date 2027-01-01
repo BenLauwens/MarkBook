@@ -1,6 +1,6 @@
 {
     "name": "markbook",
-    "version": "0.3.1",
+    "version": "0.4.0",
     "description": "Converts a Markdown-inspired publishing language to semantic HTMLBook.",
     "license": "MIT",
     "type": "module",
@@ -53,7 +53,9 @@
         "@eslint/js": "9.39.5",
         "@fontsource/stix-two-math": "6.0.0",
         "@fontsource/stix-two-text": "6.0.2",
+        "@mermaid-js/tiny": "12.4.1",
         "@types/node": "22.20.5",
+        "dompurify": "3.5.2",
         "esbuild": "0.28.2",
         "esbuild-wasm": "^0.28.2",
         "eslint": "9.39.5",

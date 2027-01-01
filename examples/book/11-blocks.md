@@ -83,6 +83,16 @@ An admonition is side material and becomes an `aside` element. In print it is se
 
     This admonition has the class `inline` and stays in the text column in print.
 
+{.wide}
+!!! example "Wide listing"
+
+    A wide admonition spans the text column and the outer margin, but its code
+    uses the same smaller type size as code in a margin admonition.
+
+    ```python
+    print("A listing inside a wide admonition")
+    ```
+
 !!! question "Question"
 
     An open question.
@@ -154,6 +164,16 @@ An image without a title has no caption:
 
 ![Another pipeline](images/architecture.svg)
 
+Mermaid source becomes a captioned figure. Like an image, it can use `.inline`
+or `.wide`; without either class it appears in the outer margin.
+
+{#fig-flow .inline title="A small flowchart"}
+```mermaid
+flowchart LR
+    A[Source] --> B[MarkBook]
+    B --> C[HTMLBook]
+```
+
 {#tables}
 ## Tables
 
@@ -177,7 +197,28 @@ function greet(name: string): string {
 A listing without a language, with  *no*  markup  and "straight" quotes...
 ```
 
-Listings tagged `js`, `ts`, `html` or `markdown` are syntax highlighted when the example is built. A listing that must show triple backticks is fenced with four:
+The example highlights JavaScript, TypeScript, JSON, Markdown, HTML, CSS, shell,
+C, Julia, MATLAB and Python listings, including the aliases recognized by
+highlight.js. Unknown languages remain plain text.
+
+```c
+int square(int x) { return x * x; }
+```
+
+```julia
+square(x) = x^2
+```
+
+```matlab
+square = @(x) x.^2;
+```
+
+```python
+def square(x):
+    return x * x
+```
+
+A listing that must show triple backticks is fenced with four:
 
 ````markdown
 A fenced listing inside a listing:

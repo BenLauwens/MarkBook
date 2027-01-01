@@ -268,9 +268,14 @@ test("overflowing listings move only when fewer than eight rendered lines fit", 
     const start = template.indexOf("class ListingLines");
     const end = template.indexOf("window.Paged.registerHandlers(ListingLines)", start);
     assert.ok(start >= 0 && end > start);
+    let remeasurements = 0;
     const handler = runInNewContext(`new (${template.slice(start, end).trim()})()`, {
         window: { Paged: { Handler: class {} } },
         getComputedStyle: () => ({ lineHeight: "10px", borderTopWidth: "1px", paddingTop: "2px" }),
+        jscellsRemeasureListingOverflow: (layout: { findOverflow(): unknown }) => {
+            remeasurements++;
+            return layout.findOverflow();
+        },
     }) as { onOverflow(overflow: unknown, rendered: unknown, bounds: unknown, layout?: unknown): unknown };
     let first = { top: 18, left: 0 };
     const listing = {
@@ -293,6 +298,7 @@ test("overflowing listings move only when fewer than eight rendered lines fit", 
     assert.deepEqual(moved, [listing]);
     first = { top: 17, left: 0 };
     assert.equal(handler.onOverflow(overflow, rendered, bounds, layout), updated);
+    assert.equal(remeasurements, 1);
     assert.equal(listing.style.paddingBottom, "0");
     assert.equal(listing.style.borderBottomWidth, "0");
     assert.equal(moved.length, 1);

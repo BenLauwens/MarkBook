@@ -87,12 +87,12 @@
             "start": {
               "line": 2,
               "column": 3,
-              "offset": 26
+              "offset": 198
             },
             "end": {
               "line": 2,
               "column": 23,
-              "offset": 46
+              "offset": 218
             }
           }
         }
@@ -109,12 +109,12 @@
                 "start": {
                   "line": 4,
                   "column": 1,
-                  "offset": 48
+                  "offset": 220
                 },
                 "end": {
                   "line": 4,
                   "column": 30,
-                  "offset": 77
+                  "offset": 249
                 }
               }
             }
@@ -124,69 +124,26 @@
             "start": {
               "line": 4,
               "column": 1,
-              "offset": 48
+              "offset": 220
             },
             "end": {
               "line": 4,
               "column": 30,
-              "offset": 77
-            }
-          }
-        },
-        {
-          "type": "paragraph",
-          "children": [
-            {
-              "type": "strong",
-              "children": [
-                {
-                  "type": "text",
-                  "value": "The MarkBook Authors",
-                  "location": {
-                    "source": "01-titlepage.md",
-                    "start": {
-                      "line": 6,
-                      "column": 3,
-                      "offset": 81
-                    },
-                    "end": {
-                      "line": 6,
-                      "column": 23,
-                      "offset": 101
-                    }
-                  }
-                }
-              ],
-              "location": {
-                "source": "01-titlepage.md",
-                "start": {
-                  "line": 6,
-                  "column": 1,
-                  "offset": 79
-                },
-                "end": {
-                  "line": 6,
-                  "column": 25,
-                  "offset": 103
-                }
-              }
-            }
-          ],
-          "location": {
-            "source": "01-titlepage.md",
-            "start": {
-              "line": 6,
-              "column": 1,
-              "offset": 79
-            },
-            "end": {
-              "line": 6,
-              "column": 25,
-              "offset": 103
+              "offset": 249
             }
           }
         }
       ],
+      "attributes": {
+        "named": {
+          "data-university": "Royal Military Academy",
+          "data-author": "The MarkBook Authors",
+          "data-rank": "Example rank",
+          "data-rank-2": "Example appointment",
+          "data-year": "2026",
+          "data-course": "ES123"
+        }
+      },
       "location": {
         "source": "01-titlepage.md",
         "start": {
@@ -195,9 +152,9 @@
           "offset": 0
         },
         "end": {
-          "line": 6,
-          "column": 25,
-          "offset": 103
+          "line": 4,
+          "column": 30,
+          "offset": 249
         }
       }
     },
@@ -5043,6 +5000,102 @@
                 },
                 {
                   "type": "admonition",
+                  "kind": "example",
+                  "title": [
+                    {
+                      "type": "text",
+                      "value": "Wide listing",
+                      "location": {
+                        "source": "11-blocks.md",
+                        "start": {
+                          "line": 87,
+                          "column": 14,
+                          "offset": 1738
+                        },
+                        "end": {
+                          "line": 87,
+                          "column": 26,
+                          "offset": 1750
+                        }
+                      }
+                    }
+                  ],
+                  "children": [
+                    {
+                      "type": "paragraph",
+                      "children": [
+                        {
+                          "type": "text",
+                          "value": "A wide admonition spans the text column and the outer margin, but its code\nuses the same smaller type size as code in a margin admonition.",
+                          "location": {
+                            "source": "11-blocks.md",
+                            "start": {
+                              "line": 89,
+                              "column": 5,
+                              "offset": 1757
+                            },
+                            "end": {
+                              "line": 90,
+                              "column": 68,
+                              "offset": 1899
+                            }
+                          }
+                        }
+                      ],
+                      "location": {
+                        "source": "11-blocks.md",
+                        "start": {
+                          "line": 89,
+                          "column": 5,
+                          "offset": 1757
+                        },
+                        "end": {
+                          "line": 90,
+                          "column": 68,
+                          "offset": 1899
+                        }
+                      }
+                    },
+                    {
+                      "type": "programListing",
+                      "language": "python",
+                      "text": "print(\"A listing inside a wide admonition\")",
+                      "location": {
+                        "source": "11-blocks.md",
+                        "start": {
+                          "line": 92,
+                          "column": 5,
+                          "offset": 1905
+                        },
+                        "end": {
+                          "line": 94,
+                          "column": 8,
+                          "offset": 1970
+                        }
+                      }
+                    }
+                  ],
+                  "attributes": {
+                    "classes": [
+                      "wide"
+                    ]
+                  },
+                  "location": {
+                    "source": "11-blocks.md",
+                    "start": {
+                      "line": 87,
+                      "column": 1,
+                      "offset": 1725
+                    },
+                    "end": {
+                      "line": 94,
+                      "column": 8,
+                      "offset": 1970
+                    }
+                  }
+                },
+                {
+                  "type": "admonition",
                   "kind": "question",
                   "title": [
                     {
@@ -5051,14 +5104,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 86,
+                          "line": 96,
                           "column": 15,
-                          "offset": 1731
+                          "offset": 1986
                         },
                         "end": {
-                          "line": 86,
+                          "line": 96,
                           "column": 23,
-                          "offset": 1739
+                          "offset": 1994
                         }
                       }
                     }
@@ -5073,14 +5126,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 88,
+                              "line": 98,
                               "column": 5,
-                              "offset": 1746
+                              "offset": 2001
                             },
                             "end": {
-                              "line": 88,
+                              "line": 98,
                               "column": 22,
-                              "offset": 1763
+                              "offset": 2018
                             }
                           }
                         }
@@ -5088,14 +5141,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 88,
+                          "line": 98,
                           "column": 5,
-                          "offset": 1746
+                          "offset": 2001
                         },
                         "end": {
-                          "line": 88,
+                          "line": 98,
                           "column": 22,
-                          "offset": 1763
+                          "offset": 2018
                         }
                       }
                     }
@@ -5103,14 +5156,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 86,
+                      "line": 96,
                       "column": 1,
-                      "offset": 1717
+                      "offset": 1972
                     },
                     "end": {
-                      "line": 88,
+                      "line": 98,
                       "column": 22,
-                      "offset": 1763
+                      "offset": 2018
                     }
                   }
                 },
@@ -5124,14 +5177,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 90,
+                          "line": 100,
                           "column": 13,
-                          "offset": 1777
+                          "offset": 2032
                         },
                         "end": {
-                          "line": 90,
+                          "line": 100,
                           "column": 19,
-                          "offset": 1783
+                          "offset": 2038
                         }
                       }
                     }
@@ -5146,14 +5199,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 92,
+                              "line": 102,
                               "column": 5,
-                              "offset": 1790
+                              "offset": 2045
                             },
                             "end": {
-                              "line": 92,
+                              "line": 102,
                               "column": 33,
-                              "offset": 1818
+                              "offset": 2073
                             }
                           }
                         }
@@ -5161,14 +5214,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 92,
+                          "line": 102,
                           "column": 5,
-                          "offset": 1790
+                          "offset": 2045
                         },
                         "end": {
-                          "line": 92,
+                          "line": 102,
                           "column": 33,
-                          "offset": 1818
+                          "offset": 2073
                         }
                       }
                     }
@@ -5176,14 +5229,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 90,
+                      "line": 100,
                       "column": 1,
-                      "offset": 1765
+                      "offset": 2020
                     },
                     "end": {
-                      "line": 92,
+                      "line": 102,
                       "column": 33,
-                      "offset": 1818
+                      "offset": 2073
                     }
                   }
                 },
@@ -5197,14 +5250,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 94,
+                          "line": 104,
                           "column": 14,
-                          "offset": 1833
+                          "offset": 2088
                         },
                         "end": {
-                          "line": 94,
+                          "line": 104,
                           "column": 21,
-                          "offset": 1840
+                          "offset": 2095
                         }
                       }
                     }
@@ -5219,14 +5272,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 96,
+                              "line": 106,
                               "column": 5,
-                              "offset": 1847
+                              "offset": 2102
                             },
                             "end": {
-                              "line": 96,
+                              "line": 106,
                               "column": 21,
-                              "offset": 1863
+                              "offset": 2118
                             }
                           }
                         }
@@ -5234,14 +5287,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 96,
+                          "line": 106,
                           "column": 5,
-                          "offset": 1847
+                          "offset": 2102
                         },
                         "end": {
-                          "line": 96,
+                          "line": 106,
                           "column": 21,
-                          "offset": 1863
+                          "offset": 2118
                         }
                       }
                     }
@@ -5249,14 +5302,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 94,
+                      "line": 104,
                       "column": 1,
-                      "offset": 1820
+                      "offset": 2075
                     },
                     "end": {
-                      "line": 96,
+                      "line": 106,
                       "column": 21,
-                      "offset": 1863
+                      "offset": 2118
                     }
                   }
                 }
@@ -5272,9 +5325,9 @@
                   "offset": 1029
                 },
                 "end": {
-                  "line": 96,
+                  "line": 106,
                   "column": 21,
-                  "offset": 1863
+                  "offset": 2118
                 }
               }
             },
@@ -5288,14 +5341,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 99,
+                      "line": 109,
                       "column": 4,
-                      "offset": 1884
+                      "offset": 2139
                     },
                     "end": {
-                      "line": 99,
+                      "line": 109,
                       "column": 16,
-                      "offset": 1896
+                      "offset": 2151
                     }
                   }
                 }
@@ -5310,14 +5363,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 101,
+                          "line": 111,
                           "column": 1,
-                          "offset": 1898
+                          "offset": 2153
                         },
                         "end": {
-                          "line": 101,
+                          "line": 111,
                           "column": 138,
-                          "offset": 2035
+                          "offset": 2290
                         }
                       }
                     }
@@ -5325,14 +5378,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 101,
+                      "line": 111,
                       "column": 1,
-                      "offset": 1898
+                      "offset": 2153
                     },
                     "end": {
-                      "line": 101,
+                      "line": 111,
                       "column": 138,
-                      "offset": 2035
+                      "offset": 2290
                     }
                   }
                 },
@@ -5349,14 +5402,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 104,
+                              "line": 114,
                               "column": 1,
-                              "offset": 2050
+                              "offset": 2305
                             },
                             "end": {
-                              "line": 104,
+                              "line": 114,
                               "column": 69,
-                              "offset": 2118
+                              "offset": 2373
                             }
                           }
                         }
@@ -5364,14 +5417,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 104,
+                          "line": 114,
                           "column": 1,
-                          "offset": 2050
+                          "offset": 2305
                         },
                         "end": {
-                          "line": 104,
+                          "line": 114,
                           "column": 69,
-                          "offset": 2118
+                          "offset": 2373
                         }
                       }
                     }
@@ -5379,14 +5432,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 103,
+                      "line": 113,
                       "column": 1,
-                      "offset": 2037
+                      "offset": 2292
                     },
                     "end": {
-                      "line": 105,
+                      "line": 115,
                       "column": 4,
-                      "offset": 2122
+                      "offset": 2377
                     }
                   }
                 },
@@ -5400,14 +5453,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 107,
+                          "line": 117,
                           "column": 17,
-                          "offset": 2140
+                          "offset": 2395
                         },
                         "end": {
-                          "line": 107,
+                          "line": 117,
                           "column": 28,
-                          "offset": 2151
+                          "offset": 2406
                         }
                       }
                     }
@@ -5422,14 +5475,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 108,
+                              "line": 118,
                               "column": 1,
-                              "offset": 2153
+                              "offset": 2408
                             },
                             "end": {
-                              "line": 108,
+                              "line": 118,
                               "column": 89,
-                              "offset": 2241
+                              "offset": 2496
                             }
                           }
                         }
@@ -5437,14 +5490,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 108,
+                          "line": 118,
                           "column": 1,
-                          "offset": 2153
+                          "offset": 2408
                         },
                         "end": {
-                          "line": 108,
+                          "line": 118,
                           "column": 89,
-                          "offset": 2241
+                          "offset": 2496
                         }
                       }
                     }
@@ -5452,14 +5505,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 107,
+                      "line": 117,
                       "column": 1,
-                      "offset": 2124
+                      "offset": 2379
                     },
                     "end": {
-                      "line": 109,
+                      "line": 119,
                       "column": 4,
-                      "offset": 2245
+                      "offset": 2500
                     }
                   }
                 },
@@ -5473,14 +5526,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 111,
+                          "line": 121,
                           "column": 12,
-                          "offset": 2258
+                          "offset": 2513
                         },
                         "end": {
-                          "line": 111,
+                          "line": 121,
                           "column": 21,
-                          "offset": 2267
+                          "offset": 2522
                         }
                       }
                     }
@@ -5495,14 +5548,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 112,
+                              "line": 122,
                               "column": 1,
-                              "offset": 2269
+                              "offset": 2524
                             },
                             "end": {
-                              "line": 112,
+                              "line": 122,
                               "column": 60,
-                              "offset": 2328
+                              "offset": 2583
                             }
                           }
                         }
@@ -5510,14 +5563,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 112,
+                          "line": 122,
                           "column": 1,
-                          "offset": 2269
+                          "offset": 2524
                         },
                         "end": {
-                          "line": 112,
+                          "line": 122,
                           "column": 60,
-                          "offset": 2328
+                          "offset": 2583
                         }
                       }
                     }
@@ -5525,14 +5578,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 111,
+                      "line": 121,
                       "column": 1,
-                      "offset": 2247
+                      "offset": 2502
                     },
                     "end": {
-                      "line": 113,
+                      "line": 123,
                       "column": 4,
-                      "offset": 2332
+                      "offset": 2587
                     }
                   }
                 },
@@ -5546,14 +5599,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 115,
+                          "line": 125,
                           "column": 14,
-                          "offset": 2347
+                          "offset": 2602
                         },
                         "end": {
-                          "line": 115,
+                          "line": 125,
                           "column": 24,
-                          "offset": 2357
+                          "offset": 2612
                         }
                       }
                     }
@@ -5568,14 +5621,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 116,
+                              "line": 126,
                               "column": 1,
-                              "offset": 2359
+                              "offset": 2614
                             },
                             "end": {
-                              "line": 116,
+                              "line": 126,
                               "column": 86,
-                              "offset": 2444
+                              "offset": 2699
                             }
                           }
                         }
@@ -5583,14 +5636,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 116,
+                          "line": 126,
                           "column": 1,
-                          "offset": 2359
+                          "offset": 2614
                         },
                         "end": {
-                          "line": 116,
+                          "line": 126,
                           "column": 86,
-                          "offset": 2444
+                          "offset": 2699
                         }
                       }
                     },
@@ -5603,14 +5656,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 118,
+                              "line": 128,
                               "column": 1,
-                              "offset": 2446
+                              "offset": 2701
                             },
                             "end": {
-                              "line": 118,
+                              "line": 128,
                               "column": 14,
-                              "offset": 2459
+                              "offset": 2714
                             }
                           }
                         },
@@ -5620,14 +5673,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 118,
+                              "line": 128,
                               "column": 14,
-                              "offset": 2459
+                              "offset": 2714
                             },
                             "end": {
-                              "line": 118,
+                              "line": 128,
                               "column": 19,
-                              "offset": 2464
+                              "offset": 2719
                             }
                           }
                         },
@@ -5637,14 +5690,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 118,
+                              "line": 128,
                               "column": 19,
-                              "offset": 2464
+                              "offset": 2719
                             },
                             "end": {
-                              "line": 118,
+                              "line": 128,
                               "column": 26,
-                              "offset": 2471
+                              "offset": 2726
                             }
                           }
                         },
@@ -5654,14 +5707,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 118,
+                              "line": 128,
                               "column": 26,
-                              "offset": 2471
+                              "offset": 2726
                             },
                             "end": {
-                              "line": 118,
+                              "line": 128,
                               "column": 37,
-                              "offset": 2482
+                              "offset": 2737
                             }
                           }
                         },
@@ -5671,14 +5724,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 118,
+                              "line": 128,
                               "column": 37,
-                              "offset": 2482
+                              "offset": 2737
                             },
                             "end": {
-                              "line": 118,
+                              "line": 128,
                               "column": 81,
-                              "offset": 2526
+                              "offset": 2781
                             }
                           }
                         },
@@ -5688,14 +5741,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 118,
+                              "line": 128,
                               "column": 81,
-                              "offset": 2526
+                              "offset": 2781
                             },
                             "end": {
-                              "line": 118,
+                              "line": 128,
                               "column": 85,
-                              "offset": 2530
+                              "offset": 2785
                             }
                           }
                         },
@@ -5705,14 +5758,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 118,
+                              "line": 128,
                               "column": 85,
-                              "offset": 2530
+                              "offset": 2785
                             },
                             "end": {
-                              "line": 118,
+                              "line": 128,
                               "column": 86,
-                              "offset": 2531
+                              "offset": 2786
                             }
                           }
                         }
@@ -5720,14 +5773,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 118,
+                          "line": 128,
                           "column": 1,
-                          "offset": 2446
+                          "offset": 2701
                         },
                         "end": {
-                          "line": 118,
+                          "line": 128,
                           "column": 86,
-                          "offset": 2531
+                          "offset": 2786
                         }
                       }
                     }
@@ -5735,14 +5788,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 115,
+                      "line": 125,
                       "column": 1,
-                      "offset": 2334
+                      "offset": 2589
                     },
                     "end": {
-                      "line": 119,
+                      "line": 129,
                       "column": 4,
-                      "offset": 2535
+                      "offset": 2790
                     }
                   }
                 },
@@ -5759,14 +5812,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 122,
+                              "line": 132,
                               "column": 1,
-                              "offset": 2547
+                              "offset": 2802
                             },
                             "end": {
-                              "line": 122,
+                              "line": 132,
                               "column": 114,
-                              "offset": 2660
+                              "offset": 2915
                             }
                           }
                         }
@@ -5774,14 +5827,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 122,
+                          "line": 132,
                           "column": 1,
-                          "offset": 2547
+                          "offset": 2802
                         },
                         "end": {
-                          "line": 122,
+                          "line": 132,
                           "column": 114,
-                          "offset": 2660
+                          "offset": 2915
                         }
                       }
                     }
@@ -5789,14 +5842,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 121,
+                      "line": 131,
                       "column": 1,
-                      "offset": 2537
+                      "offset": 2792
                     },
                     "end": {
-                      "line": 123,
+                      "line": 133,
                       "column": 4,
-                      "offset": 2664
+                      "offset": 2919
                     }
                   }
                 },
@@ -5813,14 +5866,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 126,
+                              "line": 136,
                               "column": 1,
-                              "offset": 2676
+                              "offset": 2931
                             },
                             "end": {
-                              "line": 126,
+                              "line": 136,
                               "column": 45,
-                              "offset": 2720
+                              "offset": 2975
                             }
                           }
                         }
@@ -5828,14 +5881,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 126,
+                          "line": 136,
                           "column": 1,
-                          "offset": 2676
+                          "offset": 2931
                         },
                         "end": {
-                          "line": 126,
+                          "line": 136,
                           "column": 45,
-                          "offset": 2720
+                          "offset": 2975
                         }
                       }
                     }
@@ -5843,14 +5896,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 125,
+                      "line": 135,
                       "column": 1,
-                      "offset": 2666
+                      "offset": 2921
                     },
                     "end": {
-                      "line": 127,
+                      "line": 137,
                       "column": 4,
-                      "offset": 2724
+                      "offset": 2979
                     }
                   }
                 },
@@ -5864,14 +5917,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 129,
+                          "line": 139,
                           "column": 16,
-                          "offset": 2741
+                          "offset": 2996
                         },
                         "end": {
-                          "line": 129,
+                          "line": 139,
                           "column": 27,
-                          "offset": 2752
+                          "offset": 3007
                         }
                       }
                     }
@@ -5886,14 +5939,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 130,
+                              "line": 140,
                               "column": 1,
-                              "offset": 2754
+                              "offset": 3009
                             },
                             "end": {
-                              "line": 130,
+                              "line": 140,
                               "column": 36,
-                              "offset": 2789
+                              "offset": 3044
                             }
                           }
                         }
@@ -5901,14 +5954,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 130,
+                          "line": 140,
                           "column": 1,
-                          "offset": 2754
+                          "offset": 3009
                         },
                         "end": {
-                          "line": 130,
+                          "line": 140,
                           "column": 36,
-                          "offset": 2789
+                          "offset": 3044
                         }
                       }
                     }
@@ -5916,14 +5969,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 129,
+                      "line": 139,
                       "column": 1,
-                      "offset": 2726
+                      "offset": 2981
                     },
                     "end": {
-                      "line": 131,
+                      "line": 141,
                       "column": 4,
-                      "offset": 2793
+                      "offset": 3048
                     }
                   }
                 },
@@ -5940,14 +5993,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 134,
+                              "line": 144,
                               "column": 1,
-                              "offset": 2811
+                              "offset": 3066
                             },
                             "end": {
-                              "line": 134,
+                              "line": 144,
                               "column": 45,
-                              "offset": 2855
+                              "offset": 3110
                             }
                           }
                         }
@@ -5955,14 +6008,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 134,
+                          "line": 144,
                           "column": 1,
-                          "offset": 2811
+                          "offset": 3066
                         },
                         "end": {
-                          "line": 134,
+                          "line": 144,
                           "column": 45,
-                          "offset": 2855
+                          "offset": 3110
                         }
                       }
                     }
@@ -5970,14 +6023,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 133,
+                      "line": 143,
                       "column": 1,
-                      "offset": 2795
+                      "offset": 3050
                     },
                     "end": {
-                      "line": 135,
+                      "line": 145,
                       "column": 4,
-                      "offset": 2859
+                      "offset": 3114
                     }
                   }
                 },
@@ -5994,14 +6047,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 138,
+                              "line": 148,
                               "column": 1,
-                              "offset": 2873
+                              "offset": 3128
                             },
                             "end": {
-                              "line": 138,
+                              "line": 148,
                               "column": 47,
-                              "offset": 2919
+                              "offset": 3174
                             }
                           }
                         }
@@ -6009,14 +6062,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 138,
+                          "line": 148,
                           "column": 1,
-                          "offset": 2873
+                          "offset": 3128
                         },
                         "end": {
-                          "line": 138,
+                          "line": 148,
                           "column": 47,
-                          "offset": 2919
+                          "offset": 3174
                         }
                       }
                     }
@@ -6024,14 +6077,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 137,
+                      "line": 147,
                       "column": 1,
-                      "offset": 2861
+                      "offset": 3116
                     },
                     "end": {
-                      "line": 139,
+                      "line": 149,
                       "column": 4,
-                      "offset": 2923
+                      "offset": 3178
                     }
                   }
                 },
@@ -6045,14 +6098,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 141,
+                          "line": 151,
                           "column": 13,
-                          "offset": 2937
+                          "offset": 3192
                         },
                         "end": {
-                          "line": 141,
+                          "line": 151,
                           "column": 19,
-                          "offset": 2943
+                          "offset": 3198
                         }
                       }
                     }
@@ -6067,14 +6120,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 142,
+                              "line": 152,
                               "column": 1,
-                              "offset": 2945
+                              "offset": 3200
                             },
                             "end": {
-                              "line": 142,
+                              "line": 152,
                               "column": 10,
-                              "offset": 2954
+                              "offset": 3209
                             }
                           }
                         },
@@ -6084,14 +6137,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 142,
+                              "line": 152,
                               "column": 10,
-                              "offset": 2954
+                              "offset": 3209
                             },
                             "end": {
-                              "line": 142,
+                              "line": 152,
                               "column": 18,
-                              "offset": 2962
+                              "offset": 3217
                             }
                           }
                         },
@@ -6101,14 +6154,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 142,
+                              "line": 152,
                               "column": 18,
-                              "offset": 2962
+                              "offset": 3217
                             },
                             "end": {
-                              "line": 142,
+                              "line": 152,
                               "column": 113,
-                              "offset": 3057
+                              "offset": 3312
                             }
                           }
                         }
@@ -6116,14 +6169,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 142,
+                          "line": 152,
                           "column": 1,
-                          "offset": 2945
+                          "offset": 3200
                         },
                         "end": {
-                          "line": 142,
+                          "line": 152,
                           "column": 113,
-                          "offset": 3057
+                          "offset": 3312
                         }
                       }
                     }
@@ -6131,14 +6184,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 141,
+                      "line": 151,
                       "column": 1,
-                      "offset": 2925
+                      "offset": 3180
                     },
                     "end": {
-                      "line": 143,
+                      "line": 153,
                       "column": 4,
-                      "offset": 3061
+                      "offset": 3316
                     }
                   }
                 }
@@ -6149,14 +6202,14 @@
               "location": {
                 "source": "11-blocks.md",
                 "start": {
-                  "line": 98,
+                  "line": 108,
                   "column": 1,
-                  "offset": 1865
+                  "offset": 2120
                 },
                 "end": {
-                  "line": 143,
+                  "line": 153,
                   "column": 4,
-                  "offset": 3061
+                  "offset": 3316
                 }
               }
             },
@@ -6170,14 +6223,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 146,
+                      "line": 156,
                       "column": 4,
-                      "offset": 3077
+                      "offset": 3332
                     },
                     "end": {
-                      "line": 146,
+                      "line": 156,
                       "column": 11,
-                      "offset": 3084
+                      "offset": 3339
                     }
                   }
                 }
@@ -6192,14 +6245,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 148,
+                          "line": 158,
                           "column": 1,
-                          "offset": 3086
+                          "offset": 3341
                         },
                         "end": {
-                          "line": 148,
+                          "line": 158,
                           "column": 105,
-                          "offset": 3190
+                          "offset": 3445
                         }
                       }
                     }
@@ -6207,14 +6260,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 148,
+                      "line": 158,
                       "column": 1,
-                      "offset": 3086
+                      "offset": 3341
                     },
                     "end": {
-                      "line": 148,
+                      "line": 158,
                       "column": 105,
-                      "offset": 3190
+                      "offset": 3445
                     }
                   }
                 },
@@ -6229,14 +6282,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 150,
+                          "line": 160,
                           "column": 29,
-                          "offset": 3220
+                          "offset": 3475
                         },
                         "end": {
-                          "line": 150,
+                          "line": 160,
                           "column": 53,
-                          "offset": 3244
+                          "offset": 3499
                         }
                       }
                     }
@@ -6250,14 +6303,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 151,
+                      "line": 161,
                       "column": 1,
-                      "offset": 3247
+                      "offset": 3502
                     },
                     "end": {
-                      "line": 151,
+                      "line": 161,
                       "column": 48,
-                      "offset": 3294
+                      "offset": 3549
                     }
                   }
                 },
@@ -6270,14 +6323,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 153,
+                          "line": 163,
                           "column": 1,
-                          "offset": 3296
+                          "offset": 3551
                         },
                         "end": {
-                          "line": 153,
+                          "line": 163,
                           "column": 41,
-                          "offset": 3336
+                          "offset": 3591
                         }
                       }
                     }
@@ -6285,14 +6338,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 153,
+                      "line": 163,
                       "column": 1,
-                      "offset": 3296
+                      "offset": 3551
                     },
                     "end": {
-                      "line": 153,
+                      "line": 163,
                       "column": 41,
-                      "offset": 3336
+                      "offset": 3591
                     }
                   }
                 },
@@ -6303,14 +6356,159 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 155,
+                      "line": 165,
                       "column": 1,
-                      "offset": 3338
+                      "offset": 3593
                     },
                     "end": {
-                      "line": 155,
+                      "line": 165,
                       "column": 45,
-                      "offset": 3382
+                      "offset": 3637
+                    }
+                  }
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "Mermaid source becomes a captioned figure. Like an image, it can use ",
+                      "location": {
+                        "source": "11-blocks.md",
+                        "start": {
+                          "line": 167,
+                          "column": 1,
+                          "offset": 3639
+                        },
+                        "end": {
+                          "line": 167,
+                          "column": 70,
+                          "offset": 3708
+                        }
+                      }
+                    },
+                    {
+                      "type": "inlineCode",
+                      "value": ".inline",
+                      "location": {
+                        "source": "11-blocks.md",
+                        "start": {
+                          "line": 167,
+                          "column": 70,
+                          "offset": 3708
+                        },
+                        "end": {
+                          "line": 167,
+                          "column": 79,
+                          "offset": 3717
+                        }
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "value": "\nor ",
+                      "location": {
+                        "source": "11-blocks.md",
+                        "start": {
+                          "line": 167,
+                          "column": 79,
+                          "offset": 3717
+                        },
+                        "end": {
+                          "line": 168,
+                          "column": 4,
+                          "offset": 3721
+                        }
+                      }
+                    },
+                    {
+                      "type": "inlineCode",
+                      "value": ".wide",
+                      "location": {
+                        "source": "11-blocks.md",
+                        "start": {
+                          "line": 168,
+                          "column": 4,
+                          "offset": 3721
+                        },
+                        "end": {
+                          "line": 168,
+                          "column": 11,
+                          "offset": 3728
+                        }
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "value": "; without either class it appears in the outer margin.",
+                      "location": {
+                        "source": "11-blocks.md",
+                        "start": {
+                          "line": 168,
+                          "column": 11,
+                          "offset": 3728
+                        },
+                        "end": {
+                          "line": 168,
+                          "column": 65,
+                          "offset": 3782
+                        }
+                      }
+                    }
+                  ],
+                  "location": {
+                    "source": "11-blocks.md",
+                    "start": {
+                      "line": 167,
+                      "column": 1,
+                      "offset": 3639
+                    },
+                    "end": {
+                      "line": 168,
+                      "column": 65,
+                      "offset": 3782
+                    }
+                  }
+                },
+                {
+                  "type": "figure",
+                  "mermaid": "flowchart LR\n    A[Source] --> B[MarkBook]\n    B --> C[HTMLBook]",
+                  "caption": [
+                    {
+                      "type": "text",
+                      "value": "A small flowchart",
+                      "location": {
+                        "source": "11-blocks.md",
+                        "start": {
+                          "line": 170,
+                          "column": 27,
+                          "offset": 3810
+                        },
+                        "end": {
+                          "line": 170,
+                          "column": 44,
+                          "offset": 3827
+                        }
+                      }
+                    }
+                  ],
+                  "attributes": {
+                    "id": "fig-flow",
+                    "classes": [
+                      "inline"
+                    ]
+                  },
+                  "location": {
+                    "source": "11-blocks.md",
+                    "start": {
+                      "line": 171,
+                      "column": 1,
+                      "offset": 3830
+                    },
+                    "end": {
+                      "line": 175,
+                      "column": 4,
+                      "offset": 3909
                     }
                   }
                 }
@@ -6321,14 +6519,14 @@
               "location": {
                 "source": "11-blocks.md",
                 "start": {
-                  "line": 145,
+                  "line": 155,
                   "column": 1,
-                  "offset": 3063
+                  "offset": 3318
                 },
                 "end": {
-                  "line": 155,
-                  "column": 45,
-                  "offset": 3382
+                  "line": 175,
+                  "column": 4,
+                  "offset": 3909
                 }
               }
             },
@@ -6342,14 +6540,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 158,
+                      "line": 178,
                       "column": 4,
-                      "offset": 3397
+                      "offset": 3924
                     },
                     "end": {
-                      "line": 158,
+                      "line": 178,
                       "column": 10,
-                      "offset": 3403
+                      "offset": 3930
                     }
                   }
                 }
@@ -6370,14 +6568,14 @@
                         "location": {
                           "source": "11-blocks.md",
                           "start": {
-                            "line": 161,
+                            "line": 181,
                             "column": 3,
-                            "offset": 3452
+                            "offset": 3979
                           },
                           "end": {
-                            "line": 161,
+                            "line": 181,
                             "column": 12,
-                            "offset": 3461
+                            "offset": 3988
                           }
                         }
                       }
@@ -6389,14 +6587,14 @@
                         "location": {
                           "source": "11-blocks.md",
                           "start": {
-                            "line": 161,
+                            "line": 181,
                             "column": 15,
-                            "offset": 3464
+                            "offset": 3991
                           },
                           "end": {
-                            "line": 161,
+                            "line": 181,
                             "column": 19,
-                            "offset": 3468
+                            "offset": 3995
                           }
                         }
                       }
@@ -6408,14 +6606,14 @@
                         "location": {
                           "source": "11-blocks.md",
                           "start": {
-                            "line": 161,
+                            "line": 181,
                             "column": 25,
-                            "offset": 3474
+                            "offset": 4001
                           },
                           "end": {
-                            "line": 161,
+                            "line": 181,
                             "column": 30,
-                            "offset": 3479
+                            "offset": 4006
                           }
                         }
                       }
@@ -6430,14 +6628,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 163,
+                              "line": 183,
                               "column": 3,
-                              "offset": 3516
+                              "offset": 4043
                             },
                             "end": {
-                              "line": 163,
+                              "line": 183,
                               "column": 10,
-                              "offset": 3523
+                              "offset": 4050
                             }
                           }
                         }
@@ -6449,14 +6647,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 163,
+                              "line": 183,
                               "column": 15,
-                              "offset": 3528
+                              "offset": 4055
                             },
                             "end": {
-                              "line": 163,
+                              "line": 183,
                               "column": 20,
-                              "offset": 3533
+                              "offset": 4060
                             }
                           }
                         }
@@ -6468,14 +6666,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 163,
+                              "line": 183,
                               "column": 29,
-                              "offset": 3542
+                              "offset": 4069
                             },
                             "end": {
-                              "line": 163,
+                              "line": 183,
                               "column": 30,
-                              "offset": 3543
+                              "offset": 4070
                             }
                           }
                         }
@@ -6489,14 +6687,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 164,
+                              "line": 184,
                               "column": 3,
-                              "offset": 3548
+                              "offset": 4075
                             },
                             "end": {
-                              "line": 164,
+                              "line": 184,
                               "column": 11,
-                              "offset": 3556
+                              "offset": 4083
                             }
                           }
                         }
@@ -6508,14 +6706,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 164,
+                              "line": 184,
                               "column": 15,
-                              "offset": 3560
+                              "offset": 4087
                             },
                             "end": {
-                              "line": 164,
+                              "line": 184,
                               "column": 21,
-                              "offset": 3566
+                              "offset": 4093
                             }
                           }
                         }
@@ -6527,14 +6725,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 164,
+                              "line": 184,
                               "column": 29,
-                              "offset": 3574
+                              "offset": 4101
                             },
                             "end": {
-                              "line": 164,
+                              "line": 184,
                               "column": 30,
-                              "offset": 3575
+                              "offset": 4102
                             }
                           }
                         }
@@ -6548,14 +6746,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 165,
+                              "line": 185,
                               "column": 3,
-                              "offset": 3580
+                              "offset": 4107
                             },
                             "end": {
-                              "line": 165,
+                              "line": 185,
                               "column": 12,
-                              "offset": 3589
+                              "offset": 4116
                             }
                           }
                         }
@@ -6567,14 +6765,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 165,
+                              "line": 185,
                               "column": 15,
-                              "offset": 3592
+                              "offset": 4119
                             },
                             "end": {
-                              "line": 165,
+                              "line": 185,
                               "column": 21,
-                              "offset": 3598
+                              "offset": 4125
                             }
                           }
                         }
@@ -6586,14 +6784,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 165,
+                              "line": 185,
                               "column": 28,
-                              "offset": 3605
+                              "offset": 4132
                             },
                             "end": {
-                              "line": 165,
+                              "line": 185,
                               "column": 30,
-                              "offset": 3607
+                              "offset": 4134
                             }
                           }
                         }
@@ -6607,14 +6805,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 160,
+                          "line": 180,
                           "column": 25,
-                          "offset": 3429
+                          "offset": 3956
                         },
                         "end": {
-                          "line": 160,
+                          "line": 180,
                           "column": 43,
-                          "offset": 3447
+                          "offset": 3974
                         }
                       }
                     }
@@ -6625,14 +6823,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 161,
+                      "line": 181,
                       "column": 1,
-                      "offset": 3450
+                      "offset": 3977
                     },
                     "end": {
-                      "line": 165,
+                      "line": 185,
                       "column": 32,
-                      "offset": 3609
+                      "offset": 4136
                     }
                   }
                 }
@@ -6643,14 +6841,14 @@
               "location": {
                 "source": "11-blocks.md",
                 "start": {
-                  "line": 157,
+                  "line": 177,
                   "column": 1,
-                  "offset": 3384
+                  "offset": 3911
                 },
                 "end": {
-                  "line": 165,
+                  "line": 185,
                   "column": 32,
-                  "offset": 3609
+                  "offset": 4136
                 }
               }
             },
@@ -6664,14 +6862,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 168,
+                      "line": 188,
                       "column": 4,
-                      "offset": 3626
+                      "offset": 4153
                     },
                     "end": {
-                      "line": 168,
+                      "line": 188,
                       "column": 20,
-                      "offset": 3642
+                      "offset": 4169
                     }
                   }
                 }
@@ -6684,14 +6882,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 170,
+                      "line": 190,
                       "column": 1,
-                      "offset": 3644
+                      "offset": 4171
                     },
                     "end": {
-                      "line": 174,
+                      "line": 194,
                       "column": 4,
-                      "offset": 3737
+                      "offset": 4264
                     }
                   }
                 },
@@ -6701,14 +6899,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 176,
+                      "line": 196,
                       "column": 1,
-                      "offset": 3739
+                      "offset": 4266
                     },
                     "end": {
-                      "line": 178,
+                      "line": 198,
                       "column": 4,
-                      "offset": 3821
+                      "offset": 4348
                     }
                   }
                 },
@@ -6717,154 +6915,18 @@
                   "children": [
                     {
                       "type": "text",
-                      "value": "Listings tagged ",
+                      "value": "The example highlights JavaScript, TypeScript, JSON, Markdown, HTML, CSS, shell,\nC, Julia, MATLAB and Python listings, including the aliases recognized by\nhighlight.js. Unknown languages remain plain text.",
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 180,
+                          "line": 200,
                           "column": 1,
-                          "offset": 3823
+                          "offset": 4350
                         },
                         "end": {
-                          "line": 180,
-                          "column": 17,
-                          "offset": 3839
-                        }
-                      }
-                    },
-                    {
-                      "type": "inlineCode",
-                      "value": "js",
-                      "location": {
-                        "source": "11-blocks.md",
-                        "start": {
-                          "line": 180,
-                          "column": 17,
-                          "offset": 3839
-                        },
-                        "end": {
-                          "line": 180,
-                          "column": 21,
-                          "offset": 3843
-                        }
-                      }
-                    },
-                    {
-                      "type": "text",
-                      "value": ", ",
-                      "location": {
-                        "source": "11-blocks.md",
-                        "start": {
-                          "line": 180,
-                          "column": 21,
-                          "offset": 3843
-                        },
-                        "end": {
-                          "line": 180,
-                          "column": 23,
-                          "offset": 3845
-                        }
-                      }
-                    },
-                    {
-                      "type": "inlineCode",
-                      "value": "ts",
-                      "location": {
-                        "source": "11-blocks.md",
-                        "start": {
-                          "line": 180,
-                          "column": 23,
-                          "offset": 3845
-                        },
-                        "end": {
-                          "line": 180,
-                          "column": 27,
-                          "offset": 3849
-                        }
-                      }
-                    },
-                    {
-                      "type": "text",
-                      "value": ", ",
-                      "location": {
-                        "source": "11-blocks.md",
-                        "start": {
-                          "line": 180,
-                          "column": 27,
-                          "offset": 3849
-                        },
-                        "end": {
-                          "line": 180,
-                          "column": 29,
-                          "offset": 3851
-                        }
-                      }
-                    },
-                    {
-                      "type": "inlineCode",
-                      "value": "html",
-                      "location": {
-                        "source": "11-blocks.md",
-                        "start": {
-                          "line": 180,
-                          "column": 29,
-                          "offset": 3851
-                        },
-                        "end": {
-                          "line": 180,
-                          "column": 35,
-                          "offset": 3857
-                        }
-                      }
-                    },
-                    {
-                      "type": "text",
-                      "value": " or ",
-                      "location": {
-                        "source": "11-blocks.md",
-                        "start": {
-                          "line": 180,
-                          "column": 35,
-                          "offset": 3857
-                        },
-                        "end": {
-                          "line": 180,
-                          "column": 39,
-                          "offset": 3861
-                        }
-                      }
-                    },
-                    {
-                      "type": "inlineCode",
-                      "value": "markdown",
-                      "location": {
-                        "source": "11-blocks.md",
-                        "start": {
-                          "line": 180,
-                          "column": 39,
-                          "offset": 3861
-                        },
-                        "end": {
-                          "line": 180,
-                          "column": 49,
-                          "offset": 3871
-                        }
-                      }
-                    },
-                    {
-                      "type": "text",
-                      "value": " are syntax highlighted when the example is built. A listing that must show triple backticks is fenced with four:",
-                      "location": {
-                        "source": "11-blocks.md",
-                        "start": {
-                          "line": 180,
-                          "column": 49,
-                          "offset": 3871
-                        },
-                        "end": {
-                          "line": 180,
-                          "column": 162,
-                          "offset": 3984
+                          "line": 202,
+                          "column": 51,
+                          "offset": 4555
                         }
                       }
                     }
@@ -6872,14 +6934,121 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 180,
+                      "line": 200,
                       "column": 1,
-                      "offset": 3823
+                      "offset": 4350
                     },
                     "end": {
-                      "line": 180,
-                      "column": 162,
-                      "offset": 3984
+                      "line": 202,
+                      "column": 51,
+                      "offset": 4555
+                    }
+                  }
+                },
+                {
+                  "type": "programListing",
+                  "language": "c",
+                  "text": "int square(int x) { return x * x; }",
+                  "location": {
+                    "source": "11-blocks.md",
+                    "start": {
+                      "line": 204,
+                      "column": 1,
+                      "offset": 4557
+                    },
+                    "end": {
+                      "line": 206,
+                      "column": 4,
+                      "offset": 4601
+                    }
+                  }
+                },
+                {
+                  "type": "programListing",
+                  "language": "julia",
+                  "text": "square(x) = x^2",
+                  "location": {
+                    "source": "11-blocks.md",
+                    "start": {
+                      "line": 208,
+                      "column": 1,
+                      "offset": 4603
+                    },
+                    "end": {
+                      "line": 210,
+                      "column": 4,
+                      "offset": 4631
+                    }
+                  }
+                },
+                {
+                  "type": "programListing",
+                  "language": "matlab",
+                  "text": "square = @(x) x.^2;",
+                  "location": {
+                    "source": "11-blocks.md",
+                    "start": {
+                      "line": 212,
+                      "column": 1,
+                      "offset": 4633
+                    },
+                    "end": {
+                      "line": 214,
+                      "column": 4,
+                      "offset": 4666
+                    }
+                  }
+                },
+                {
+                  "type": "programListing",
+                  "language": "python",
+                  "text": "def square(x):\n    return x * x",
+                  "location": {
+                    "source": "11-blocks.md",
+                    "start": {
+                      "line": 216,
+                      "column": 1,
+                      "offset": 4668
+                    },
+                    "end": {
+                      "line": 219,
+                      "column": 4,
+                      "offset": 4713
+                    }
+                  }
+                },
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "A listing that must show triple backticks is fenced with four:",
+                      "location": {
+                        "source": "11-blocks.md",
+                        "start": {
+                          "line": 221,
+                          "column": 1,
+                          "offset": 4715
+                        },
+                        "end": {
+                          "line": 221,
+                          "column": 63,
+                          "offset": 4777
+                        }
+                      }
+                    }
+                  ],
+                  "location": {
+                    "source": "11-blocks.md",
+                    "start": {
+                      "line": 221,
+                      "column": 1,
+                      "offset": 4715
+                    },
+                    "end": {
+                      "line": 221,
+                      "column": 63,
+                      "offset": 4777
                     }
                   }
                 },
@@ -6890,14 +7059,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 182,
+                      "line": 223,
                       "column": 1,
-                      "offset": 3986
+                      "offset": 4779
                     },
                     "end": {
-                      "line": 188,
+                      "line": 229,
                       "column": 5,
-                      "offset": 4070
+                      "offset": 4863
                     }
                   }
                 }
@@ -6908,14 +7077,14 @@
               "location": {
                 "source": "11-blocks.md",
                 "start": {
-                  "line": 167,
+                  "line": 187,
                   "column": 1,
-                  "offset": 3611
+                  "offset": 4138
                 },
                 "end": {
-                  "line": 188,
+                  "line": 229,
                   "column": 5,
-                  "offset": 4070
+                  "offset": 4863
                 }
               }
             },
@@ -6929,14 +7098,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 191,
+                      "line": 232,
                       "column": 4,
-                      "offset": 4088
+                      "offset": 4881
                     },
                     "end": {
-                      "line": 191,
+                      "line": 232,
                       "column": 13,
-                      "offset": 4097
+                      "offset": 4890
                     }
                   }
                 }
@@ -6951,14 +7120,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 194,
+                      "line": 235,
                       "column": 1,
-                      "offset": 4114
+                      "offset": 4907
                     },
                     "end": {
-                      "line": 196,
+                      "line": 237,
                       "column": 4,
-                      "offset": 4134
+                      "offset": 4927
                     }
                   }
                 },
@@ -6971,14 +7140,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 199,
+                      "line": 240,
                       "column": 1,
-                      "offset": 4148
+                      "offset": 4941
                     },
                     "end": {
-                      "line": 201,
+                      "line": 242,
                       "column": 4,
-                      "offset": 4209
+                      "offset": 5002
                     }
                   }
                 },
@@ -6991,14 +7160,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 203,
+                          "line": 244,
                           "column": 1,
-                          "offset": 4211
+                          "offset": 5004
                         },
                         "end": {
-                          "line": 203,
+                          "line": 244,
                           "column": 47,
-                          "offset": 4257
+                          "offset": 5050
                         }
                       }
                     }
@@ -7006,14 +7175,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 203,
+                      "line": 244,
                       "column": 1,
-                      "offset": 4211
+                      "offset": 5004
                     },
                     "end": {
-                      "line": 203,
+                      "line": 244,
                       "column": 47,
-                      "offset": 4257
+                      "offset": 5050
                     }
                   }
                 },
@@ -7023,14 +7192,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 205,
+                      "line": 246,
                       "column": 1,
-                      "offset": 4259
+                      "offset": 5052
                     },
                     "end": {
-                      "line": 207,
+                      "line": 248,
                       "column": 4,
-                      "offset": 4286
+                      "offset": 5079
                     }
                   }
                 }
@@ -7041,14 +7210,14 @@
               "location": {
                 "source": "11-blocks.md",
                 "start": {
-                  "line": 190,
+                  "line": 231,
                   "column": 1,
-                  "offset": 4072
+                  "offset": 4865
                 },
                 "end": {
-                  "line": 207,
+                  "line": 248,
                   "column": 4,
-                  "offset": 4286
+                  "offset": 5079
                 }
               }
             },
@@ -7062,14 +7231,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 210,
+                      "line": 251,
                       "column": 4,
-                      "offset": 4298
+                      "offset": 5091
                     },
                     "end": {
-                      "line": 210,
+                      "line": 251,
                       "column": 12,
-                      "offset": 4306
+                      "offset": 5099
                     }
                   }
                 }
@@ -7081,14 +7250,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 212,
+                      "line": 253,
                       "column": 1,
-                      "offset": 4308
+                      "offset": 5101
                     },
                     "end": {
-                      "line": 214,
+                      "line": 255,
                       "column": 7,
-                      "offset": 4424
+                      "offset": 5217
                     }
                   }
                 }
@@ -7099,14 +7268,14 @@
               "location": {
                 "source": "11-blocks.md",
                 "start": {
-                  "line": 209,
+                  "line": 250,
                   "column": 1,
-                  "offset": 4288
+                  "offset": 5081
                 },
                 "end": {
-                  "line": 214,
+                  "line": 255,
                   "column": 7,
-                  "offset": 4424
+                  "offset": 5217
                 }
               }
             },
@@ -7120,14 +7289,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 217,
+                      "line": 258,
                       "column": 4,
-                      "offset": 4443
+                      "offset": 5236
                     },
                     "end": {
-                      "line": 217,
+                      "line": 258,
                       "column": 14,
-                      "offset": 4453
+                      "offset": 5246
                     }
                   }
                 }
@@ -7142,14 +7311,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 220,
+                          "line": 261,
                           "column": 1,
-                          "offset": 4488
+                          "offset": 5281
                         },
                         "end": {
-                          "line": 220,
+                          "line": 261,
                           "column": 62,
-                          "offset": 4549
+                          "offset": 5342
                         }
                       }
                     }
@@ -7166,14 +7335,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 220,
+                      "line": 261,
                       "column": 1,
-                      "offset": 4488
+                      "offset": 5281
                     },
                     "end": {
-                      "line": 220,
+                      "line": 261,
                       "column": 62,
-                      "offset": 4549
+                      "offset": 5342
                     }
                   }
                 },
@@ -7186,14 +7355,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 223,
+                          "line": 264,
                           "column": 1,
-                          "offset": 4563
+                          "offset": 5356
                         },
                         "end": {
-                          "line": 223,
+                          "line": 264,
                           "column": 29,
-                          "offset": 4591
+                          "offset": 5384
                         }
                       }
                     }
@@ -7207,14 +7376,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 223,
+                      "line": 264,
                       "column": 1,
-                      "offset": 4563
+                      "offset": 5356
                     },
                     "end": {
-                      "line": 223,
+                      "line": 264,
                       "column": 29,
-                      "offset": 4591
+                      "offset": 5384
                     }
                   }
                 }
@@ -7225,14 +7394,14 @@
               "location": {
                 "source": "11-blocks.md",
                 "start": {
-                  "line": 216,
+                  "line": 257,
                   "column": 1,
-                  "offset": 4426
+                  "offset": 5219
                 },
                 "end": {
-                  "line": 223,
+                  "line": 264,
                   "column": 29,
-                  "offset": 4591
+                  "offset": 5384
                 }
               }
             },
@@ -7246,14 +7415,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 226,
+                      "line": 267,
                       "column": 4,
-                      "offset": 4606
+                      "offset": 5399
                     },
                     "end": {
-                      "line": 226,
+                      "line": 267,
                       "column": 19,
-                      "offset": 4621
+                      "offset": 5414
                     }
                   }
                 }
@@ -7269,14 +7438,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 229,
+                          "line": 270,
                           "column": 5,
-                          "offset": 4639
+                          "offset": 5432
                         },
                         "end": {
-                          "line": 229,
+                          "line": 270,
                           "column": 16,
-                          "offset": 4650
+                          "offset": 5443
                         }
                       }
                     }
@@ -7292,14 +7461,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 232,
+                              "line": 273,
                               "column": 6,
-                              "offset": 4669
+                              "offset": 5462
                             },
                             "end": {
-                              "line": 232,
+                              "line": 273,
                               "column": 16,
-                              "offset": 4679
+                              "offset": 5472
                             }
                           }
                         }
@@ -7315,14 +7484,14 @@
                               "location": {
                                 "source": "11-blocks.md",
                                 "start": {
-                                  "line": 235,
+                                  "line": 276,
                                   "column": 7,
-                                  "offset": 4699
+                                  "offset": 5492
                                 },
                                 "end": {
-                                  "line": 235,
+                                  "line": 276,
                                   "column": 17,
-                                  "offset": 4709
+                                  "offset": 5502
                                 }
                               }
                             }
@@ -7338,14 +7507,14 @@
                                   "location": {
                                     "source": "11-blocks.md",
                                     "start": {
-                                      "line": 238,
+                                      "line": 279,
                                       "column": 8,
-                                      "offset": 4730
+                                      "offset": 5523
                                     },
                                     "end": {
-                                      "line": 238,
+                                      "line": 279,
                                       "column": 17,
-                                      "offset": 4739
+                                      "offset": 5532
                                     }
                                   }
                                 }
@@ -7360,14 +7529,14 @@
                                       "location": {
                                         "source": "11-blocks.md",
                                         "start": {
-                                          "line": 240,
+                                          "line": 281,
                                           "column": 1,
-                                          "offset": 4741
+                                          "offset": 5534
                                         },
                                         "end": {
-                                          "line": 240,
+                                          "line": 281,
                                           "column": 21,
-                                          "offset": 4761
+                                          "offset": 5554
                                         }
                                       }
                                     }
@@ -7375,14 +7544,14 @@
                                   "location": {
                                     "source": "11-blocks.md",
                                     "start": {
-                                      "line": 240,
+                                      "line": 281,
                                       "column": 1,
-                                      "offset": 4741
+                                      "offset": 5534
                                     },
                                     "end": {
-                                      "line": 240,
+                                      "line": 281,
                                       "column": 21,
-                                      "offset": 4761
+                                      "offset": 5554
                                     }
                                   }
                                 }
@@ -7393,14 +7562,14 @@
                               "location": {
                                 "source": "11-blocks.md",
                                 "start": {
-                                  "line": 237,
+                                  "line": 278,
                                   "column": 1,
-                                  "offset": 4711
+                                  "offset": 5504
                                 },
                                 "end": {
-                                  "line": 240,
+                                  "line": 281,
                                   "column": 21,
-                                  "offset": 4761
+                                  "offset": 5554
                                 }
                               }
                             }
@@ -7411,14 +7580,14 @@
                           "location": {
                             "source": "11-blocks.md",
                             "start": {
-                              "line": 234,
+                              "line": 275,
                               "column": 1,
-                              "offset": 4681
+                              "offset": 5474
                             },
                             "end": {
-                              "line": 240,
+                              "line": 281,
                               "column": 21,
-                              "offset": 4761
+                              "offset": 5554
                             }
                           }
                         }
@@ -7429,14 +7598,14 @@
                       "location": {
                         "source": "11-blocks.md",
                         "start": {
-                          "line": 231,
+                          "line": 272,
                           "column": 1,
-                          "offset": 4652
+                          "offset": 5445
                         },
                         "end": {
-                          "line": 240,
+                          "line": 281,
                           "column": 21,
-                          "offset": 4761
+                          "offset": 5554
                         }
                       }
                     }
@@ -7447,14 +7616,14 @@
                   "location": {
                     "source": "11-blocks.md",
                     "start": {
-                      "line": 228,
+                      "line": 269,
                       "column": 1,
-                      "offset": 4623
+                      "offset": 5416
                     },
                     "end": {
-                      "line": 240,
+                      "line": 281,
                       "column": 21,
-                      "offset": 4761
+                      "offset": 5554
                     }
                   }
                 }
@@ -7465,14 +7634,14 @@
               "location": {
                 "source": "11-blocks.md",
                 "start": {
-                  "line": 225,
+                  "line": 266,
                   "column": 1,
-                  "offset": 4593
+                  "offset": 5386
                 },
                 "end": {
-                  "line": 240,
+                  "line": 281,
                   "column": 21,
-                  "offset": 4761
+                  "offset": 5554
                 }
               }
             }
@@ -7488,9 +7657,9 @@
               "offset": 0
             },
             "end": {
-              "line": 240,
+              "line": 281,
               "column": 21,
-              "offset": 4761
+              "offset": 5554
             }
           }
         }

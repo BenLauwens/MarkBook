@@ -18,11 +18,18 @@ test("the built example embeds its libraries, styles, fonts and images", () => {
     assert.doesNotMatch(html, /<script\b[^>]*\bsrc=/i);
     assert.doesNotMatch(html, /<link\b[^>]*rel="stylesheet"/i);
 
-    const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)];
+    const scripts = [...html.matchAll(/<script(?![^>]*type="application\/octet-stream")\b[^>]*>([\s\S]*?)<\/script>/g)];
     assert.equal(scripts.length, 4);
     for (const [, code] of scripts) {
         assert.ok(code);
         assert.doesNotThrow(() => new Script(code));
+    }
+    for (const id of ["markbook-mermaid-runtime", "markbook-mermaid-font"]) {
+        const content = html.match(
+            new RegExp(`<script id="${id}" type="application/octet-stream">([^<]+)</script>`),
+        )?.[1];
+        assert.match(content ?? "", /^[A-Za-z0-9+/]+=*$/);
+        assert.ok(Buffer.from(content ?? "", "base64").length > 1000);
     }
     for (const library of ["temml", "PagedPolyfill", "highlightListings", "renderBook"]) {
         assert.ok(
@@ -52,6 +59,9 @@ test("the built example embeds its libraries, styles, fonts and images", () => {
         "temml/LICENSE",
         "pagedjs/LICENSE",
         "highlightjs/LICENSE",
+        "mermaid/LICENSE",
+        "mermaid/THIRD_PARTY_NOTICES",
+        "dompurify/LICENSE",
     ]) {
         assert.ok(html.includes(license), license);
     }

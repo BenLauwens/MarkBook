@@ -3,10 +3,9 @@
 <h1>The MarkBook Example</h1>
 <p>A conformance book that uses every construct of the language.</p>
 </section>
-<section data-type="titlepage" id="the-markbook-example-2">
+<section data-type="titlepage" id="the-markbook-example-2" data-university="Royal Military Academy" data-author="The MarkBook Authors" data-rank="Example rank" data-rank-2="Example appointment" data-year="2026" data-course="ES123">
 <h1>The MarkBook Example</h1>
 <p>A Guided Tour of the Language</p>
-<p><strong>The MarkBook Authors</strong></p>
 </section>
 <section data-type="copyright-page" id="copyright">
 <h1>Copyright</h1>
@@ -214,6 +213,12 @@
 <h5>Tip</h5>
 <p>This admonition has the class <code>inline</code> and stays in the text column in print.</p>
 </aside>
+<aside data-type="example" class="wide">
+<h5>Wide listing</h5>
+<p>A wide admonition spans the text column and the outer margin, but its code
+uses the same smaller type size as code in a margin admonition.</p>
+<pre data-type="program-listing" data-code-language="python">print("A listing inside a wide admonition")</pre>
+</aside>
 <aside data-type="question">
 <h5>Question</h5>
 <p>An open question.</p>
@@ -278,6 +283,14 @@
 <figure>
 <img src="images/architecture.svg" alt="Another pipeline" />
 </figure>
+<p>Mermaid source becomes a captioned figure. Like an image, it can use <code>.inline</code>
+or <code>.wide</code>; without either class it appears in the outer margin.</p>
+<figure id="fig-flow" class="inline">
+<pre data-type="mermaid">flowchart LR
+    A[Source] --&gt; B[MarkBook]
+    B --&gt; C[HTMLBook]</pre>
+<figcaption>A small flowchart</figcaption>
+</figure>
 </section>
 <section data-type="sect1" id="tables">
 <h1>Tables</h1>
@@ -317,7 +330,15 @@
     return `Hello, ${name}! &lt;b&gt;&amp;amp;&lt;/b&gt;`;
 }</pre>
 <pre data-type="program-listing">A listing without a language, with  *no*  markup  and "straight" quotes...</pre>
-<p>Listings tagged <code>js</code>, <code>ts</code>, <code>html</code> or <code>markdown</code> are syntax highlighted when the example is built. A listing that must show triple backticks is fenced with four:</p>
+<p>The example highlights JavaScript, TypeScript, JSON, Markdown, HTML, CSS, shell,
+C, Julia, MATLAB and Python listings, including the aliases recognized by
+highlight.js. Unknown languages remain plain text.</p>
+<pre data-type="program-listing" data-code-language="c">int square(int x) { return x * x; }</pre>
+<pre data-type="program-listing" data-code-language="julia">square(x) = x^2</pre>
+<pre data-type="program-listing" data-code-language="matlab">square = @(x) x.^2;</pre>
+<pre data-type="program-listing" data-code-language="python">def square(x):
+    return x * x</pre>
+<p>A listing that must show triple backticks is fenced with four:</p>
 <pre data-type="program-listing" data-code-language="markdown">A fenced listing inside a listing:
 
 ```ts
