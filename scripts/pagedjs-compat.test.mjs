@@ -47,6 +47,52 @@ test("listing remeasurement temporarily clears and restores overflow tags even o
     assert.equal(second.dataset.rangeStartOverflow, "b");
 });
 
+test("overflow detection ignores collapsed text without ignoring visible text or element margins", () => {
+    const source = readFileSync(new URL("../node_modules/pagedjs/dist/paged.polyfill.js", import.meta.url), "utf8");
+    const runtime = patchPagedJS(source);
+    const start = runtime.indexOf("firstOverflowingChild(node, bounds) {");
+    const end = runtime.indexOf("\n\t\tremoveHeightConstraint(", start);
+    assert.ok(start >= 0 && end > start);
+    const firstOverflowingChild = new Function(
+        "isElement",
+        "getBoundingClientRect",
+        "window",
+        `return ({ ${runtime.slice(start, end)} }).firstOverflowingChild;`,
+    )(
+        (node) => node.nodeType === 1,
+        (node) => node.rect,
+        { getComputedStyle: (node) => ({ "margin-bottom": String(node.margin ?? 0) }) },
+    );
+    const bounds = { left: 100, right: 200, top: 100, bottom: 200 };
+    const layout = {
+        getAncestorPaddingBorderAndMarginSums: () => ({ "border-bottom-width": 0, "margin-bottom": 18 }),
+        jscellsWideBounds: (_node, receivedBounds) => receivedBounds,
+    };
+    const collapsed = { nodeType: 3, rect: { left: 0, right: 0, top: 0, bottom: 0, width: 0, height: 0 } };
+    const fitting = {
+        nodeType: 1,
+        dataset: {},
+        rect: { left: 110, right: 190, top: 110, bottom: 120, width: 80, height: 10 },
+    };
+    const overflowing = {
+        nodeType: 1,
+        dataset: {},
+        rect: { left: 210, right: 220, top: 110, bottom: 120, width: 10, height: 10 },
+    };
+    const parent = { nodeType: 1, childNodes: [collapsed, fitting, overflowing], lastChild: overflowing };
+    assert.equal(firstOverflowingChild.call(layout, parent, bounds), overflowing);
+
+    const visibleText = { nodeType: 3, rect: { left: 210, right: 215, top: 110, bottom: 120, width: 5, height: 10 } };
+    parent.childNodes = [visibleText];
+    parent.lastChild = visibleText;
+    assert.equal(firstOverflowingChild.call(layout, parent, bounds), visibleText);
+
+    const emptyElement = { nodeType: 1, dataset: {}, rect: collapsed.rect, margin: 10 };
+    parent.childNodes = [emptyElement];
+    parent.lastChild = emptyElement;
+    assert.equal(firstOverflowingChild.call(layout, parent, bounds), emptyElement);
+});
+
 test("page target lookup preserves existing IDs and non-fragment selectors", () => {
     const oldCSS = globalThis.CSS;
     globalThis.CSS = { escape: (value) => value.replace(":", "\\:") };

@@ -300,6 +300,14 @@ export function patchPagedJS(source, { includePaginationText = false } = {}) {
     );
     source = replaceOnce(
         source,
+        "let pos = getBoundingClientRect(child);\n\t\t\t\tlet bottomMargin = 0;",
+        `let pos = getBoundingClientRect(child);
+\t\t\t\tif (!isElement(child) && !pos.width && !pos.height) continue;
+\t\t\t\tlet bottomMargin = 0;`,
+        "zero-size text overflow",
+    );
+    source = replaceOnce(
+        source,
         "if (left < bLeft || right > bRight || top < bTop || bottom > bBottom) {",
         `const wideBounds = this.jscellsWideBounds(child, bounds);
 \t\t\t\tif (left < Math.ceil(wideBounds.left) || right > Math.floor(wideBounds.right) || top < bTop || bottom > bBottom) {`,
