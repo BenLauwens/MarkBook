@@ -196,6 +196,51 @@ test("overflow cleanup preserves textless SVG content but still removes genuinel
     assert.deepEqual(root.children, []);
 });
 
+test("standalone fenced listings become wide without changing nested or explicitly inline listings", () => {
+    const template = readFileSync(new URL("../examples/book.html", import.meta.url), "utf8");
+    const css = readFileSync(new URL("../examples/book.css", import.meta.url), "utf8");
+    const start = template.indexOf("class ListingLines extends window.Paged.Handler");
+    const end = template.indexOf("\n        window.Paged.registerHandlers(ListingLines)", start);
+    assert.ok(start >= 0 && end > start);
+    const created = [];
+    const document = {
+        createElement(tag) {
+            const element = { tag, append: (node) => (element.child = node) };
+            created.push(element);
+            return element;
+        },
+        createTreeWalker: () => ({ nextNode: () => null }),
+    };
+    const ListingLines = new Function("window", "document", "NodeFilter", `return ${template.slice(start, end)};`)(
+        { Paged: { Handler: class {} } },
+        document,
+        { SHOW_TEXT: 4 },
+    );
+    const listing = (section, excluded) => ({
+        parentElement: { matches: (selector) => selector === "section" && section },
+        matches: (selector) => selector === ".result, .inline" && excluded,
+        before(node) {
+            this.wrapper = node;
+        },
+    });
+    const standalone = listing(true, false);
+    const nested = listing(false, false);
+    const inline = listing(true, true);
+    const result = listing(true, true);
+    new ListingLines().beforeParsed({ querySelectorAll: () => [standalone, nested, inline, result] });
+    assert.equal(created.length, 1);
+    assert.equal(standalone.wrapper.tag, "aside");
+    assert.equal(standalone.wrapper.className, "wide");
+    assert.equal(standalone.wrapper.child, standalone);
+    assert.equal(nested.wrapper, undefined);
+    assert.equal(inline.wrapper, undefined);
+    assert.equal(result.wrapper, undefined);
+    assert.match(
+        css,
+        /aside\.wide:not\(\[data-type\]\) > pre\[data-type="program-listing"\]\s*\{\s*font-size:\s*calc\(0\.88rem - 0\.12pt\);/,
+    );
+});
+
 test("page target lookup preserves existing IDs and non-fragment selectors", () => {
     const oldCSS = globalThis.CSS;
     globalThis.CSS = { escape: (value) => value.replace(":", "\\:") };

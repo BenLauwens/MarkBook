@@ -357,6 +357,9 @@ pre[data-type="program-listing"] {
     orphans: 1;
     widows: 1;
 }
+aside.wide:not([data-type]) > pre[data-type="program-listing"] {
+    font-size: calc(0.88rem - 0.12pt);
+}
 :is(div, aside)[data-type]:not([data-type="equation"]):not([data-type="footnote"]):not([data-type="part"]):not([data-type="abstract"]) pre[data-type="program-listing"] {
     border-left-width: 1px;
 }

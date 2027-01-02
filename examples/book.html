@@ -319,6 +319,12 @@
         class ListingLines extends window.Paged.Handler {
             beforeParsed(root) {
                 for (const listing of root.querySelectorAll('pre[data-type="program-listing"]')) {
+                    if (listing.parentElement?.matches("section") && !listing.matches(".result, .inline")) {
+                        const wide = document.createElement("aside");
+                        wide.className = "wide";
+                        listing.before(wide);
+                        wide.append(listing);
+                    }
                     const walker = document.createTreeWalker(listing, NodeFilter.SHOW_TEXT);
                     const nodes = [];
                     let node;
