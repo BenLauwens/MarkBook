@@ -50,24 +50,23 @@ test("listing remeasurement temporarily clears and restores overflow tags even o
 test("overflow detection ignores collapsed text without ignoring visible text or element margins", () => {
     const source = readFileSync(new URL("../node_modules/pagedjs/dist/paged.polyfill.js", import.meta.url), "utf8");
     const runtime = patchPagedJS(source);
-    const start = runtime.indexOf("firstOverflowingChild(node, bounds) {");
+    const start = runtime.indexOf("jscellsIsSvgRoot(node) {");
     const end = runtime.indexOf("\n\t\tremoveHeightConstraint(", start);
     assert.ok(start >= 0 && end > start);
-    const firstOverflowingChild = new Function(
+    const Layout = new Function(
         "isElement",
         "getBoundingClientRect",
         "window",
-        `return ({ ${runtime.slice(start, end)} }).firstOverflowingChild;`,
+        `return class { ${runtime.slice(start, end)} };`,
     )(
         (node) => node.nodeType === 1,
         (node) => node.rect,
         { getComputedStyle: (node) => ({ "margin-bottom": String(node.margin ?? 0) }) },
     );
     const bounds = { left: 100, right: 200, top: 100, bottom: 200 };
-    const layout = {
-        getAncestorPaddingBorderAndMarginSums: () => ({ "border-bottom-width": 0, "margin-bottom": 18 }),
-        jscellsWideBounds: (_node, receivedBounds) => receivedBounds,
-    };
+    const layout = new Layout();
+    layout.getAncestorPaddingBorderAndMarginSums = () => ({ "border-bottom-width": 0, "margin-bottom": 18 });
+    layout.jscellsWideBounds = (_node, receivedBounds) => receivedBounds;
     const collapsed = { nodeType: 3, rect: { left: 0, right: 0, top: 0, bottom: 0, width: 0, height: 0 } };
     const fitting = {
         nodeType: 1,
@@ -80,17 +79,121 @@ test("overflow detection ignores collapsed text without ignoring visible text or
         rect: { left: 210, right: 220, top: 110, bottom: 120, width: 10, height: 10 },
     };
     const parent = { nodeType: 1, childNodes: [collapsed, fitting, overflowing], lastChild: overflowing };
-    assert.equal(firstOverflowingChild.call(layout, parent, bounds), overflowing);
+    assert.equal(layout.firstOverflowingChild(parent, bounds), overflowing);
 
     const visibleText = { nodeType: 3, rect: { left: 210, right: 215, top: 110, bottom: 120, width: 5, height: 10 } };
     parent.childNodes = [visibleText];
     parent.lastChild = visibleText;
-    assert.equal(firstOverflowingChild.call(layout, parent, bounds), visibleText);
+    assert.equal(layout.firstOverflowingChild(parent, bounds), visibleText);
 
     const emptyElement = { nodeType: 1, dataset: {}, rect: collapsed.rect, margin: 10 };
     parent.childNodes = [emptyElement];
     parent.lastChild = emptyElement;
-    assert.equal(firstOverflowingChild.call(layout, parent, bounds), emptyElement);
+    assert.equal(layout.firstOverflowingChild(parent, bounds), emptyElement);
+});
+
+test("SVG drawings are measured as atomic overflow using their own bounds", () => {
+    const source = readFileSync(new URL("../node_modules/pagedjs/dist/paged.polyfill.js", import.meta.url), "utf8");
+    const runtime = patchPagedJS(source);
+    const childStart = runtime.indexOf("jscellsIsSvgRoot(node) {");
+    const childEnd = runtime.indexOf("\n\t\tremoveHeightConstraint(", childStart);
+    const overflowStart = runtime.indexOf("\t\tstartOfNewOverflow(");
+    const overflowEnd = runtime.indexOf("\n\t\t/**", overflowStart);
+    assert.ok(childStart >= 0 && childEnd > childStart && overflowStart >= 0 && overflowEnd > overflowStart);
+    const Layout = new Function(
+        "isElement",
+        "isText",
+        "getBoundingClientRect",
+        "window",
+        "HTMLBRElement",
+        "HTMLImageElement",
+        `return class { ${runtime.slice(childStart, childEnd)} ${runtime.slice(overflowStart, overflowEnd)} };`,
+    )(
+        (node) => node.nodeType === 1,
+        (node) => node.nodeType === 3,
+        (node) => node.rect,
+        { getComputedStyle: () => ({ "margin-bottom": "0" }) },
+        class {},
+        class {},
+    );
+    const layout = new Layout();
+    layout.getAncestorPaddingBorderAndMarginSums = () => ({
+        "border-bottom-width": 0,
+        "padding-bottom": 0,
+        "margin-bottom": 0,
+    });
+    layout.jscellsWideBounds = (_node, bounds) => bounds;
+    const bounds = { left: 100, right: 200, top: 100, bottom: 200 };
+    const shape = { nodeType: 1, dataset: {}, rect: { left: 110, right: 120, top: 110, bottom: 120 } };
+    const svg = {
+        nodeType: 1,
+        namespaceURI: "http://www.w3.org/2000/svg",
+        localName: "svg",
+        dataset: {},
+        childNodes: [shape],
+        lastChild: shape,
+        rect: { left: 110, right: 190, top: 110, bottom: 250 },
+    };
+    assert.equal(layout.firstOverflowingChild(svg, bounds), undefined);
+    assert.deepEqual(layout.startOfNewOverflow(svg, svg, bounds), [svg, false]);
+    svg.rect.bottom = 190;
+    shape.rect.bottom = 250;
+    assert.deepEqual(layout.startOfNewOverflow(svg, svg, bounds), [null, false]);
+});
+
+test("overflow cleanup preserves textless SVG content but still removes genuinely empty fragments", () => {
+    const source = readFileSync(new URL("../node_modules/pagedjs/dist/paged.polyfill.js", import.meta.url), "utf8");
+    const runtime = patchPagedJS(source);
+    const start = runtime.indexOf("\t\tlastChildCheck(");
+    const end = runtime.indexOf("\n\t\t/**", start);
+    assert.ok(start >= 0 && end > start);
+    const Layout = new Function(`return class { ${runtime.slice(start, end)} };`)();
+    const node = (localName, parentNode = null, namespaceURI = "http://www.w3.org/1999/xhtml") => ({
+        localName,
+        parentNode,
+        namespaceURI,
+        children: [],
+        dataset: { overflowTagged: true },
+        textContent: "",
+        indexOfRefs: {},
+        get childElementCount() {
+            return this.children.length;
+        },
+        get lastElementChild() {
+            return this.children.at(-1);
+        },
+        querySelector(selector) {
+            assert.equal(selector, "svg");
+            const findSvg = (element) => element.children.some((child) => child.localName === "svg" || findSvg(child));
+            return findSvg(this) ? {} : null;
+        },
+        removeChild(child) {
+            const index = this.children.indexOf(child);
+            assert.ok(index >= 0);
+            this.children.splice(index, 1);
+            child.parentNode = null;
+        },
+    });
+    const root = node("div");
+    const aside = node("aside", root);
+    const wrapper = node("div", aside);
+    const svg = node("svg", wrapper, "http://www.w3.org/2000/svg");
+    const line = node("line", svg, "http://www.w3.org/2000/svg");
+    const empty = node("pre", wrapper);
+    root.children.push(aside);
+    aside.children.push(wrapper);
+    wrapper.children.push(svg, empty);
+    svg.children.push(line);
+    const layout = new Layout();
+    layout.lastChildCheck(root, root);
+    assert.equal(empty.parentNode, null);
+    layout.lastChildCheck(root, root);
+    assert.equal(line.parentNode, svg);
+    assert.equal(svg.parentNode, wrapper);
+    assert.equal(aside.parentNode, root);
+    wrapper.removeChild(svg);
+    layout.lastChildCheck(root, root);
+    assert.deepEqual(root.children, []);
 });
 
 test("page target lookup preserves existing IDs and non-fragment selectors", () => {

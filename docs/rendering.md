@@ -110,7 +110,7 @@ Level-2 and level-3 headings marked `{data-type="slide"}` retain their ordinary 
 - Recto/verso layout.
 - Section and subsection headings stay with at least two lines of following text before a page break. The page handler counts lines across blocks, including when the first paragraph is only one line long.
 - A program listing that does not fit moves to the next page if fewer than eight rendered lines fit in the remaining space; otherwise it splits across pages. Wrapped and blank lines count as rendered lines. Listings inside environments and inline or wide admonitions can split too; outer-margin items retain their existing height limit.
-- The example's Paged.js compatibility fixes handle split text and intervening inline elements, remeasure listing overflow without stale markers, allow wide content in the outer margin, and report pagination that cannot make progress rather than silently losing content.
+- The example's Paged.js compatibility fixes handle split text and intervening inline elements, remeasure listing overflow without stale markers, allow wide content in the outer margin, and report pagination that cannot make progress rather than silently losing content. SVG drawings move as a unit when they do not fit, and drawings without text are preserved when later content moves to the next page.
 - Compact: little whitespace around headings, compact listings and tables, minimal chapter-opening waste.
 
 ### Numbering

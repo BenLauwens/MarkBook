@@ -222,9 +222,13 @@ export function patchPagedJS(source, { includePaginationText = false } = {}) {
     );
     source = replaceOnce(
         source,
-        "parentElement.dataset.overflowTagged &&",
-        "parentElement !== rootElement &&\n\t\t\t\tparentElement.dataset.overflowTagged &&",
-        "page root cleanup",
+        'parentElement.dataset.overflowTagged &&\n\t\t\t\tparentElement.textContent.trim() == ""',
+        `parentElement !== rootElement &&
+\t\t\t\tparentElement.dataset.overflowTagged &&
+\t\t\t\tparentElement.textContent.trim() == "" &&
+\t\t\t\tparentElement.namespaceURI !== "http://www.w3.org/2000/svg" &&
+\t\t\t\t!parentElement.querySelector("svg")`,
+        "page root and SVG cleanup",
     );
     // Traversal can return text or non-HTML elements, which do not necessarily have a dataset.
     source = replaceOnce(
@@ -289,8 +293,27 @@ export function patchPagedJS(source, { includePaginationText = false } = {}) {
 \t\t\tif (!Number.isFinite(left) || !Number.isFinite(right)) throw new Error("Cannot determine wide content margins.");
 \t\t\treturn { left: bounds.left - Math.max(0, -left), right: bounds.right + Math.max(0, -right) };
 \t\t}
+\t\tjscellsIsSvgRoot(node) {
+\t\t\treturn node.nodeType === 1 && node.namespaceURI === "http://www.w3.org/2000/svg" && node.localName === "svg";
+\t\t}
 \t\tfirstOverflowingChild(node, bounds) {`,
         "wide content bounds helper",
+    );
+    source = replaceOnce(
+        source,
+        "\t\tfirstOverflowingChild(node, bounds) {\n",
+        "\t\tfirstOverflowingChild(node, bounds) {\n\t\t\tif (this.jscellsIsSvgRoot(node)) return;\n",
+        "atomic SVG overflow",
+    );
+    source = replaceOnce(
+        source,
+        "if (node.childNodes.length) {\n\t\t\t\t\t\t\t\tlet lastChild = node.lastChild;",
+        `if (this.jscellsIsSvgRoot(node)) {
+\t\t\t\t\t\t\t\tintrinsicRight = childBounds.right;
+\t\t\t\t\t\t\t\tintrinsicBottom = childBounds.bottom;
+\t\t\t\t\t\t\t} else if (node.childNodes.length) {
+\t\t\t\t\t\t\t\tlet lastChild = node.lastChild;`,
+        "SVG intrinsic overflow bounds",
     );
     source = replaceOnce(
         source,
